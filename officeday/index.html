@@ -116,6 +116,12 @@ body.editing .numlabel:empty,body.editing .form-name:empty{min-height:40px;min-w
 .vcard small{font-family:var(--display);font-size:36px;color:var(--gold)}
 body.editing .vets .vet{opacity:1!important}
 body.editing .vspot{display:none}
+/* futuro com fotos do escritório */
+.s-futuro{justify-content:flex-start;padding-top:70px;gap:28px}
+.s-futuro .timeline{margin-top:6px}
+.ofotos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto;margin-bottom:10px}
+.photo.ofoto{width:100%;aspect-ratio:16/9;border-radius:20px;background:#27133F;box-shadow:inset 0 0 0 3px rgba(184,156,240,.35);display:grid;place-items:center;padding:0;font-size:20px;color:var(--mute)}
+.photo.ofoto.has{box-shadow:none}
 /* mercado */
 .market{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .mstat{border-top:6px solid var(--hot);padding-top:24px;display:flex;flex-direction:column;gap:14px}
@@ -359,7 +365,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
   </section>
 
   <!-- 9 · FUTURO -->
-  <section data-id="futuro" class="slide" data-note="<b>Futuro · 3 min</b><br>Para onde a Unike vai. Preencher com os seus próximos passos.">
+  <section data-id="futuro" class="slide s-futuro" data-note="<b>Futuro · 3 min</b><br>Para onde a Unike vai. Preencher com os seus próximos passos.">
     <div class="eyebrow in">Daqui pra frente</div>
     <h2 class="in d1">O futuro <span class="hot">é Unike.</span></h2>
     <div class="timeline">
@@ -367,6 +373,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
       <div class="step in d3"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 2]</h3></div>
       <div class="step in d4"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 3]</h3></div>
     </div>
+    <div class="ofotos in d5"><div class="photo ofoto">[foto do escritório]</div><div class="photo ofoto">[foto do escritório]</div><div class="photo ofoto">[foto do escritório]</div></div>
   </section>
 
   <!-- 10 · FECHAMENTO -->
@@ -750,7 +757,7 @@ function setNum(idx,animate){
     try{const a=await assets.upload(f);setPhoto(photoTarget,a.id);state.photos[photoTarget.dataset.pk]=a.id;queueSave()}
     catch(e){st('Erro na foto')}
   };
-  const BAKED={"added": {}, "forms": {"0": {"label": "[Mais que uma Agência]", "name": "A marca", "num": "210M"}, "1": {"label": "[Creators na Agência]", "name": "Comunidade", "num": "2.800+"}, "2": {"label": "[Crescimento Anual]", "name": "Crescimento", "num": "100%"}, "3": {"label": "[Novos acima de 80k]", "name": "DESENVOLVIMENTO ", "num": "220"}, "4": {"label": "[Parceiros e Colaboradores]", "name": "TIME", "num": "41"}}, "hidden": [], "order": ["abertura", "dia", "numeros", "mercado", "topo", "gente", "shop", "futuro", "juninho", "presenteadores", "rostos", "sistema", "fechamento"], "photos": {}, "texts": {"dia:13": [{"t": "Confraternização "}], "dia:3": [{"t": "09h — 15h"}], "dia:4": [{"t": "Talks"}], "dia:5": [{"t": "Bradesco"}], "dia:6": [{"t": "Competição"}], "dia:9": [{"t": "Fotos"}], "futuro:2": [{"t": "ESCRITÓRIO "}], "futuro:3": [{"t": "1º Trimestre 2027"}], "futuro:4": [{"t": "UNIKE FAME"}], "futuro:5": [{"t": "1º Semestre 2027"}], "futuro:6": [{"t": "UNIKE ALL STARS"}], "futuro:7": [{"t": "2º Semestre 2027"}], "rostos:10": [{"t": "[Chiquitita]"}], "rostos:4": [{"t": "[Dentinho]"}], "rostos:6": [{"t": "[Dani Russo]"}], "rostos:8": [{"t": "[Bill Araujo]"}], "topo:1": [{"t": "Ajudando a construir o mercado Brasileiro"}]}};
+  const BAKED={"added": {}, "forms": {"0": {"label": "[Mais que uma Agência]", "name": "A marca", "num": "210M"}, "1": {"label": "[Creators na Agência]", "name": "Comunidade", "num": "2.800+"}, "2": {"label": "[Crescimento Anual]", "name": "Crescimento", "num": "100%"}, "3": {"label": "[Novos acima de 80k]", "name": "DESENVOLVIMENTO ", "num": "220"}, "4": {"label": "[Parceiros e Colaboradores]", "name": "TIME", "num": "41"}}, "hidden": ["topo"], "order": ["abertura", "dia", "numeros", "mercado", "topo", "gente", "shop", "futuro", "juninho", "presenteadores", "rostos", "sistema", "fechamento"], "photos": {}, "texts": {"dia:13": [{"t": "Confraternização "}], "dia:3": [{"t": "09h — 15h"}], "dia:4": [{"t": "Talks"}], "dia:5": [{"t": "Bradesco"}], "dia:6": [{"t": "Competição"}], "dia:9": [{"t": "Fotos"}], "futuro:2": [{"t": "ESCRITÓRIO "}], "futuro:3": [{"t": "1º Trimestre 2027"}], "futuro:4": [{"t": "UNIKE FAME"}], "futuro:5": [{"t": "1º Semestre 2027"}], "futuro:6": [{"t": "UNIKE ALL STARS"}], "futuro:7": [{"t": "2º Semestre 2027"}], "rostos:10": [{"t": "[Chiquitita]"}], "rostos:4": [{"t": "[Dentinho]"}], "rostos:6": [{"t": "[Dani Russo]"}], "rostos:8": [{"t": "[Bill Araujo]"}], "topo:1": [{"t": "Ajudando a construir o mercado Brasileiro"}]}};
   try{state=JSON.parse(JSON.stringify(BAKED));applyState();lastSnap=JSON.stringify(state)}catch(e){}
   // conectar ao armazenamento
   (async()=>{
