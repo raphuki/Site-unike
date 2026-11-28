@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abertura Unike Office Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Palco único roxo escuro com uma cor de destaque (--acc). Layout: quadro fixo 1920×1080 (16:9, como PowerPoint) escalado para caber em qualquer tela; tudo em px do quadro. */
+:root{
+  --stage:#1A0B2E; /* roxo escuro */
+  --panel:#27133F;
+  --ink:#F7F2FF;
+  --mute:#B7A8D6;
+  --acc:#FF3D9A;   /* cor de destaque */
+  --hot:var(--acc);
+  --gold:#B89CF0;  /* lilás da marca */
+  --deep:#3D005C;  /* roxo profundo da marca */
+  --mark:#FFC23D;  /* só para marcar espaços a preencher */
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{position:fixed;inset:0;width:100%;height:100%;background:#0E0619;color:var(--ink);font-family:var(--body);overflow:hidden}
+.deck{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--stage);overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 140px;gap:36px;
+  opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.slide:first-child{opacity:1;visibility:visible}
+.deck.ready .slide:first-child:not(.on){opacity:0;visibility:hidden}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.04}
+h1{font-size:140px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:84px;font-weight:900;letter-spacing:-.01em}
+h3{font-size:34px;font-weight:700}
+p{font-size:30px;color:var(--mute);max-width:60ch;line-height:1.4}
+.eyebrow{font-family:var(--display);font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:var(--hot)}
+.hot{color:var(--hot)} .gold{color:var(--gold)}
+.ph{outline:3px dashed rgba(255,255,255,.45);outline-offset:6px;border-radius:8px}
+.in{transform:translateY(40px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.on .in{transform:none;opacity:1}
+.on .d1{transition-delay:.15s}.on .d2{transition-delay:.3s}.on .d3{transition-delay:.45s}.on .d4{transition-delay:.6s}.on .d5{transition-delay:.75s}
+/* abertura */
+#fx{position:absolute;inset:0;width:1920px;height:1080px}
+.s-open{align-items:center;text-align:center}
+#logoReal{position:absolute;left:50%;top:432px;transform:translate(-50%,-50%);height:600px;opacity:0;transition:opacity 1.2s ease}
+#logoReal.show{opacity:1}
+.s-open .tag{position:absolute;bottom:110px;left:0;right:0}
+/* agenda */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.act{background:var(--panel);border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;gap:24px;border-top:8px solid var(--hot)}
+.act.night{border-top-color:var(--gold)}
+.act .when{font-family:var(--display);font-size:52px;font-weight:900;font-variant-numeric:tabular-nums}
+.act ul{list-style:none;display:flex;flex-wrap:wrap;gap:14px}
+.act li{font-size:26px;font-weight:600;padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.08)}
+/* números + símbolo */
+.numbers{display:grid;grid-template-columns:820px 1fr;gap:60px;align-items:center;height:100%}
+.sym{width:820px;height:820px}
+.sym g.pc{transition:transform 1.3s cubic-bezier(.65,0,.2,1),opacity 1s ease;transform-box:view-box;transform-origin:0 0}
+.numside{display:flex;flex-direction:column;gap:28px}
+.form-name{font-family:var(--display);font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.bignum{font-family:var(--display);font-size:200px;font-weight:900;line-height:.95;font-variant-numeric:tabular-nums}
+.numlabel{font-size:40px;font-weight:600;color:var(--ink)}
+.dots{display:flex;gap:12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#3A2458;transition:background .4s}
+.dots i.on{background:var(--hot)}
+.swap{display:flex;flex-direction:column;gap:22px}
+.bignum:empty{display:none}
+body.editing .bignum:empty{display:block;min-height:190px;min-width:320px}
+body.editing .numlabel:empty,body.editing .form-name:empty{min-height:40px;min-width:200px}
+.swap{transition:opacity .35s ease,transform .35s ease}
+.swap.out{opacity:0;transform:translateY(20px)}
+/* gente crescendo */
+.grow{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.gcard{background:var(--panel);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.gcard .photo{width:150px;box-shadow:0 0 0 4px var(--hot)}
+.gcard b{font-size:30px}
+.gline{display:flex;align-items:baseline;gap:18px;font-family:var(--display);font-variant-numeric:tabular-nums}
+.gline .from{font-size:34px;color:var(--mute);text-decoration:line-through;text-decoration-thickness:3px}
+.gline .arrow{font-size:34px;color:var(--hot)}
+.gline .to{font-size:64px;font-weight:900;color:var(--hot)}
+.gcard small{font-size:20px;color:var(--mute)}
+/* creators em destaque */
+.cats{display:grid;gap:32px}
+.cats.c3{grid-template-columns:repeat(3,1fr)}
+.cats.c2{grid-template-columns:repeat(2,1fr)}
+.cat{background:var(--panel);border-radius:24px;padding:30px 32px;display:flex;flex-direction:column;gap:16px;border-top:6px solid var(--acc)}
+.cat h3{font-size:32px}
+.cat .sub{font-size:19px;margin-top:-8px}
+.prow{display:flex;align-items:center;gap:18px}
+.prow .pos{font-family:var(--display);font-weight:900;font-size:34px;color:var(--acc);width:34px;text-align:center}
+.photo.mini{width:84px;flex:none;box-shadow:0 0 0 3px var(--gold);padding-bottom:0;font-size:0}
+.who{display:flex;flex-direction:column;gap:4px;min-width:0}
+.who b{font-size:25px;overflow-wrap:anywhere}
+.who small{font-family:var(--display);font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.period{font-size:18px}
+.vets{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.vet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.photo.vbig{width:240px;box-shadow:0 0 0 6px var(--acc),0 0 90px rgba(255,61,154,.25);font-size:0}
+.vet b{font-size:30px}
+.vet small{font-family:var(--display);font-size:20px;color:var(--gold)}
+/* mercado */
+.market{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.mstat{border-top:6px solid var(--hot);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.mstat b{white-space:nowrap;font-family:var(--display);font-size:62px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mstat span{font-size:24px;font-weight:600;color:var(--ink);line-height:1.3}
+.mstat small{font-size:16px;color:var(--mute)}
+/* topo */
+.s-top{align-items:center;text-align:center}
+.s-top .topsym{height:380px}
+.s-top h2{font-size:96px}
+/* shop */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:center}
+.pillars{display:flex;flex-direction:column;gap:24px}
+.pillar{background:var(--panel);border-radius:18px;padding:30px 36px;display:flex;gap:28px;align-items:center}
+.pillar i{font-style:normal;font-family:var(--display);font-weight:900;color:var(--hot);font-size:38px}
+.pillar strong{font-size:30px}
+/* revelação */
+.s-reveal{align-items:center;text-align:center}
+.curtain{position:absolute;inset:0;display:flex}
+.curtain div{flex:1;background:repeating-linear-gradient(90deg,#2A1545 0 32px,#200F37 32px 64px);transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.s-reveal.open .curtain div:first-child{transform:translateX(-101%)}
+.s-reveal.open .curtain div:last-child{transform:translateX(101%)}
+.hint{position:absolute;bottom:90px;left:0;right:0;font-family:var(--display);letter-spacing:.3em;font-size:22px;color:var(--gold);z-index:3;text-transform:uppercase}
+.s-reveal.open .hint{opacity:0}
+.reveal-body{display:flex;flex-direction:column;align-items:center;gap:28px}
+.photo{width:320px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4A2F72 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#4A2F72 0 45%,#2E1A4A 46%);display:grid;place-items:end center;font-size:16px;color:var(--mute);padding-bottom:12px;box-shadow:0 0 0 8px var(--acc),0 0 120px rgba(255,255,255,.12)}
+/* rostos */
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:32px}
+.face{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.face .photo{width:100%;box-shadow:0 0 0 4px var(--hot)}
+.face.sub .photo{box-shadow:0 0 0 4px var(--gold)}
+.face b{font-size:24px}
+.face small{font-size:18px;color:var(--mute)}
+.legend{display:flex;gap:40px;font-weight:600;color:var(--mute);font-size:22px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;background:var(--hot)}
+.legend span.g::before{background:var(--gold)}
+/* portal */
+.s-portal{align-items:center;text-align:center}
+.ring{width:380px;aspect-ratio:1;border-radius:50%;border:4px solid var(--hot);display:grid;place-items:center;position:relative}
+.ring::before,.ring::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:3px solid rgba(139,107,255,.4);animation:pulse 2.4s infinite}
+.ring::after{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ring b{font-family:var(--display);font-size:110px;font-weight:900;font-variant-numeric:tabular-nums}
+.go{display:inline-block;font-family:var(--display);font-weight:700;font-size:28px;color:#1A0B2E;background:var(--acc);padding:20px 44px;border-radius:999px;text-decoration:none}
+.go:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* futuro */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;background:linear-gradient(90deg,var(--gold),var(--acc))}
+.step{padding-top:56px;position:relative;display:flex;flex-direction:column;gap:12px}
+.step::before{content:"";position:absolute;top:4px;left:0;width:28px;height:28px;border-radius:50%;background:var(--stage);border:5px solid var(--gold)}
+.step em{font-style:normal;font-family:var(--display);color:var(--gold);font-size:20px;letter-spacing:.15em}
+.endlogo{height:520px}
+/* modo edição */
+.edbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:max-content;z-index:30;display:none;gap:6px;align-items:center;background:rgba(14,6,25,.96);border:1px solid #3A2458;border-radius:14px;padding:8px 10px;font:600 13px var(--body);color:#F7F2FF;box-shadow:0 10px 40px rgba(0,0,0,.5);flex-wrap:wrap;max-width:96vw}
+body.editing .edbar{display:flex}
+.edbar button{background:rgba(255,255,255,.09);color:#F7F2FF;border:0;border-radius:8px;padding:8px 11px;font:inherit;cursor:pointer;white-space:nowrap}
+.edbar button:disabled{opacity:.35;cursor:default}
+.edbar button:hover{background:rgba(255,255,255,.18)}
+.edbar button.pri{background:var(--acc);color:#1A0B2E}
+.edbar .sep{width:1px;height:22px;background:#3A2458;margin:0 4px}
+.edbar .st{color:#B7A8D6;min-width:90px;text-align:center}
+.edbar .pos{min-width:70px;text-align:center;color:#B7A8D6}
+body.editing #formName,body.editing #bigNum,body.editing #numLabel,body.editing [data-k]{outline:2px dashed rgba(255,61,154,.55);outline-offset:4px;cursor:text;border-radius:6px}
+body.editing #formName:focus,body.editing #bigNum:focus,body.editing #numLabel:focus,body.editing [data-k]:focus{outline:3px solid var(--acc);background:rgba(255,61,154,.08)}
+body.editing .photo{cursor:pointer}
+body.editing .curtain,body.editing .hint{display:none}
+body.editing .in{transform:none!important;opacity:1!important;transition:none!important}
+.hidtag{display:none}
+body.editing .slide{transition:none}
+body.editing .slide.hid .hidtag{display:block;position:absolute;top:28px;right:40px;font:800 18px var(--display);letter-spacing:.2em;color:#1A0B2E;background:var(--acc);padding:8px 16px;border-radius:999px}
+body.editing .slide.hid{filter:saturate(.5)}
+.photo.has{background-size:cover!important;background-position:center!important;color:transparent!important}
+.edhint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:none;font:600 13px var(--body);color:#B7A8D6;background:rgba(14,6,25,.9);padding:6px 12px;border-radius:8px}
+body.editing .edhint{display:block}
+/* celular deitado: só a apresentação */
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body.editing{-webkit-user-select:auto;user-select:auto}
+@media (orientation:landscape) and (max-height:600px){
+  body:not(.editing) .hud,body:not(.editing) .notes{display:none!important}
+  .bar{height:3px}
+}
+/* controles (fora do quadro) */
+.bar{position:fixed;left:0;bottom:0;height:5px;background:var(--hot);transition:width .5s;z-index:10}
+.hud{position:fixed;right:18px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:10;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;font-weight:600;opacity:.25;transition:opacity .3s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{background:rgba(255,255,255,.08);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.notes{position:fixed;left:18px;bottom:18px;max-width:46ch;background:rgba(22,19,31,.95);border:1px solid #2c2540;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.45;color:#F5F2FA;z-index:10;display:none}
+.notes.show{display:block}
+.notes b{color:#B89CF0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.in{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 · ABERTURA -->
+  <section data-id="abertura" class="slide s-open" data-note="<b>Abertura · 2 min</b><br>Luz baixa, a logo se monta. Boas-vindas e energia lá em cima.">
+    <canvas id="fx" width="1920" height="1080" aria-hidden="true"></canvas>
+    <img id="logoReal" src="assets/logo-branca.svg" alt="Unike">
+    <div class="tag"><div class="eyebrow in d3">Unike Office Day · 30.11.2026 · TikTok SP</div></div>
+  </section>
+
+  <!-- 2 · O DIA -->
+  <section data-id="dia" class="slide" data-note="<b>O dia de hoje · 3 min</b><br>Explicar os dois atos e o que acontece em cada um.">
+    <div class="eyebrow in">Hoje</div>
+    <h2 class="in d1">Um dia inteiro.<br><span class="hot">Dois atos.</span></h2>
+    <div class="acts">
+      <div class="act in d2">
+        <div class="eyebrow">Ato 1 · TikTok SP</div>
+        <div class="when">08h30 — 15h</div>
+        <ul><li>Palestras</li><li>Batalhas entre creators</li><li>Gamificação por QR Code</li><li>Premiação</li><li>Customização de moletom</li><li>Cápsula do tempo</li></ul>
+      </div>
+      <div class="act night in d3">
+        <div class="eyebrow" style="color:var(--gold)">Ato 2 · Oculto, Pinheiros</div>
+        <div class="when">21h — 02h</div>
+        <ul><li>Festa</li><li>Happy hour</li><li>DJ</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · NÚMEROS com o símbolo se transformando -->
+  <section data-id="numeros" class="slide" id="nums" data-note="<b>Números · 4 min</b><br>Cada → mostra um número e o símbolo muda de forma. Números e formas a confirmar.">
+    <div class="numbers">
+      <svg class="sym" id="sym" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B89CF0"/><stop offset=".5" stop-color="#6A42F2"/><stop offset="1" stop-color="#3D005C"/></linearGradient>
+          <linearGradient id="gB" x1=".3" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B89CF0"/><stop offset=".55" stop-color="#6A42F2"/><stop offset="1" stop-color="#3D005C"/></linearGradient>
+        </defs>
+        <g id="pieces"></g>
+      </svg>
+      <div class="numside">
+        <div class="eyebrow">Unike em números</div>
+        <div class="swap" id="numSwap">
+          <div class="form-name" id="formName">A marca</div>
+          <div class="bignum ph" id="bigNum"></div>
+          <div class="numlabel ph" id="numLabel">[frase de abertura dos números]</div>
+        </div>
+        <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 4 · CREATORS EM DESTAQUE -->
+  <section class="slide" data-id="destaque-diamantes-1" data-note="<b>Creators em destaque · Diamantes 1/2 · 2 min</b><br>Top 3 de Lenda do Ano, Dono do Momento e Foguete Unike.">
+    <div class="eyebrow in">Diamantes</div>
+    <h2 class="in d1">Creators em <span class="hot">destaque.</span></h2>
+    <div class="cats c3"><div class="cat in d2"><h3>Lenda do Ano</h3><p class="sub">Mais diamantes em 2026</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@magnata7220</b><small>36,9M</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@donbutterfly</b><small>24,05M</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@pretinhodocee7</b><small>18,7M</small></div></div></div><div class="cat in d3"><h3>Dono do Momento</h3><p class="sub">Maior de novembro</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@ramiresalbertino</b><small>3,10M</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@pretinhodocee7</b><small>2,80M</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@magnata7220</b><small>2,53M</small></div></div></div><div class="cat in d4"><h3>Foguete Unike</h3><p class="sub">Quem mais cresceu: set–nov contra jun–ago</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@ramiresalbertino</b><small>+9,71M</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@jalex223</b><small>+2,84M</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@7ucaslimaaa</b><small>+2,40M</small></div></div></div></div>
+    <p class="period in d5">1º/01 a 25/11/2026 · dados do LIVE Backstage</p>
+  </section>
+  <section class="slide" data-id="destaque-diamantes-2" data-note="<b>Creators em destaque · Diamantes 2/2 · 2 min</b><br>Top 3 de Revelação 2026 e Virada do Ano.">
+    <div class="eyebrow in">Diamantes</div>
+    <h2 class="in d1">Creators em <span class="hot">destaque.</span></h2>
+    <div class="cats c2"><div class="cat in d2"><h3>Revelação 2026</h3><p class="sub">Os melhores entre quem entrou este ano</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@pretinhodocee7</b><small>18,7M</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@fabrinimuniz25</b><small>10,9M</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@rairaimanchi</b><small>10,1M</small></div></div></div><div class="cat in d3"><h3>Virada do Ano</h3><p class="sub">Veteranos que mais cresceram</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@labibemusic</b><small>2,68M → 4,41M</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@irisandrade__</b><small>1,40M → 2,79M</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@carolib_</b><small>2,27M → 3,41M</small></div></div></div></div>
+    <p class="period in d5">1º/01 a 25/11/2026 · dados do LIVE Backstage</p>
+  </section>
+  <section class="slide" data-id="destaque-esforco" data-note="<b>Creators em destaque · Esforço e constância · 2 min</b><br>Top 3 de Maratonista, Presença Total e Level Up.">
+    <div class="eyebrow in">Esforço e constância</div>
+    <h2 class="in d1">Creators em <span class="hot">destaque.</span></h2>
+    <div class="cats c3"><div class="cat in d2"><h3>Maratonista</h3><p class="sub">Mais horas de LIVE</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@jhoybarcellos</b><small>3.018 h</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@soouzattk</b><small>2.793 h</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@lanachico</b><small>2.771 h</small></div></div></div><div class="cat in d3"><h3>Presença Total</h3><p class="sub">Mais dias de LIVE</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@pitoco.o.caoguru</b><small>Todos os dias</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@1012antoniofrota</b><small>Todos os dias</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@guerreiraelenamaria</b><small>Falhou só 1 dia</small></div></div></div><div class="cat in d4"><h3>Level Up</h3><p class="sub">Mais meses subindo de nível</p><div class="prow"><span class="pos">1</span><div class="photo mini"></div><div class="who"><b>@irisandrade__</b><small>6 meses</small></div></div><div class="prow"><span class="pos">2</span><div class="photo mini"></div><div class="who"><b>@carioca_ninha</b><small>6 meses</small></div></div><div class="prow"><span class="pos">3</span><div class="photo mini"></div><div class="who"><b>@mwrlinn</b><small>6 meses</small></div></div></div></div>
+    <p class="period in d5">1º/01 a 25/11/2026 · dados do LIVE Backstage</p>
+  </section>
+  <section class="slide" data-id="veteranos" data-note="<b>Veteranos · 2 min</b><br>Homenagem a quem está com a gente há muito tempo e segue fazendo live.">
+    <div class="eyebrow in">Homenagem</div>
+    <h2 class="in d1">Nossos <span class="hot">veteranos.</span></h2>
+    <p class="in d1">Uma homenagem a quem está com a gente há muito tempo.</p>
+    <div class="vets"><div class="vet in d2"><div class="photo vbig"></div><b>@labibemusic</b><small>1 ano e 10 meses de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@jeimaoo</b><small>1 ano e 8 meses de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@carolinatricx</b><small>1 ano e 4 meses de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@foxxyadri</b><small>1 ano e 1 mês de Unike</small></div></div>
+  </section>
+
+  <!-- 5 · MERCADO E ECONOMIA DE CRIADORES -->
+  <section data-id="mercado" class="slide" data-note="<b>Mercado e economia de criadores · 3 min</b><br>Só dados de lives e criadores (fonte embaixo de cada número).">
+    <h2 class="in d1">Mercado e economia <span class="hot">de criadores.</span></h2>
+    <div class="market">
+      <div class="mstat in d2"><b>US$ 480 bi</b><span>economia de criadores no mundo até 2027 (era ~US$ 250 bi em 2023)</span><small>Goldman Sachs</small></div>
+      <div class="mstat in d3"><b>134 mi</b><span>usuários do TikTok no Brasil</span><small>TikTok, jun/2026</small></div>
+      <div class="mstat in d4"><b>~50%</b><span>da audiência de lives do mundo já está no TikTok LIVE</span><small>Stream Hatchet, 1º tri/2026</small></div>
+      <div class="mstat in d5"><b>US$ 15 bi</b><span>mercado de lives no Brasil em 2034 (US$ 2,4 bi em 2025)</span><small>IMARC Group</small></div>
+    </div>
+  </section>
+
+  <!-- 6 · UNIKE NO TOPO -->
+  <section data-id="topo" class="slide s-top" data-note="<b>Unike no topo · 2 min</b><br>Colocar a Unike no topo do mercado de lives no Brasil. Trazer o dado que comprova.">
+    <svg class="topsym in" viewBox="290 280 500 520" aria-hidden="true"><path d="M 488.554688 636.8125 C 483.121094 637.066406 477.777344 636.910156 472.585938 636.359375 C 457.144531 636.15625 446.1875 630.699219 442.636719 627.996094 C 438.628906 626.042969 434.867188 623.785156 431.40625 621.246094 C 417.839844 611.28125 403.097656 595.828125 403.097656 569.21875 L 403.097656 429.601562 C 403.097656 416.8125 404.515625 406.195312 407.152344 398.703125 C 408.402344 395.152344 409.609375 393.136719 410.484375 392.019531 C 411.289062 390.988281 411.917969 390.570312 412.378906 390.328125 C 415.332031 388.796875 417.609375 388.613281 421.515625 389.949219 C 422.464844 390.273438 423.269531 390.730469 424.207031 391.777344 C 425.285156 392.976562 426.859375 395.335938 428.523438 399.925781 C 432.054688 409.671875 433.703125 423.753906 433.398438 440.121094 C 432.554688 485.71875 434.984375 553.363281 439.011719 597.652344 L 453.289062 586.949219 L 460.460938 581.570312 L 502.710938 549.902344 L 510.039062 544.410156 L 524.75 533.382812 C 523.585938 501.949219 523.046875 465.21875 523.484375 441.792969 C 523.878906 420.511719 522.15625 393.871094 513.238281 369.261719 C 504.035156 343.851562 485.394531 316.589844 450.644531 304.722656 C 427.15625 296.703125 398.925781 295.859375 370.917969 310.371094 C 344.179688 324.222656 329.679688 347.417969 322.148438 368.839844 C 314.785156 389.789062 313 411.75 313 429.601562 L 313 574.304688 C 313 624.210938 343.0625 668.125 378.066406 693.828125 C 412.144531 718.851562 453.75 728.609375 492.792969 726.773438 C 567.742188 723.246094 655.445312 672.347656 655.445312 571.863281 L 655.445312 414.464844 L 565.34375 372.753906 L 565.34375 571.863281 C 565.34375 606.949219 534.882812 634.632812 488.554688 636.8125 Z M 488.554688 636.8125" fill="url(#gA)"/><path d="M 733.488281 709.65625 C 756.316406 675.824219 767 635.40625 767 601.554688 L 767 475.722656 L 676.902344 434.011719 L 676.902344 570.464844 C 676.902344 591.136719 675.113281 611.835938 670.128906 631.898438 C 660.882812 660.628906 637.984375 697.503906 581.300781 724.878906 C 565.085938 732.707031 546.320312 739.808594 524.65625 745.789062 C 509.523438 749.390625 495.828125 751.699219 485.199219 752.894531 C 500.3125 760.609375 528.925781 771.472656 562.160156 776.710938 C 587.742188 780.746094 616.066406 781.453125 643.078125 774.828125 C 662.027344 770.074219 678.710938 761.9375 693.113281 751.613281 C 711.953125 738.492188 725.558594 722.9375 733.488281 709.65625 Z M 733.488281 709.65625" fill="url(#gB)"/></svg>
+    <h2 class="in d1">A Unike no topo das <span class="hot">lives no Brasil.</span></h2>
+    <p class="in d2 ph">[dado que comprova: posição no ranking, prêmio, volume]</p>
+  </section>
+
+  <!-- SHOP (comentário rápido) -->
+  <section data-id="shop" class="slide" style="align-items:center;text-align:center" data-note="<b>Shop · 1 min</b><br>Só comentar: estamos no Shop e crescendo. Sem números.">
+    <div class="eyebrow in">TikTok Shop</div>
+    <h2 class="in d1" style="font-size:110px">Estamos no Shop.<br><span class="hot">E crescendo.</span></h2>
+  </section>
+
+  <!-- 5 · REVELAÇÃO -->
+  <section data-id="juninho" class="slide s-reveal" id="reveal" data-note="<b>Anúncio · 2 min</b><br>Segurar o suspense. → abre a cortina, → de novo avança.">
+    <div class="reveal-body">
+      <div class="eyebrow">Nova parceria</div>
+      <div class="photo ph">[foto]</div>
+      <h1 class="gold">Juninho Manela</h1>
+      <p>agora junto com a Unike.</p>
+    </div>
+    <div class="curtain" aria-hidden="true"><div></div><div></div></div>
+    <div class="hint">Temos um anúncio</div>
+  </section>
+
+  <!-- 6 · PRESENTEADORES -->
+  <section data-id="presenteadores" class="slide" data-note="<b>Presenteadores · 2 min</b><br>Chamar cada um pelo nome.">
+    <div class="eyebrow in">Reforço no time</div>
+    <h2 class="in d1">Os presenteadores <span class="hot">chegaram pra somar.</span></h2>
+    <div class="faces">
+      <div class="face in d2"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+      <div class="face in d2"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+      <div class="face in d3"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+      <div class="face in d3"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+      <div class="face in d4"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+      <div class="face in d4"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[@perfil]</small></div>
+    </div>
+  </section>
+
+  <!-- 7 · ROSTOS CONHECIDOS -->
+  <section data-id="rostos" class="slide" data-note="<b>Rostos conhecidos · 3 min</b><br>Famosos e subs da agência.">
+    <div class="eyebrow in">Quem está com a gente</div>
+    <h2 class="in d1">Rostos <span class="hot">conhecidos.</span></h2>
+    <div class="legend in d1"><span>Famosos</span><span class="g">Subs da agência</span></div>
+    <div class="faces">
+      <div class="face in d2"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[seguidores]</small></div>
+      <div class="face in d2"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[seguidores]</small></div>
+      <div class="face in d3"><div class="photo ph">[foto]</div><b class="ph">[nome]</b><small>[seguidores]</small></div>
+      <div class="face sub in d3"><div class="photo ph">[foto]</div><b class="ph">[sub]</b><small>[agência]</small></div>
+      <div class="face sub in d4"><div class="photo ph">[foto]</div><b class="ph">[sub]</b><small>[agência]</small></div>
+      <div class="face sub in d4"><div class="photo ph">[foto]</div><b class="ph">[sub]</b><small>[agência]</small></div>
+    </div>
+  </section>
+
+  <!-- 8 · PORTAL DO SISTEMA -->
+  <section data-id="sistema" class="slide s-portal" id="portal" data-note="<b>Sistema · 15 min ao vivo</b><br>Clique em “Abrir o sistema”, faça a demo no site e volte para esta aba.">
+    <div class="eyebrow in">Agora, ao vivo</div>
+    <div class="ring in d1"><b id="cd">3</b></div>
+    <h2 class="in d2">O sistema do <span class="hot">creator Unike.</span></h2>
+    <a class="go in d3" href="https://unikecreator.com.br/" target="_blank" rel="noopener">Abrir o sistema ↗</a>
+    <p class="in d4" style="font-family:var(--display);font-size:26px">unikecreator.com.br</p>
+  </section>
+
+  <!-- 9 · FUTURO -->
+  <section data-id="futuro" class="slide" data-note="<b>Futuro · 3 min</b><br>Para onde a Unike vai. Preencher com os seus próximos passos.">
+    <div class="eyebrow in">Daqui pra frente</div>
+    <h2 class="in d1">O futuro <span class="hot">é Unike.</span></h2>
+    <div class="timeline">
+      <div class="step in d2"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 1]</h3></div>
+      <div class="step in d3"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 2]</h3></div>
+      <div class="step in d4"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 3]</h3></div>
+    </div>
+  </section>
+
+  <!-- 10 · FECHAMENTO -->
+  <section data-id="fechamento" class="slide" style="align-items:center;text-align:center" data-note="<b>Fechamento · 2 min</b><br>Chamar a próxima atividade do dia.">
+    <div class="eyebrow in">Bem-vindos à</div>
+    <img class="endlogo in d1" src="assets/logo-branca.svg" alt="Unike">
+    <p class="in d2 ph">[Próxima atividade: ex. primeira palestra às __h]</p>
+  </section>
+
+</div>
+
+<div class="edbar" id="edbar" role="toolbar" aria-label="Edição da apresentação">
+  <button id="e-prev" type="button" title="Slide anterior">◀</button><span class="pos" id="e-pos">1 / 13</span><button id="e-next" type="button" title="Próximo slide">▶</button>
+  <span class="sep"></span>
+  <button id="e-left" type="button" title="Mover este slide para trás">⇠ Mover</button><button id="e-right" type="button" title="Mover este slide para frente">Mover ⇢</button>
+  <button id="e-hide" type="button">Ocultar slide</button>
+  <button id="e-add" type="button">+ Novo slide</button>
+  <button id="e-del" type="button" hidden>Excluir slide</button>
+  <span class="sep"></span>
+  <button id="e-undo" type="button" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button><button id="e-redo" type="button" title="Refazer (Ctrl+Y)" disabled>↷ Refazer</button>
+  <span class="sep"></span>
+  <button id="e-hl" type="button" title="Selecione um trecho e clique para destacar na cor">Destaque</button>
+  <span class="sep"></span>
+  <span class="st" id="e-st">—</span>
+  <button id="e-done" class="pri" type="button">Concluir</button>
+</div>
+<div class="edhint">Clique num texto para escrever · Enter = quebra de linha · clique numa foto para trocar · Esc sai do texto</div>
+<input type="file" id="e-file" accept="image/*" hidden>
+<template id="tpl-texto">
+  <section class="slide" data-note="<b>Slide novo</b>">
+    <div class="eyebrow in">[chamada]</div>
+    <h2 class="in d1">[título]</h2>
+    <p class="in d2">[texto]</p>
+  </section>
+</template>
+<div class="bar" id="bar"></div>
+<div class="notes" id="notes"></div>
+<div class="hud">
+  <span id="clock">00:00</span>
+  <span id="count">1 / 13</span>
+  <button id="nb" type="button" aria-label="Mostrar notas (N)">Notas</button>
+  <button id="fs" type="button" aria-label="Tela cheia (F)">Tela cheia</button>
+  <button id="eb" type="button" aria-label="Editar (E)" hidden>Editar</button>
+</div>
+
+<script>
+/* ---------- símbolo oficial (vetor do arquivo Variação 7) ---------- */
+const PATH={A:"M 488.554688 636.8125 C 483.121094 637.066406 477.777344 636.910156 472.585938 636.359375 C 457.144531 636.15625 446.1875 630.699219 442.636719 627.996094 C 438.628906 626.042969 434.867188 623.785156 431.40625 621.246094 C 417.839844 611.28125 403.097656 595.828125 403.097656 569.21875 L 403.097656 429.601562 C 403.097656 416.8125 404.515625 406.195312 407.152344 398.703125 C 408.402344 395.152344 409.609375 393.136719 410.484375 392.019531 C 411.289062 390.988281 411.917969 390.570312 412.378906 390.328125 C 415.332031 388.796875 417.609375 388.613281 421.515625 389.949219 C 422.464844 390.273438 423.269531 390.730469 424.207031 391.777344 C 425.285156 392.976562 426.859375 395.335938 428.523438 399.925781 C 432.054688 409.671875 433.703125 423.753906 433.398438 440.121094 C 432.554688 485.71875 434.984375 553.363281 439.011719 597.652344 L 453.289062 586.949219 L 460.460938 581.570312 L 502.710938 549.902344 L 510.039062 544.410156 L 524.75 533.382812 C 523.585938 501.949219 523.046875 465.21875 523.484375 441.792969 C 523.878906 420.511719 522.15625 393.871094 513.238281 369.261719 C 504.035156 343.851562 485.394531 316.589844 450.644531 304.722656 C 427.15625 296.703125 398.925781 295.859375 370.917969 310.371094 C 344.179688 324.222656 329.679688 347.417969 322.148438 368.839844 C 314.785156 389.789062 313 411.75 313 429.601562 L 313 574.304688 C 313 624.210938 343.0625 668.125 378.066406 693.828125 C 412.144531 718.851562 453.75 728.609375 492.792969 726.773438 C 567.742188 723.246094 655.445312 672.347656 655.445312 571.863281 L 655.445312 414.464844 L 565.34375 372.753906 L 565.34375 571.863281 C 565.34375 606.949219 534.882812 634.632812 488.554688 636.8125 Z M 488.554688 636.8125",B:"M 733.488281 709.65625 C 756.316406 675.824219 767 635.40625 767 601.554688 L 767 475.722656 L 676.902344 434.011719 L 676.902344 570.464844 C 676.902344 591.136719 675.113281 611.835938 670.128906 631.898438 C 660.882812 660.628906 637.984375 697.503906 581.300781 724.878906 C 565.085938 732.707031 546.320312 739.808594 524.65625 745.789062 C 509.523438 749.390625 495.828125 751.699219 485.199219 752.894531 C 500.3125 760.609375 528.925781 771.472656 562.160156 776.710938 C 587.742188 780.746094 616.066406 781.453125 643.078125 774.828125 C 662.027344 770.074219 678.710938 761.9375 693.113281 751.613281 C 711.953125 738.492188 725.558594 722.9375 733.488281 709.65625 Z M 733.488281 709.65625"};
+
+const BOX={A:[313,296,655.5,727],B:[485,434,767,781]};
+const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+const I=[1,0,0,1,0,0],T=(x,y)=>[1,0,0,1,x,y],S=(x,y=x)=>[x,0,0,y,0,0];
+const R=(d,cx=0,cy=0)=>{const r=d*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return mul(mul(T(cx,cy),[c,s,-s,c,0,0]),T(-cx,-cy))};
+const C=(...m)=>m.reduce(mul,I);
+/* formações (mesmas do estudo do símbolo); cada uma acompanha um número */
+const FORMS=[
+ {name:'A marca',num:'',label:'[frase de abertura dos números]',items:[['A',I],['B',I]]},
+ {name:'Comunidade',num:'1.000+',label:'[creators na agência]',items:[0,120,240].map(a=>['A',C(R(a,540,760),T(0,-60))])},
+ {name:'Crescimento',num:'500',label:'[lives por mês]',items:[['A',I],['B',I],['B',C(T(540,540),S(1.25),T(-540,-540),T(70,38))],['B',C(T(540,540),S(1.55),T(-540,-540),T(118,64))]]},
+ {name:'Conexão',num:'10M',label:'[diamantes / receita]',items:[['A',T(-90,-120)],['A',C(R(180,540,540),T(-90,-120))]]},
+ {name:'Acolhimento',num:'50',label:'[pessoas no time]',items:[['A',I],['B',I],['B',C(T(980,0),S(-1,1))]]},
+];
+const POOL={A:3,B:3};
+function bbox(items){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const [k,m] of items){const b=BOX[k];for(const [x,y] of [[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]]){
+    const X=m[0]*x+m[2]*y+m[4],Y=m[1]*x+m[3]*y+m[5];x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}}
+  return [x0,y0,x1,y1]}
+const piecesG=document.getElementById('pieces'), els={A:[],B:[]};
+for(const k of ['A','B'])for(let n=0;n<POOL[k];n++){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',PATH[k]);p.setAttribute('fill','url(#g'+k+')');
+  g.appendChild(p);piecesG.appendChild(g);els[k].push(g)}
+function form(idx){
+  const f=FORMS[idx];const [x0,y0,x1,y1]=bbox(f.items);const s=Math.min(860/(x1-x0),860/(y1-y0));
+  const fit=C(T(500,500),S(s),T(-(x0+x1)/2,-(y0+y1)/2));
+  const used={A:0,B:0};let base={A:null,B:null};
+  for(const [k,m] of f.items){const M=mul(fit,m);const g=els[k][used[k]++];base[k]=base[k]||M;
+    g.style.transform='matrix('+M.map(v=>v.toFixed(4)).join(',')+')';g.style.opacity=1}
+  for(const k of ['A','B'])for(let n=used[k];n<POOL[k];n++){const g=els[k][n];
+    const M=base[k]||(base.A||base.B);g.style.transform='matrix('+M.map(v=>v.toFixed(4)).join(',')+')';g.style.opacity=0}
+}
+let numStep=0;
+function setNum(idx,animate){
+  numStep=idx;const f=FORMS[idx],sw=document.getElementById('numSwap');
+  form(idx);
+  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<idx));
+  const apply=()=>{document.getElementById('formName').textContent=f.name;const bn=document.getElementById('bigNum'),nl=document.getElementById('numLabel');bn.textContent=f.num;nl.textContent=f.label;bn.classList.toggle('ph',!f.edited);nl.classList.toggle('ph',!f.edited);sw.classList.remove('out')};
+  if(animate){sw.classList.add('out');setTimeout(apply,350)}else apply();
+}
+
+(function(){
+  const deck=document.getElementById('deck');
+  let slides=[...deck.querySelectorAll('.slide')];
+  let editing=false;
+  const allSlides=()=>[...deck.querySelectorAll('.slide')];
+  function recompute(){const cur=slides[i];slides=allSlides().filter(x=>editing||!x.classList.contains('hid'));const j=slides.indexOf(cur);i=j<0?Math.min(i,slides.length-1):j}
+  const bar=document.getElementById('bar'),count=document.getElementById('count');
+  const notes=document.getElementById('notes'),reveal=document.getElementById('reveal'),nums=document.getElementById('nums');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,t0=null;
+  deck.classList.add('ready');
+  function fit(){const vw=document.documentElement.clientWidth||innerWidth,vh=document.documentElement.clientHeight||innerHeight;const k=Math.min(vw/1920,vh/1080);deck.style.transform='scale('+k+') translate(-50%,-50%)'}
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
+
+  let cdTimer;
+  function portal(){clearInterval(cdTimer);const cd=document.getElementById('cd');let n=3;cd.textContent=n;
+    cdTimer=setInterval(()=>{n--;cd.textContent=n>0?n:'ON';if(n<=0)clearInterval(cdTimer)},900)}
+  function show(n,back){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    allSlides().forEach(x=>x.classList.toggle('on',x===slides[i]));
+    const s=slides[i];
+    if(s!==reveal||editing)reveal.classList.toggle('open',editing);
+    if(s===nums)setNum(back?FORMS.length-1:0,false);
+    if(s.id==='portal')portal();
+    if(s.dataset.id==='abertura')startFx();
+    if(window.__onShow)window.__onShow(s);
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    notes.innerHTML=s.dataset.note||'';
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+  function next(){
+    if(!t0)t0=Date.now();
+    if(slides[i]===reveal&&!reveal.classList.contains('open')){reveal.classList.add('open');return}
+    if(slides[i]===nums&&numStep<FORMS.length-1){setNum(numStep+1,true);return}
+    show(i+1);
+  }
+  function prev(){
+    if(slides[i]===nums&&numStep>0){setNum(numStep-1,true);return}
+    show(i-1,true);
+  }
+  addEventListener('keydown',e=>{
+    if(e.target&&e.target.isContentEditable){if(e.key==='Escape')e.target.blur();return}
+    if((e.key==='e'||e.key==='E')&&window.__toggleEdit){window.__toggleEdit();return}
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')fs();
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+  });
+  const phoneLand=()=>matchMedia('(orientation:landscape) and (max-height:600px)').matches;
+  document.body.addEventListener('click',e=>{if(editing||e.target.closest('a,button,.hud,.notes,.edbar,input'))return;
+    if(phoneLand()&&document.fullscreenEnabled&&!document.fullscreenElement){try{document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}return}
+    (e.clientX<innerWidth/2)?prev():next()});
+  function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+  document.getElementById('fs').onclick=fs;
+  document.getElementById('nb').onclick=()=>notes.classList.toggle('show');
+  setInterval(()=>{if(!t0)return;const s=Math.floor((Date.now()-t0)/1000);
+    document.getElementById('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+
+  /* Abertura: partículas formam a logo oficial e dão lugar ao arquivo vetorial */
+  const ACC=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#FF3D9A';
+  const cv=document.getElementById('fx'),cx=cv.getContext('2d'),W=1920,H=1080;
+  const logoImg=new Image();logoImg.src='assets/logo-branca.svg';
+  let raf;
+  function targets(){
+    const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+    const h=600,w=h*480/600;c.drawImage(logoImg,(W-w)/2,432-h/2,w,h);
+    const d=c.getImageData(0,0,W,H).data,pts=[],gap=6;
+    for(let y=0;y<H;y+=gap)for(let x=0;x<W;x+=gap)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+    return pts;
+  }
+  function startFx(){
+    cancelAnimationFrame(raf);
+    if(!logoImg.complete){logoImg.onload=startFx;return}
+    const real=document.getElementById('logoReal');real.classList.remove('show');
+    cx.fillStyle='#1A0B2E';cx.fillRect(0,0,W,H);
+    let pts;try{pts=targets()}catch(e){real.classList.add('show');return}
+    const parts=pts.map(([x,y])=>{const a=Math.random()*Math.PI*2,r=1200*(.6+Math.random()*.5);
+      return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,tx:x,ty:y,hot:Math.random()<.3,delay:Math.random()*40}});
+    if(reduce){real.classList.add('show');return}
+    let f=0;
+    (function loop(){
+      f++;cx.fillStyle='rgba(26,11,46,.35)';cx.fillRect(0,0,W,H);
+      for(const p of parts){if(f>p.delay){p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06}
+        cx.fillStyle=p.hot?ACC:(p.ty%12?'#F7F2FF':'#B89CF0');cx.fillRect(p.x,p.y,3,3)}
+      if(f===150)real.classList.add('show');
+      if(f>200){cx.fillStyle='rgba(26,11,46,.2)';cx.fillRect(0,0,W,H)}
+      if(slides[i]&&slides[i].dataset.id==='abertura'&&f<260)raf=requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- MODO EDIÇÃO (salvo para todos que abrirem) ---------- */
+  const DEFAULT_ORDER=allSlides().map(x=>x.dataset.id);
+  const SEL='h1,h2,h3,p,li,.eyebrow,.when,b,small,strong,em,.mstat span,.gline span,.legend span,.hint';
+  const SKIP='#numSwap,#numSwap *,#cd,.go,.hud *';
+  let state={order:[],hidden:[],texts:{},forms:{},added:{},photos:{}};
+  let db=null,assets=null,canWrite=true;
+  const $=id=>document.getElementById(id);
+  function keyify(sec){
+    const id=sec.dataset.id;let n=0,pn=0;
+    sec.querySelectorAll(SEL).forEach(el=>{
+      if(el.matches(SKIP))return;
+      let a=el.parentElement,inside=false;
+      while(a&&a!==sec){if(a.matches(SEL)&&!a.matches(SKIP)){inside=true;break}a=a.parentElement}
+      if(inside)return;
+      el.dataset.k=id+':'+(n++);
+    });
+    sec.querySelectorAll('.photo').forEach(el=>{el.dataset.pk=id+':p'+(pn++)});
+    if(!sec.querySelector('.hidtag')){const t=document.createElement('div');t.className='hidtag';t.textContent='OCULTO';sec.appendChild(t)}
+  }
+  function ser(el){const out=[];el.childNodes.forEach(nd=>{
+    if(nd.nodeType===3){if(nd.textContent)out.push({t:nd.textContent})}
+    else if(nd.nodeName==='BR')out.push({br:1});
+    else if(nd.nodeType===1){
+      if(nd.nodeName==='DIV'&&out.length)out.push({br:1});
+      const h=nd.classList.contains('hot')||nd.classList.contains('gold');
+      nd.childNodes.forEach(c=>{if(c.nodeName==='BR')out.push({br:1});else if(c.textContent)out.push(h?{t:c.textContent,h:1}:{t:c.textContent})});
+    }});return out}
+  function deser(el,runs){
+    if(!Array.isArray(runs))return;el.textContent='';
+    for(const r of runs){
+      if(r&&r.br){el.appendChild(document.createElement('br'));continue}
+      const t=String((r&&r.t)||'');
+      if(r&&r.h){const sp=document.createElement('span');sp.className='hot';sp.textContent=t;el.appendChild(sp)}
+      else el.appendChild(document.createTextNode(t));
+    }
+    el.classList.remove('ph');
+  }
+  function setPhoto(el,id){
+    if(!/^[\w-]+$/.test(String(id||'')))return;
+    el.style.backgroundImage='url("/_blob/'+id+'")';el.classList.add('has');el.classList.remove('ph');
+  }
+  const DEF={},DEFP={};const DEFFORMS=JSON.parse(JSON.stringify(FORMS));
+  function captureDefaults(root){
+    root.querySelectorAll('[data-k]').forEach(el=>{if(!DEF[el.dataset.k])DEF[el.dataset.k]={runs:ser(el),ph:el.classList.contains('ph')}});
+    root.querySelectorAll('[data-pk]').forEach(el=>{if(!(el.dataset.pk in DEFP))DEFP[el.dataset.pk]={ph:el.classList.contains('ph'),txt:el.textContent}});
+  }
+  function buildAdded(id){
+    const sec=$('tpl-texto').content.firstElementChild.cloneNode(true);
+    sec.dataset.id=id;deck.appendChild(sec);keyify(sec);captureDefaults(sec);return sec;
+  }
+  function applyState(){
+    const cur=slides[i],step=numStep;
+    allSlides().forEach(x=>{const id=x.dataset.id||'';if(id.startsWith('novo-')&&!(state.added||{})[id])x.remove()});
+    for(const id of Object.keys(state.added||{})){if(/^novo-[\w-]+$/.test(id)&&!deck.querySelector('[data-id="'+id+'"]'))buildAdded(id)}
+    const exist=new Map(allSlides().map(x=>[x.dataset.id,x]));
+    let order=(state.order||[]).filter(id=>exist.has(id));
+    DEFAULT_ORDER.forEach((id,ix)=>{if(!order.includes(id))order.splice(Math.min(ix,order.length),0,id)});
+    for(const id of exist.keys())if(!order.includes(id))order.push(id);
+    order.forEach(id=>deck.appendChild(exist.get(id)));
+    allSlides().forEach(x=>x.classList.toggle('hid',(state.hidden||[]).includes(x.dataset.id)));
+    deck.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,r=(state.texts||{})[k];
+      if(r)deser(el,r);else if(DEF[k]){deser(el,DEF[k].runs);el.classList.toggle('ph',DEF[k].ph)}});
+    deck.querySelectorAll('[data-pk]').forEach(el=>{const id=(state.photos||{})[el.dataset.pk];
+      if(id)setPhoto(el,id);else{el.style.backgroundImage='';el.classList.remove('has');const d=DEFP[el.dataset.pk];if(d){el.classList.toggle('ph',d.ph);if(!el.textContent)el.textContent=d.txt}}});
+    DEFFORMS.forEach((f,n)=>{FORMS[n].name=f.name;FORMS[n].num=f.num;FORMS[n].label=f.label;FORMS[n].edited=false});
+    for(const [ix,f] of Object.entries(state.forms||{})){const n=+ix;if(FORMS[n]&&f){['name','num','label'].forEach(x=>{if(typeof f[x]==='string')FORMS[n][x]=f[x]});FORMS[n].edited=true}}
+    setEditable(editing);recompute();
+    const j=slides.indexOf(cur);show(j<0?i:j);
+    if(cur===nums&&slides[i]===nums)setNum(step,false);
+  }
+  /* desfazer / refazer */
+  let hist=[],fut=[],lastSnap=JSON.stringify(state);
+  function updUndo(){$('e-undo').disabled=!hist.length;$('e-redo').disabled=!fut.length}
+  function commit(){const c=JSON.stringify(state);if(lastSnap===null){lastSnap=c;return}if(c===lastSnap)return;hist.push(lastSnap);if(hist.length>150)hist.shift();fut=[];lastSnap=c;updUndo()}
+  function travel(from,to){
+    clearTimeout(saveTimer);commit();if(!from.length)return;
+    to.push(lastSnap);lastSnap=from.pop();state=JSON.parse(lastSnap);
+    if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();
+    applyState();updUndo();doSave(true);
+  }
+  allSlides().forEach(keyify);captureDefaults(deck);
+  // salvar (uma escrita por vez, agrupando digitação)
+  let saveTimer=null,saving=false,again=false;
+  const st=m=>{$('e-st').textContent=m};
+  function queueSave(){st('Editando…');clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700)}
+  async function doSave(skipCommit){
+    if(!skipCommit)commit();
+    if(!db){st('Sem conexão');return}
+    if(saving){again=true;return}
+    saving=true;st('Salvando…');
+    try{await db.doc('deck/state').set(JSON.parse(JSON.stringify(state)));st('Salvo ✓')}
+    catch(e){st(e&&e.code==='invalid_argument'?'Sem permissão':'Erro ao salvar');if(e&&e.code==='invalid_argument')canWrite=false}
+    saving=false;if(again){again=false;doSave(true)}
+  }
+  function currentOrder(){return allSlides().map(x=>x.dataset.id)}
+  function onInput(e){
+    const el=e.target.closest('[data-k],#formName,#bigNum,#numLabel');if(!el)return;
+    if(el.closest('#numSwap')){
+      const f=FORMS[numStep];f.name=$('formName').textContent;f.num=$('bigNum').textContent;f.label=$('numLabel').textContent;f.edited=true;
+      state.forms[numStep]={name:f.name,num:f.num,label:f.label};
+    }else{state.texts[el.dataset.k]=ser(el);el.classList.remove('ph')}
+    queueSave();
+  }
+  deck.addEventListener('input',onInput);
+  deck.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();document.execCommand('insertLineBreak')}});
+  deck.addEventListener('paste',e=>{if(!e.target.isContentEditable)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+  function setEditable(on){
+    deck.querySelectorAll('[data-k],#formName,#bigNum,#numLabel').forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
+  }
+  function refreshBar(){
+    const s=slides[i];if(!s)return;
+    $('e-pos').textContent=(i+1)+' / '+slides.length;
+    $('e-hide').textContent=s.classList.contains('hid')?'Mostrar slide':'Ocultar slide';
+    $('e-del').hidden=!(s.dataset.id||'').startsWith('novo-');
+  }
+  window.__onShow=()=>{if(editing)refreshBar()};
+  window.__toggleEdit=()=>{
+    if(!db&&!editing){st('Sem conexão');}
+    editing=!editing;document.body.classList.toggle('editing',editing);if(!editing)reveal.classList.remove('open');
+    setEditable(editing);recompute();show(i);refreshBar();
+    if(editing&&!canWrite)st('Sem permissão');
+    if(!editing&&document.activeElement)document.activeElement.blur();
+  };
+  $('eb').onclick=()=>window.__toggleEdit();
+  $('e-done').onclick=()=>window.__toggleEdit();
+  $('e-prev').onclick=()=>prev();
+  $('e-next').onclick=()=>next();
+  function move(d){
+    const s=slides[i],all=allSlides(),ix=all.indexOf(s),j=ix+d;if(j<0||j>=all.length)return;
+    if(d<0)deck.insertBefore(s,all[j]);else deck.insertBefore(all[j],s);
+    state.order=currentOrder();recompute();show(slides.indexOf(s));queueSave();
+  }
+  $('e-undo').addEventListener('mousedown',e=>e.preventDefault());$('e-redo').addEventListener('mousedown',e=>e.preventDefault());
+  $('e-undo').onclick=()=>travel(hist,fut);$('e-redo').onclick=()=>travel(fut,hist);
+  addEventListener('keydown',e=>{if(!editing||!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
+    if(e.target&&e.target.isContentEditable&&!e.shiftKey&&k==='z')return;
+    if(k==='z'&&!e.shiftKey){e.preventDefault();travel(hist,fut)}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();travel(fut,hist)}},true);
+  $('e-left').onclick=()=>move(-1);$('e-right').onclick=()=>move(1);
+  $('e-hide').onclick=()=>{const s=slides[i];s.classList.toggle('hid');state.hidden=allSlides().filter(x=>x.classList.contains('hid')).map(x=>x.dataset.id);refreshBar();queueSave()};
+  $('e-add').onclick=()=>{
+    const id='novo-'+Date.now().toString(36);const sec=buildAdded(id);
+    const cur=slides[i];deck.insertBefore(sec,cur.nextSibling);setEditable(true);
+    state.added[id]={type:'texto'};state.order=currentOrder();recompute();show(slides.indexOf(sec));queueSave();
+  };
+  $('e-del').onclick=()=>{
+    const s=slides[i];const id=s.dataset.id;if(!id.startsWith('novo-'))return;
+    if(!$('e-del').dataset.armed){$('e-del').dataset.armed='1';$('e-del').textContent='Confirmar exclusão';setTimeout(()=>{delete $('e-del').dataset.armed;$('e-del').textContent='Excluir slide'},3000);return}
+    delete $('e-del').dataset.armed;$('e-del').textContent='Excluir slide';
+    Object.keys(state.texts).forEach(k=>{if(k.startsWith(id+':'))delete state.texts[k]});
+    delete state.added[id];s.remove();state.order=currentOrder();state.hidden=state.hidden.filter(x=>x!==id);
+    recompute();show(Math.max(0,i-1));queueSave();
+  };
+  $('e-hl').addEventListener('mousedown',e=>e.preventDefault());
+  $('e-hl').onclick=()=>{
+    const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+    const r=sel.getRangeAt(0);const host=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement).closest('[data-k]');if(!host)return;
+    const inHot=(r.startContainer.parentElement||{}).closest&&r.startContainer.parentElement.closest('.hot,.gold');
+    if(inHot&&host.contains(inHot)){inHot.replaceWith(document.createTextNode(inHot.textContent))}
+    else{const t=r.toString();r.deleteContents();const sp=document.createElement('span');sp.className='hot';sp.textContent=t;r.insertNode(sp)}
+    host.normalize();state.texts[host.dataset.k]=ser(host);host.classList.remove('ph');queueSave();
+  };
+  let photoTarget=null;
+  deck.addEventListener('click',e=>{if(!editing)return;const ph=e.target.closest('.photo');if(!ph)return;
+    if(!assets){st('Fotos: sem permissão');return}photoTarget=ph;$('e-file').value='';$('e-file').click()});
+  $('e-file').onchange=async()=>{
+    const f=$('e-file').files[0];if(!f||!photoTarget)return;st('Enviando foto…');
+    try{const a=await assets.upload(f);setPhoto(photoTarget,a.id);state.photos[photoTarget.dataset.pk]=a.id;queueSave()}
+    catch(e){st('Erro na foto')}
+  };
+  const BAKED={"added": {}, "forms": {"0": {"label": "[Mais que uma Agência]", "name": "A marca", "num": "210M"}, "1": {"label": "[Creators na Agência]", "name": "Comunidade", "num": "2.800+"}, "2": {"label": "[Crescimento Anual]", "name": "Crescimento", "num": "100%"}, "3": {"label": "[Novos acima de 80k]", "name": "DESENVOLVIMENTO ", "num": "220"}, "4": {"label": "[Parceiros e Colaboradores]", "name": "TIME", "num": "41"}}, "hidden": [], "order": ["abertura", "dia", "numeros", "mercado", "topo", "gente", "shop", "futuro", "juninho", "presenteadores", "rostos", "sistema", "fechamento"], "photos": {}, "texts": {"dia:13": [{"t": "Confraternização "}], "dia:3": [{"t": "09h — 15h"}], "dia:4": [{"t": "Talks"}], "dia:5": [{"t": "Bradesco"}], "dia:6": [{"t": "Competição"}], "dia:9": [{"t": "Fotos"}], "futuro:2": [{"t": "ESCRITÓRIO "}], "futuro:3": [{"t": "1º Trimestre 2027"}], "futuro:4": [{"t": "UNIKE FAME"}], "futuro:5": [{"t": "1º Semestre 2027"}], "futuro:6": [{"t": "UNIKE ALL STARS"}], "futuro:7": [{"t": "2º Semestre 2027"}], "rostos:10": [{"t": "[Chiquitita]"}], "rostos:4": [{"t": "[Dentinho]"}], "rostos:6": [{"t": "[Dani Russo]"}], "rostos:8": [{"t": "[Bill Araujo]"}], "topo:1": [{"t": "Ajudando a construir o mercado Brasileiro"}]}};
+  try{state=JSON.parse(JSON.stringify(BAKED));applyState();lastSnap=JSON.stringify(state)}catch(e){}
+  // conectar ao armazenamento
+  (async()=>{
+    try{
+      if(!window.claude||!window.claude.use)return;
+      db=await window.claude.use('db');
+      try{assets=await window.claude.use('assets')}catch(e){assets=null}
+      let editor=null;
+      try{const u=await window.claude.use('user');if(u&&u.canEdit)editor=await u.canEdit()}catch(e){}
+      if(db&&editor!==false){$('eb').hidden=false}
+      if(!db)return;
+      const timer=setTimeout(()=>st('Sem conexão'),10000);
+      const snap=await db.doc('deck/state').get();clearTimeout(timer);
+      if(snap.exists){const d=snap.data()||{};
+        state={order:Array.isArray(d.order)?d.order.filter(x=>typeof x==='string'):[],hidden:Array.isArray(d.hidden)?d.hidden.filter(x=>typeof x==='string'):[],
+          texts:(d.texts&&typeof d.texts==='object')?JSON.parse(JSON.stringify(d.texts)):{},forms:(d.forms&&typeof d.forms==='object')?JSON.parse(JSON.stringify(d.forms)):{},
+          added:(d.added&&typeof d.added==='object')?JSON.parse(JSON.stringify(d.added)):{},photos:(d.photos&&typeof d.photos==='object')?JSON.parse(JSON.stringify(d.photos)):{}};
+        applyState();
+      }
+      lastSnap=JSON.stringify(state);updUndo();st('Pronto');
+    }catch(e){st('Sem conexão')}
+  })();
+  const h=parseInt((location.hash||'').replace('#s',''),10);
+  const go=()=>show(isNaN(h)?0:h-1);
+  if(document.fonts)document.fonts.ready.then(go);else go();
+})();
+</script>
+</body>
+</html>
