@@ -144,7 +144,7 @@ body.editing .vspot{display:none}
 .curtain div{flex:1;background:repeating-linear-gradient(90deg,#2A1545 0 32px,#200F37 32px 64px);transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
 .s-reveal.open .curtain div:first-child{transform:translateX(-101%)}
 .s-reveal.open .curtain div:last-child{transform:translateX(101%)}
-.hint{position:absolute;bottom:90px;left:0;right:0;font-family:var(--display);letter-spacing:.3em;font-size:22px;color:var(--gold);z-index:3;text-transform:uppercase}
+.hint{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);font-family:var(--display);font-weight:900;font-size:96px;line-height:1.05;color:var(--ink);z-index:3;text-align:center;transition:opacity .4s}
 .s-reveal.open .hint{opacity:0}
 .reveal-body{display:flex;flex-direction:column;align-items:center;gap:28px}
 .photo{width:320px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4A2F72 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#4A2F72 0 45%,#2E1A4A 46%);display:grid;place-items:end center;font-size:16px;color:var(--mute);padding-bottom:12px;box-shadow:0 0 0 8px var(--acc),0 0 120px rgba(255,255,255,.12)}
@@ -338,7 +338,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
       <p>agora junto com a Unike.</p>
     </div>
     <div class="curtain" aria-hidden="true"><div></div><div></div></div>
-    <div class="hint">Temos um anúncio</div>
+    <div class="hint">O futuro já começou.</div>
   </section>
 
   <!-- 6 · PRESENTEADORES -->
