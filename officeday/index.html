@@ -530,7 +530,7 @@ function setNum(idx,animate){
     const s=slides[i];
     if(s!==reveal||editing)reveal.classList.toggle('open',editing);
     if(s===nums)setNum(back?FORMS.length-1:0,false);
-    if(s===vetSec)setVet(editing?VN+1:(back?VN+1:0));
+    if(s===vetSec)setVet(VN+1);
     if(s===sysSec)setSys(back?1:0);else{try{sysVid.pause()}catch(e){}}
     if(s.dataset.id==='abertura')startFx();
     if(window.__onShow)window.__onShow(s);
@@ -543,13 +543,11 @@ function setNum(idx,animate){
     if(!t0)t0=Date.now();
     if(slides[i]===reveal&&!reveal.classList.contains('open')){reveal.classList.add('open');return}
     if(slides[i]===nums&&numStep<FORMS.length-1){setNum(numStep+1,true);return}
-    if(slides[i]===vetSec&&!editing&&vetStep<=VN){vetForward();return}
     if(slides[i]===sysSec&&sysStep===0){setSys(1);return}
     show(i+1);
   }
   function prev(){
     if(slides[i]===nums&&numStep>0){setNum(numStep-1,true);return}
-    if(slides[i]===vetSec&&!editing&&vetStep>0){if(!vetBusy)setVet(vetStep-1);return}
     if(slides[i]===sysSec&&sysStep===1){setSys(0);return}
     show(i-1,true);
   }
