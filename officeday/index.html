@@ -103,6 +103,19 @@ body.editing .numlabel:empty,body.editing .form-name:empty{min-height:40px;min-w
 .photo.vbig{width:132px;box-shadow:0 0 0 6px var(--acc),0 0 90px rgba(255,61,154,.25);font-size:0}
 .vet b{font-size:21px;overflow-wrap:anywhere}
 .vet small{font-family:var(--display);font-size:16px;color:var(--gold)}
+/* veteranos um a um */
+.vets .vet:not(.placed){opacity:0}
+.vets .vet.placed{opacity:1;transition:opacity .35s}
+.vspot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,11,46,.78);opacity:0;pointer-events:none;transition:opacity .45s;z-index:5}
+.vspot.show{opacity:1}
+.vcard{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.vcard.pop{animation:vpop .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes vpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.photo.vhuge{width:380px;box-shadow:0 0 0 10px var(--acc),0 0 160px rgba(255,61,154,.45);font-size:0}
+.vcard b{font-family:var(--display);font-size:78px;font-weight:900;line-height:1}
+.vcard small{font-family:var(--display);font-size:36px;color:var(--gold)}
+body.editing .vets .vet{opacity:1!important}
+body.editing .vspot{display:none}
 /* mercado */
 .market{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .mstat{border-top:6px solid var(--hot);padding-top:24px;display:flex;flex-direction:column;gap:14px}
@@ -268,6 +281,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
     <h2 class="in d1">Nossos <span class="hot">veteranos.</span></h2>
     <p class="in d1">Uma homenagem a quem está com a gente há muito tempo.</p>
     <div class="vets"><div class="vet in d2"><div class="photo vbig"></div><b>@labibemusic</b><small>Mais de 3 anos de Unike</small></div><div class="vet in d2"><div class="photo vbig"></div><b>@donbutterfly</b><small>2 anos de Unike</small></div><div class="vet in d2"><div class="photo vbig"></div><b>@rayonlive</b><small>2 anos e 8 meses de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@itsme_imola</b><small>Mais de 4 anos de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@kaualucas07</b><small>2 anos de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@guionlive</b><small>Mais de 2 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@nicollas.ss</b><small>3 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@joaokaka_oficial</b><small>2 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@lele.onlive</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@jeimaoo</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@nayonlive</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@claracavassani222</b><small>2 anos de Unike</small></div></div>
+    <div class="vspot" id="vspot" aria-live="polite"><div class="vcard" id="vcard"><div class="photo vhuge"></div><b></b><small></small></div></div>
   </section>
 
   <!-- 5 · MERCADO E ECONOMIA DE CRIADORES -->
@@ -460,12 +474,41 @@ function setNum(idx,animate){
   let cdTimer;
   function portal(){clearInterval(cdTimer);const cd=document.getElementById('cd');let n=3;cd.textContent=n;
     cdTimer=setInterval(()=>{n--;cd.textContent=n>0?n:'ON';if(n<=0)clearInterval(cdTimer)},900)}
+
+  /* veteranos: um por clique, grande na tela, depois vai para o lugar */
+  const vetSec=deck.querySelector('[data-id="veteranos"]');
+  const vspot=document.getElementById('vspot'),vcard=document.getElementById('vcard');
+  const vetList=()=>[...vetSec.querySelectorAll('.vets .vet')];
+  let VN=vetList().length,vetStep=0,vetBusy=false;
+  function fillSpot(ix){const v=vetList()[ix];if(!v)return;const ph=v.querySelector('.photo'),cp=vcard.querySelector('.photo');
+    cp.style.backgroundImage=ph.style.backgroundImage;cp.classList.toggle('has',ph.classList.contains('has'));
+    vcard.querySelector('b').textContent=v.querySelector('b').textContent;vcard.querySelector('small').textContent=v.querySelector('small').textContent;}
+  function popSpot(ix){fillSpot(ix);vcard.classList.remove('pop');void vcard.offsetWidth;vcard.classList.add('pop');vspot.classList.add('show')}
+  function setVet(st){VN=vetList().length;vetStep=Math.max(0,Math.min(VN+1,st));const placed=vetStep<=VN?Math.max(0,vetStep-1):VN;
+    vetList().forEach((v,k)=>v.classList.toggle('placed',k<placed));vcard.style.transition='none';vcard.style.transform='';vcard.style.opacity='';
+    if(vetStep>=1&&vetStep<=VN){fillSpot(vetStep-1);vspot.classList.add('show')}else vspot.classList.remove('show');}
+  function vetForward(){
+    if(vetBusy)return;const s0=vetStep;
+    if(s0===0){vetStep=1;popSpot(0);return}
+    const ix=s0-1,slot=vetList()[ix].querySelector('.photo'),cp=vcard.querySelector('.photo');
+    const k=deck.getBoundingClientRect().width/1920||1;
+    const a=cp.getBoundingClientRect(),b=slot.getBoundingClientRect(),c=vcard.getBoundingClientRect();
+    const ox=(a.left+a.width/2-c.left)/k,oy=(a.top+a.height/2-c.top)/k;
+    const dx=(b.left+b.width/2-(a.left+a.width/2))/k,dy=(b.top+b.height/2-(a.top+a.height/2))/k,sc=b.width/a.width;
+    vetBusy=true;vcard.classList.remove('pop');vcard.style.transformOrigin=ox+'px '+oy+'px';
+    vcard.style.transition='transform .8s cubic-bezier(.6,0,.2,1), opacity .3s .55s';
+    void vcard.offsetWidth;vcard.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';vcard.style.opacity='0';
+    if(s0===VN)vspot.classList.remove('show');
+    setTimeout(()=>{vetList()[ix].classList.add('placed');vcard.style.transition='none';vcard.style.transform='';vcard.style.opacity='';
+      vetStep=s0+1;if(vetStep<=VN)popSpot(vetStep-1);vetBusy=false},820);
+  }
   function show(n,back){
     i=Math.max(0,Math.min(slides.length-1,n));
     allSlides().forEach(x=>x.classList.toggle('on',x===slides[i]));
     const s=slides[i];
     if(s!==reveal||editing)reveal.classList.toggle('open',editing);
     if(s===nums)setNum(back?FORMS.length-1:0,false);
+    if(s===vetSec)setVet(editing?VN+1:(back?VN+1:0));
     if(s.id==='portal')portal();
     if(s.dataset.id==='abertura')startFx();
     if(window.__onShow)window.__onShow(s);
@@ -478,10 +521,12 @@ function setNum(idx,animate){
     if(!t0)t0=Date.now();
     if(slides[i]===reveal&&!reveal.classList.contains('open')){reveal.classList.add('open');return}
     if(slides[i]===nums&&numStep<FORMS.length-1){setNum(numStep+1,true);return}
+    if(slides[i]===vetSec&&!editing&&vetStep<=VN){vetForward();return}
     show(i+1);
   }
   function prev(){
     if(slides[i]===nums&&numStep>0){setNum(numStep-1,true);return}
+    if(slides[i]===vetSec&&!editing&&vetStep>0){if(!vetBusy)setVet(vetStep-1);return}
     show(i-1,true);
   }
   addEventListener('keydown',e=>{
@@ -654,7 +699,7 @@ function setNum(idx,animate){
   window.__onShow=()=>{if(editing)refreshBar()};
   window.__toggleEdit=()=>{
     if(!db&&!editing){st('Sem conexão');}
-    editing=!editing;document.body.classList.toggle('editing',editing);if(!editing)reveal.classList.remove('open');
+    editing=!editing;document.body.classList.toggle('editing',editing);if(editing)setVet(VN+1);if(!editing)reveal.classList.remove('open');
     setEditable(editing);recompute();show(i);refreshBar();
     if(editing&&!canWrite)st('Sem permissão');
     if(!editing&&document.activeElement)document.activeElement.blur();
