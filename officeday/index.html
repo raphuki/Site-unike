@@ -97,12 +97,12 @@ body.editing .numlabel:empty,body.editing .form-name:empty{min-height:40px;min-w
 .who b{font-size:25px;overflow-wrap:anywhere}
 .who small{font-family:var(--display);font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .period{font-size:18px}
-.vets{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px}
-.vets .vet{width:330px}
+.vets{display:grid;grid-template-columns:repeat(6,1fr);gap:34px 18px}
+.vets .vet{min-width:0}
 .vet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.photo.vbig{width:170px;box-shadow:0 0 0 6px var(--acc),0 0 90px rgba(255,61,154,.25);font-size:0}
-.vet b{font-size:27px}
-.vet small{font-family:var(--display);font-size:20px;color:var(--gold)}
+.photo.vbig{width:132px;box-shadow:0 0 0 6px var(--acc),0 0 90px rgba(255,61,154,.25);font-size:0}
+.vet b{font-size:21px;overflow-wrap:anywhere}
+.vet small{font-family:var(--display);font-size:16px;color:var(--gold)}
 /* mercado */
 .market{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .mstat{border-top:6px solid var(--hot);padding-top:24px;display:flex;flex-direction:column;gap:14px}
@@ -273,7 +273,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
     <div class="eyebrow in">Homenagem</div>
     <h2 class="in d1">Nossos <span class="hot">veteranos.</span></h2>
     <p class="in d1">Uma homenagem a quem está com a gente há muito tempo.</p>
-    <div class="vets"><div class="vet in d2"><div class="photo vbig"></div><b>@labibemusic</b><small>Mais de 3 anos de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@donbutterfly</b><small>2 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@rayonlive</b><small>2 anos e 8 meses de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@itsme_imola</b><small>Mais de 4 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@kaualucas07</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@guionlive</b><small>Mais de 2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b class="ph">@[user do Nicolas]</b><small>Mais de 3 anos de Unike</small></div></div>
+    <div class="vets"><div class="vet in d2"><div class="photo vbig"></div><b>@labibemusic</b><small>Mais de 3 anos de Unike</small></div><div class="vet in d2"><div class="photo vbig"></div><b>@donbutterfly</b><small>2 anos de Unike</small></div><div class="vet in d2"><div class="photo vbig"></div><b>@rayonlive</b><small>2 anos e 8 meses de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@itsme_imola</b><small>Mais de 4 anos de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@kaualucas07</b><small>2 anos de Unike</small></div><div class="vet in d3"><div class="photo vbig"></div><b>@guionlive</b><small>Mais de 2 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@nicollas.ss</b><small>3 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@joaokaka_oficial</b><small>2 anos de Unike</small></div><div class="vet in d4"><div class="photo vbig"></div><b>@lele.onlive</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@jeimaoo</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@nayonlive</b><small>2 anos de Unike</small></div><div class="vet in d5"><div class="photo vbig"></div><b>@claracavassani222</b><small>2 anos de Unike</small></div></div>
   </section>
 
   <!-- 5 · MERCADO E ECONOMIA DE CRIADORES -->
