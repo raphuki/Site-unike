@@ -204,7 +204,15 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(-
 .av-em{position:absolute;right:-2%;bottom:-2%;border-radius:50%;background:#1a0f3a;border:5px solid var(--yel);display:grid;place-items:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 
 .yes-grid{display:flex;flex-wrap:wrap;gap:14px 10px;align-content:flex-start}
-.yes{display:flex;flex-direction:column;align-items:center;gap:6px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.yes-grid{--ys:150px}
+.yes{display:flex;flex-direction:column;align-items:center;gap:6px;width:calc(var(--ys) + 22px);animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.yes .av{width:var(--ys)!important;height:var(--ys)!important}
+.yes .av-em{width:36%!important;height:36%!important;font-size:calc(var(--ys)*.22)!important}
+.yes span:last-child{font-size:calc(var(--ys)*.2)}
+.yes-grid.names{gap:14px}
+.yes-grid.names{--nf:40px}
+.yes-grid.names .chip{font-size:var(--nf);padding:.28em .7em .28em .35em;animation:none}
+.yes-grid.names .chip i{font-size:1.1em}
 .yes span:last-child{font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yes .av-ph{border-width:5px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .yes .av-em{border-width:3px}
@@ -2687,8 +2695,10 @@ var qrcode = function() {
     if (ph === 'warm') {
       const w = V.warm, head = '<span class="tag">Aquecimento ' + (w.i + 1) + '/' + w.n + '</span><div class="sub" style="margin-top:40px;font-size:64px">Você já…</div><h2 style="margin-top:10px;color:var(--yel);font-size:118px">' + esc(w.q) + '?</h2>';
       if (sub === 'vote') return { key: 'wv' + w.i, html: '<div class="tv">' + head + '<div class="sub" style="margin-top:70px">Responda SIM ou NÃO no celular 📱 Quem disser sim aparece aqui.</div></div><div class="count"><b id="w-c">' + w.count + '</b> de ' + n + ' responderam</div>', live: { '#w-c': String(w.count) } };
-      const ny = w.result.yes.length, tot = ny + w.result.no, ysz = ny <= 8 ? 170 : ny <= 14 ? 136 : ny <= 21 ? 112 : 92;
-      return { key: 'wr' + w.i, noCorner: true, html: '<div class="tv">' + head.replace('font-size:118px', 'font-size:74px').replace('margin-top:40px;font-size:64px', 'margin-top:24px;font-size:42px') + '<div class="row" style="align-items:flex-start;margin-top:30px;gap:40px"><div class="col" style="flex:none;width:400px;justify-content:flex-start"><div><span class="big-n" style="font-size:170px">' + ny + '</span></div><div class="sub" style="margin-top:0;color:var(--ink)">' + (ny === 1 ? 'pessoa disse' : 'pessoas disseram') + ' <b style="color:var(--mint)">SIM</b></div><div class="bar" style="margin-top:26px"><b style="width:' + (tot ? 100 * ny / tot : 0) + '%"></b></div><div class="sub" style="font-size:40px">' + w.result.no + ' disseram não</div></div><div class="col" style="justify-content:flex-start"><div class="yes-grid">' + (w.result.yes.map((id, i) => '<div class="yes" style="width:' + (ysz + 26) + 'px;animation-delay:' + (0.25 + i * 0.07) + 's">' + avatar(P(id), ysz) + '<span style="font-size:' + (ysz > 110 ? 30 : 23) + 'px">' + esc(P(id).name) + '</span></div>').join('') || '<div class="sub">Ninguém? Sei… 👀</div>') + '</div></div></div></div>', after: () => sfx('ta') };
+      const ny = w.result.yes.length, tot = ny + w.result.no;
+      // usa o maior tamanho de foto que cabe na tela; se nem o menor tamanho legível couber, mostra só os nomes
+      const fitYes = () => { const g = $('#yes-grid'), st = $('#stage'); if (!g || !st || !ny) return; const k = st.getBoundingClientRect().height / 1080, lim = st.getBoundingClientRect().bottom - 34 * k; for (const sz of [190, 170, 150, 136, 124, 112]) { g.style.setProperty('--ys', sz + 'px'); if (g.getBoundingClientRect().bottom <= lim) return; } g.classList.add('names'); g.innerHTML = w.result.yes.map((id) => chip(P(id), 'ok')).join(''); for (const f of [40, 34, 29, 25, 22]) { g.style.setProperty('--nf', f + 'px'); if (g.getBoundingClientRect().bottom <= lim) return; } };
+      return { key: 'wr' + w.i, noCorner: true, html: '<div class="tv">' + head.replace('font-size:118px', 'font-size:74px').replace('margin-top:40px;font-size:64px', 'margin-top:24px;font-size:42px') + '<div class="row" style="align-items:flex-start;margin-top:30px;gap:40px"><div class="col" style="flex:none;width:400px;justify-content:flex-start"><div><span class="big-n" style="font-size:170px">' + ny + '</span></div><div class="sub" style="margin-top:0;color:var(--ink)">' + (ny === 1 ? 'pessoa disse' : 'pessoas disseram') + ' <b style="color:var(--mint)">SIM</b></div><div class="bar" style="margin-top:26px"><b style="width:' + (tot ? 100 * ny / tot : 0) + '%"></b></div><div class="sub" style="font-size:40px">' + w.result.no + ' disseram não</div></div><div class="col" style="justify-content:flex-start;min-width:0"><div class="yes-grid" id="yes-grid">' + (w.result.yes.map((id, i) => '<div class="yes" style="animation-delay:' + (0.2 + i * 0.05) + 's">' + avatar(P(id), 100) + '<span>' + esc(P(id).name) + '</span></div>').join('') || '<div class="sub">Ninguém? Sei… 👀</div>') + '</div></div></div></div>', after: () => { fitYes(); sfx('ta'); } };
     }
     if (ph === 'quiz') {
       const q = V.quiz, sd = q.kind === 'sd', who = sd ? q.elig.length : n;
