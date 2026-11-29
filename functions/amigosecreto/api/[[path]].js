@@ -460,7 +460,7 @@ const Engine = (() => {
     switch (a.type) {
       case 'next': next(s, ctx); break;
       case 'ask': if ((s.phase === 'reveal' && (s.sub === 'intro' || s.sub === 'revealed')) || (s.phase === 'warm' && s.sub === 'result')) ask(s, ctx); break;
-      case 'add': addPlayer(s, 'x' + Math.floor(ctx.rnd() * 1e9).toString(36), a.name, null, false); break;
+      case 'add': { const nid = typeof a.id === 'string' && /^x[a-z0-9]{6,20}$/.test(a.id) && !s.players[a.id] ? a.id : 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'q'; addPlayer(s, nid, a.name, null, false); break; }
       case 'remove': removePlayer(s, a.id); break;
       case 'photo': if (s.players[a.id]) s.players[a.id].photo = (s.players[a.id].photo || 0) + 1; break;
       case 'pts': if (s.players[a.id]) s.players[a.id].score = Math.max(0, s.players[a.id].score + (a.d | 0)); break;
