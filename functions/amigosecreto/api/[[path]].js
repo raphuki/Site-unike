@@ -5,6 +5,7 @@ const Engine = (() => {
   const EMOJIS = ['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐨','🐵','🦉','🐧','🐶','🐱','🦖','🐝','🦋','🐢','🦩','🐳','🦥','🐰','🐻','🦜','🐺','🦝','🐷','🐮','🦈','🦒','🐲','🦔','🐞'];
   const GUESS_PTS = [1000, 800, 600, 400];
   const QUIZ_MS = 20000;
+  const PHRASE_MAX = 90;
 
   const DEFAULTS = {
     "warm": [
@@ -251,6 +252,24 @@ const Engine = (() => {
         ],
         "a": 0
       }
+    ],
+    "fr": [
+      "Que o seu Natal tenha tudo de bom que você espalha por aí.",
+      "Que 2027 te traga motivos novos para sorrir todo dia.",
+      "Você faz parte do que torna a Unike especial. Feliz Natal!",
+      "Que não te falte saúde, paz e gente boa por perto.",
+      "Escolhi esse presente pensando em te ver sorrir.",
+      "Foi um prazer te tirar. Que venha um ano lindo para você."
+    ],
+    "frk": [
+      "Trabalhar com você deixa os dias mais leves. Obrigado por isso.",
+      "Você merece cada conquista que vem por aí.",
+      "Obrigado por ser quem você é, dentro e fora do trabalho."
+    ],
+    "frn": [
+      "Ainda não te conheço bem, mas já torço muito por você.",
+      "Que 2027 seja o ano da gente se conhecer melhor.",
+      "Mesmo de longe, dá para ver a pessoa incrível que você é."
     ]
   };
 
@@ -274,7 +293,7 @@ const Engine = (() => {
     const used = new Set(s.order.map((i) => s.players[i].emoji));
     const free = EMOJIS.filter((e) => !used.has(e));
     if (!emoji || EMOJIS.indexOf(emoji) < 0) emoji = free[0] || EMOJIS[s.order.length % EMOJIS.length];
-    s.players[id] = { id, name: uniqueName(s, name, id), emoji, score: 0, tq: 0, gain: 0, drew: null, knows: null, photo: 0, clues: [], ready: false, revealed: false, received: false, phone: !!phone };
+    s.players[id] = { id, name: uniqueName(s, name, id), emoji, score: 0, tq: 0, gain: 0, drew: null, knows: null, phrase: '', photo: 0, clues: [], ready: false, revealed: false, received: false, phone: !!phone };
     s.order.push(id);
   }
 
@@ -442,6 +461,9 @@ const Engine = (() => {
       case 'drew':
         if (me && !me.revealed && s.players[a.id] && a.id !== me.id) { me.drew = a.id; me.ready = true; }
         break;
+      case 'phrase':
+        if (me && !me.revealed) me.phrase = clean(a.text, PHRASE_MAX);
+        break;
       case 'knows':
         if (!me) break;
         me.knows = !!a.v;
@@ -485,6 +507,7 @@ const Engine = (() => {
       case 'content': {
         const c = a.content || {};
         if (Array.isArray(c.warm)) s.content.warm = c.warm.map((x) => clean(x, 120)).filter(Boolean).slice(0, 30);
+        for (const k of ['fr', 'frk', 'frn']) if (Array.isArray(c[k])) s.content[k] = c[k].map((x) => clean(x, PHRASE_MAX)).filter(Boolean).slice(0, 20);
         if (Array.isArray(c.micos2)) s.content.micos2 = c.micos2.map((x) => clean(x, 140)).filter(Boolean).slice(0, 60);
         if (Array.isArray(c.micos)) s.content.micos = c.micos.map((x) => clean(x, 140)).filter(Boolean).slice(0, 60);
         if (Array.isArray(c.hard)) s.content.hard = c.hard.map((q) => ({ q: clean(q.q, 160), opts: (q.opts || []).slice(0, 4).map((o) => clean(o, 50)).filter((o, i) => o || i === 0), a: 0 })).filter((q) => q.q && q.opts.length >= 2 && q.opts.every(Boolean)).slice(0, 30);
@@ -494,7 +517,7 @@ const Engine = (() => {
       case 'reset': {
         const keep = a.keepPlayers;
         const fresh = init(s.content); fresh.music = s.music;
-        if (keep) for (const id of s.order) { const p = s.players[id]; fresh.players[id] = { id, name: p.name, emoji: p.emoji, score: 0, tq: 0, gain: 0, drew: p.drew, knows: p.knows, photo: p.photo || 0, clues: p.clues, ready: p.ready, revealed: false, received: false, phone: p.phone }; fresh.order.push(id); }
+        if (keep) for (const id of s.order) { const p = s.players[id]; fresh.players[id] = { id, name: p.name, emoji: p.emoji, score: 0, tq: 0, gain: 0, drew: p.drew, knows: p.knows, phrase: p.phrase || '', photo: p.photo || 0, clues: p.clues, ready: p.ready, revealed: false, received: false, phone: p.phone }; fresh.order.push(id); }
         for (const k of Object.keys(s)) delete s[k];
         Object.assign(s, fresh);
         break;
@@ -502,11 +525,12 @@ const Engine = (() => {
     }
   }
 
+  const fr = (s, k) => (Array.isArray(s.content[k]) ? s.content[k] : DEFAULTS[k]);
   // ---------- o que cada tela enxerga (segredos nunca saem daqui) ----------
   function view(s, who, online) {
     const on = online || {};
     const P = s.order.map((id) => { const p = s.players[id]; return { id, name: p.name, emoji: p.emoji, photo: p.photo || 0, score: p.score, ready: p.ready, revealed: p.revealed, received: p.received, phone: p.phone, on: !!on[id] }; });
-    const v = { phase: s.phase, sub: s.sub, players: P, history: s.history, left: s.order.filter((i) => !s.players[i].revealed).length, counts: { warm: s.content.warm.length, quiz: s.content.quiz.length, micos: s.content.micos.length }, qi: s.qi, winners: s.winners || [], music: s.music !== false };
+    const v = { phase: s.phase, sub: s.sub, players: P, history: s.history, left: s.order.filter((i) => !s.players[i].revealed).length, counts: { warm: s.content.warm.length, quiz: s.content.quiz.length, micos: s.content.micos.length }, qi: s.qi, winners: s.winners || [], music: s.music !== false, phr: { all: fr(s, 'fr'), k: fr(s, 'frk'), n: fr(s, 'frn'), max: PHRASE_MAX } };
     if (s.phase === 'final') { const t = tieInfo(s); v.final = { cont: t.cont, slots: t.slots, won: t.won, hard: (s.content.hard || []).length - s.hi }; }
     if (s.phase === 'warm' && s.warm) {
       v.warm = { i: s.warm.i, n: s.content.warm.length, q: s.content.warm[s.warm.i], count: Object.keys(s.warm.votes).length };
@@ -526,16 +550,16 @@ const Engine = (() => {
       v.reveal = { cur: r.cur, mico: r.mico, spin: s.spin, shown: r.shown, clues: cur.clues.slice(0, r.shown), nclues: Math.min(3, cur.clues.length), count: Object.keys(r.votes).length, worth: GUESS_PTS[r.shown], need: !!r.need, known: !!(cur.drew && s.players[cur.drew]), kind: r.kind, pool: (r.kind === 'n' && (s.content.micos2 || []).length ? s.content.micos2 : s.content.micos).slice(0, 20) };
       const tl = {}; for (const x of Object.values(r.votes)) tl[x.target] = (tl[x.target] || 0) + 1;
       v.reveal.tally = Object.entries(tl).map(([id, c]) => ({ id, c })).sort((a, b) => b.c - a.c).slice(0, 5);
-      if (s.sub === 'revealed') { v.reveal.target = r.target; v.reveal.right = r.right; }
+      if (s.sub === 'revealed') { v.reveal.target = r.target; v.reveal.right = r.right; v.reveal.phrase = cur.phrase || ''; }
     }
     if (who.pid && s.players[who.pid]) {
       const p = s.players[who.pid];
-      v.me = { id: p.id, knows: p.knows, drew: p.drew, clues: p.clues, ready: p.ready, gain: p.gain, revealed: p.revealed };
+      v.me = { id: p.id, knows: p.knows, phrase: p.phrase || '', drew: p.drew, clues: p.clues, ready: p.ready, gain: p.gain, revealed: p.revealed };
       if (s.phase === 'warm') v.me.wvote = p.id in s.warm.votes ? s.warm.votes[p.id] : null;
       if (s.phase === 'quiz') v.me.qans = s.quiz.answers[p.id] ? s.quiz.answers[p.id].c : null;
       if (s.phase === 'reveal' && s.reveal) v.me.guess = s.reveal.votes[p.id] ? s.reveal.votes[p.id].target : null;
     }
-    if (who.host) { v.host = true; v.content = s.content; }
+    if (who.host) { v.host = true; v.content = Object.assign({ fr: DEFAULTS.fr, frk: DEFAULTS.frk, frn: DEFAULTS.frn }, s.content); }
     return v;
   }
 
