@@ -462,6 +462,7 @@ const Engine = (() => {
       case 'ask': if ((s.phase === 'reveal' && (s.sub === 'intro' || s.sub === 'revealed')) || (s.phase === 'warm' && s.sub === 'result')) ask(s, ctx); break;
       case 'add': { const nid = typeof a.id === 'string' && /^x[a-z0-9]{6,20}$/.test(a.id) && !s.players[a.id] ? a.id : 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'q'; addPlayer(s, nid, a.name, null, false); break; }
       case 'addmany': { const have = new Set(s.order.map((i) => s.players[i].name.toLowerCase())); for (const raw of (Array.isArray(a.names) ? a.names : []).slice(0, 80)) { const n = clean(raw, 18); if (!n || have.has(n.toLowerCase()) || s.order.length >= 120) continue; have.add(n.toLowerCase()); addPlayer(s, 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'm' + s.order.length, n, null, false); } break; }
+      case 'music': s.music = s.music === false; break;
       case 'remove': removePlayer(s, a.id); break;
       case 'photo': if (s.players[a.id]) s.players[a.id].photo = (s.players[a.id].photo || 0) + 1; break;
       case 'pts': if (s.players[a.id]) s.players[a.id].score = Math.max(0, s.players[a.id].score + (a.d | 0)); break;
@@ -488,7 +489,7 @@ const Engine = (() => {
       }
       case 'reset': {
         const keep = a.keepPlayers;
-        const fresh = init(s.content);
+        const fresh = init(s.content); fresh.music = s.music;
         if (keep) for (const id of s.order) { const p = s.players[id]; fresh.players[id] = { id, name: p.name, emoji: p.emoji, score: 0, tq: 0, gain: 0, drew: p.drew, knows: p.knows, photo: p.photo || 0, clues: p.clues, ready: p.ready, revealed: false, received: false, phone: p.phone }; fresh.order.push(id); }
         for (const k of Object.keys(s)) delete s[k];
         Object.assign(s, fresh);
@@ -501,7 +502,7 @@ const Engine = (() => {
   function view(s, who, online) {
     const on = online || {};
     const P = s.order.map((id) => { const p = s.players[id]; return { id, name: p.name, emoji: p.emoji, photo: p.photo || 0, score: p.score, ready: p.ready, revealed: p.revealed, received: p.received, phone: p.phone, on: !!on[id] }; });
-    const v = { phase: s.phase, sub: s.sub, players: P, history: s.history, left: s.order.filter((i) => !s.players[i].revealed).length, counts: { warm: s.content.warm.length, quiz: s.content.quiz.length, micos: s.content.micos.length }, qi: s.qi, winners: s.winners || [] };
+    const v = { phase: s.phase, sub: s.sub, players: P, history: s.history, left: s.order.filter((i) => !s.players[i].revealed).length, counts: { warm: s.content.warm.length, quiz: s.content.quiz.length, micos: s.content.micos.length }, qi: s.qi, winners: s.winners || [], music: s.music !== false };
     if (s.phase === 'final') { const t = tieInfo(s); v.final = { cont: t.cont, slots: t.slots, won: t.won, hard: (s.content.hard || []).length - s.hi }; }
     if (s.phase === 'warm' && s.warm) {
       v.warm = { i: s.warm.i, n: s.content.warm.length, q: s.content.warm[s.warm.i], count: Object.keys(s.warm.votes).length };
