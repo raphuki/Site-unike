@@ -192,6 +192,22 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(-
 .tag.pink,.pill{background:linear-gradient(90deg,#7a45ff,#a66bff);color:#fff}
 .mico{background:linear-gradient(135deg,rgba(143,92,255,.28),rgba(255,212,138,.14));border-color:#a57dff}
 .bar>b{background:linear-gradient(90deg,#8f5cff,#ffd48a)}
+
+#sndhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:25;background:rgba(0,0,0,.6);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;white-space:nowrap}
+.emoline{display:flex;align-items:center;gap:20px;font-size:44px;line-height:1.15;color:var(--ink);margin-top:14px;max-width:1150px}
+.emoline i{font-style:normal;font-size:84px;line-height:1;flex:none}
+.emoline b{color:var(--yel)}
+
+.av{position:relative;display:inline-block;flex:none}
+.av-ph{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;border:8px solid var(--yel);box-shadow:0 0 0 6px rgba(255,212,138,.18),0 24px 60px rgba(0,0,0,.55)}
+.av-no{background-color:#cfc6e6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='17' fill='%236b5c96'/%3E%3Cellipse cx='50' cy='96' rx='36' ry='38' fill='%236b5c96'/%3E%3C/svg%3E")}
+.av-em{position:absolute;right:-2%;bottom:-2%;border-radius:50%;background:#1a0f3a;border:5px solid var(--yel);display:grid;place-items:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+.yes-grid{display:flex;flex-wrap:wrap;gap:14px 10px;align-content:flex-start}
+.yes{display:flex;flex-direction:column;align-items:center;gap:6px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.yes span:last-child{font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yes .av-ph{border-width:5px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.yes .av-em{border-width:3px}
 </style></head>
 <body><div id="app"><div id="main"></div><div id="hostbar"></div><div id="sheet"></div></div>
 <script>window.__CFG__={demo:false,poll:true,base:'/amigosecreto/'};</script>
@@ -2623,7 +2639,7 @@ var qrcode = function() {
       timers.forEach(clearTimeout); timers = [];
       lastKey = key;
       if (role === 'tv') {
-        main.innerHTML = '<div id="tvwrap"><div id="stage"><div class="bgfx"></div><div class="lights">' + '<i></i>'.repeat(26) + '</div><canvas id="fx" width="1920" height="1080"></canvas>' + sc.html + corner(sc) + '</div>' + (audioOK || DEMO ? '' : '<div id="soundgate"><div style="text-align:center">' + logoTag(640, 926, false, 'width:260px;height:376px') + '<br><button data-act="sound">Iniciar a tela</button></div></div>') + '</div>';
+        main.innerHTML = '<div id="tvwrap"><div id="stage"><div class="bgfx"></div><div class="lights">' + '<i></i>'.repeat(26) + '</div><canvas id="fx" width="1920" height="1080"></canvas>' + sc.html + corner(sc) + '</div>' + (soundReady() || DEMO ? '' : '<div id="sndhint">🔊 Clique em qualquer lugar ou aperte uma tecla para ligar o som</div>') + '</div>';
         fit();
       } else {
         main.innerHTML = '<div class="bgfx"></div>' + (online ? '' : '<div class="offline">Reconectando…</div>') + '<div id="phone" class="ph"><div class="ph-lights"></div>' + topbar() + sc.html + '</div>';
@@ -2634,6 +2650,7 @@ var qrcode = function() {
       else for (const [sel, html] of Object.entries(sc.live)) { const el = $(sel); if (el && el.innerHTML !== html) el.innerHTML = html; }
     } else if (sc.onLive) sc.onLive();
     document.querySelectorAll('canvas.ulogo:not([data-m])').forEach(mountLogo);
+    if (role === 'tv') wakeSound(false);
     hostbar(); snow(); music();
   }
   function fit() {
@@ -2645,10 +2662,12 @@ var qrcode = function() {
   const later = (ms, fn) => timers.push(setTimeout(fn, ms));
   const qrSvg = (() => { let c = {}; return (t) => { if (!c[t]) { const q = qrcode(0, 'M'); q.addData(t); q.make(); c[t] = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); } return c[t]; }; })();
   const qrLink = () => (DEMO ? 'https://amigosecreto.exemplo' : location.origin + BASE);
-  const corner = (sc) => (sc.noCorner ? '' : '<div class="corner"><div>Chegou agora? Entre em<br><b>' + esc(joinUrl) + '</b></div><div class="qr">' + qrSvg(qrLink()) + '</div></div>');
+  const corner = (sc) => (true ? '' : '<div class="corner"><div>Chegou agora? Entre em<br><b>' + esc(joinUrl) + '</b></div><div class="qr">' + qrSvg(qrLink()) + '</div></div>');
   const photos = {};
   const purl = (p) => (p.photo ? (DEMO ? photos[p.id] : (CFG.poll ? API + 'photo?id=' + encodeURIComponent(p.id) + '&v=' + p.photo : '/photo/' + encodeURIComponent(p.id) + '?v=' + p.photo)) : '');
   const face = (p, sz) => { const u = purl(p); return u ? '<span class="face" style="width:' + sz + 'px;height:' + sz + 'px;background-image:url(' + u + ')"></span>' : '<i style="font-style:normal;font-size:' + Math.round(sz * 0.72) + 'px;line-height:1">' + p.emoji + '</i>'; };
+  // círculo grande com a foto e o emoji menor no canto inferior direito
+  const avatar = (p, sz) => { const u = purl(p), b = Math.round(sz * 0.36); return '<span class="av" style="width:' + sz + 'px;height:' + sz + 'px">' + '<span class="av-ph' + (u ? '' : ' av-no') + '"' + (u ? ' style="background-image:url(' + u + ')"' : '') + '></span><span class="av-em" style="width:' + b + 'px;height:' + b + 'px;font-size:' + Math.round(b * 0.62) + 'px">' + p.emoji + '</span></span>'; };
   const chip = (p, cls) => '<div class="chip ' + (cls || '') + '"><i>' + p.emoji + '</i>' + esc(p.name) + '</div>';
   const rankRows = (list, from) => list.map((p, i) => '<div class="r"><u>' + (i + 1 + (from || 0)) + 'º</u><i>' + p.emoji + '</i><span>' + esc(p.name) + '</span><em>' + p.score + '</em></div>').join('');
 
@@ -2668,8 +2687,8 @@ var qrcode = function() {
     if (ph === 'warm') {
       const w = V.warm, head = '<span class="tag">Aquecimento ' + (w.i + 1) + '/' + w.n + '</span><div class="sub" style="margin-top:40px;font-size:64px">Você já…</div><h2 style="margin-top:10px;color:var(--yel);font-size:118px">' + esc(w.q) + '?</h2>';
       if (sub === 'vote') return { key: 'wv' + w.i, html: '<div class="tv">' + head + '<div class="sub" style="margin-top:70px">Responda SIM ou NÃO no celular 📱 Quem disser sim aparece aqui.</div></div><div class="count"><b id="w-c">' + w.count + '</b> de ' + n + ' responderam</div>', live: { '#w-c': String(w.count) } };
-      const ny = w.result.yes.length, tot = ny + w.result.no;
-      return { key: 'wr' + w.i, noCorner: true, html: '<div class="tv">' + head + '<div class="row" style="align-items:flex-start;margin-top:40px"><div class="col" style="flex:none;width:520px;justify-content:flex-start"><div><span class="big-n">' + ny + '</span></div><div class="sub" style="margin-top:0;color:var(--ink)">' + (ny === 1 ? 'pessoa disse' : 'pessoas disseram') + ' <b style="color:var(--mint)">SIM</b></div><div class="bar" style="margin-top:26px"><b style="width:' + (tot ? 100 * ny / tot : 0) + '%"></b></div><div class="sub" style="font-size:40px">' + w.result.no + ' disseram não</div></div><div class="col" style="justify-content:flex-start"><div class="chips">' + (w.result.yes.map((id, i) => '<div class="chip ok" style="animation-delay:' + (0.4 + i * 0.12) + 's"><i>' + P(id).emoji + '</i>' + esc(P(id).name) + '</div>').join('') || '<div class="sub">Ninguém? Sei… 👀</div>') + '</div></div></div></div>', after: () => sfx('ta') };
+      const ny = w.result.yes.length, tot = ny + w.result.no, ysz = ny <= 8 ? 170 : ny <= 14 ? 136 : ny <= 21 ? 112 : 92;
+      return { key: 'wr' + w.i, noCorner: true, html: '<div class="tv">' + head.replace('font-size:118px', 'font-size:74px').replace('margin-top:40px;font-size:64px', 'margin-top:24px;font-size:42px') + '<div class="row" style="align-items:flex-start;margin-top:30px;gap:40px"><div class="col" style="flex:none;width:400px;justify-content:flex-start"><div><span class="big-n" style="font-size:170px">' + ny + '</span></div><div class="sub" style="margin-top:0;color:var(--ink)">' + (ny === 1 ? 'pessoa disse' : 'pessoas disseram') + ' <b style="color:var(--mint)">SIM</b></div><div class="bar" style="margin-top:26px"><b style="width:' + (tot ? 100 * ny / tot : 0) + '%"></b></div><div class="sub" style="font-size:40px">' + w.result.no + ' disseram não</div></div><div class="col" style="justify-content:flex-start"><div class="yes-grid">' + (w.result.yes.map((id, i) => '<div class="yes" style="width:' + (ysz + 26) + 'px;animation-delay:' + (0.25 + i * 0.07) + 's">' + avatar(P(id), ysz) + '<span style="font-size:' + (ysz > 110 ? 30 : 23) + 'px">' + esc(P(id).name) + '</span></div>').join('') || '<div class="sub">Ninguém? Sei… 👀</div>') + '</div></div></div></div>', after: () => sfx('ta') };
     }
     if (ph === 'quiz') {
       const q = V.quiz, sd = q.kind === 'sd', who = sd ? q.elig.length : n;
@@ -2690,9 +2709,9 @@ var qrcode = function() {
       if (sub === 'intro' || !V.reveal) return { key: 'ri', noCorner: true, html: '<div class="tv"><span class="tag pink">A grande revelação</span><h2 style="margin-top:30px;font-size:74px">Hora de revelar o amigo secreto e descobrir quem sabe mais sobre o TikTok</h2><div class="steps" style="margin-top:36px"><div class="step"><b>1</b>A TV sorteia quem vai à frente. Faça o que estiver escrito na tela.</div><div class="step"><b>2</b>A galera tenta adivinhar em voz alta. Depois é só revelar e entregar o presente.</div><div class="step"><b>3</b>A cada 2 revelações tem quiz no celular. Quem fizer mais pontos leva um dos 2 prêmios do TikTok.</div></div></div>' };
       const r = V.reveal, cur = P(r.cur);
       const mico = '<div class="mico" id="mico"><span class="e">🎭</span><div><small>FAÇA O QUE ESTÁ ESCRITO</small><span id="mico-t">' + esc(r.mico) + '</span></div></div>';
-      if (sub === 'turn') return { key: 'rt' + r.cur + r.spin + cur.photo, html: '<div class="tv"><span class="tag pink">Agora é a vez de</span><div class="who">' + face(cur, 300) + '<h1>' + esc(cur.name) + '</h1></div>' + mico + '<div class="sub">Quem será o amigo secreto? Palpitem em voz alta! Faltam ' + V.left + ' revelações.</div></div>', after: () => { sfx('sleigh'); spinMico(r); }, onLive: () => setMico(V.reveal.mico) };
+      if (sub === 'turn') return { key: 'rt' + r.cur + r.spin + cur.photo, html: '<div class="tv"><span class="tag pink">Agora é a vez de</span><div class="who" style="margin:26px 0">' + avatar(cur, 300) + '<div style="min-width:0"><h1 style="font-size:140px">' + esc(cur.name) + '</h1>' + (cur.phone && EMO_TXT[cur.emoji] ? '<div class="emoline"><i>' + cur.emoji + '</i><span><b>' + esc(EMO_TXT[cur.emoji][0]) + ':</b> ' + esc(EMO_TXT[cur.emoji][1]) + '</span></div>' : '') + '</div></div>' + mico + '<div class="sub">Quem será o amigo secreto? Palpitem em voz alta! Faltam ' + V.left + ' revelações.</div></div>', after: () => { sfx('sleigh'); spinMico(r); }, onLive: () => setMico(V.reveal.mico) };
       const t = P(r.target);
-      return { key: 'rr' + r.cur, html: '<div class="tv" style="align-items:center;justify-content:center;text-align:center"><div class="sub" style="font-size:60px;color:var(--ink);margin:0"><b>' + esc(cur.name) + '</b> tirou…</div><div id="drum" class="drum" style="margin-top:50px">🥁</div><div id="rt" class="reveal-t"><div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:20px">' + face(cur, 330) + '<span style="font-size:120px">🎁</span>' + face(t, 440) + '</div><h1 style="font-size:150px;color:var(--yel);margin-top:20px">' + esc(t.name) + '!</h1><div class="sub" style="margin-top:14px">' + (V.left ? esc(t.name) + (t.revealed ? ' já revelou' : ' é o próximo a revelar') : 'Todo mundo revelou! 🎉') + '</div></div></div>', after: () => { sfx('drum'); later(2400, () => { const d = $('#drum'), x = $('#rt'); if (d) d.style.display = 'none'; if (x) x.classList.add('show'); sfx('ta'); confetti(); }); } };
+      return { key: 'rr' + r.cur, html: '<div class="tv" style="align-items:center;justify-content:center;text-align:center"><div class="sub" style="font-size:60px;color:var(--ink);margin:0"><b>' + esc(cur.name) + '</b> tirou…</div><div id="rt" class="reveal-t show" style="animation:pop .45s cubic-bezier(.2,1.6,.4,1) both"><div style="display:flex;align-items:center;justify-content:center;gap:56px;margin-top:24px">' + avatar(cur, 340) + '<span style="font-size:110px">🎁</span>' + avatar(t, 460) + '</div><h1 style="font-size:140px;color:var(--yel);margin-top:26px">' + esc(t.name) + '!</h1><div class="sub" style="margin-top:14px">' + (V.left ? esc(t.name) + (t.revealed ? ' já revelou' : ' é o próximo a revelar') : 'Todo mundo revelou! 🎉') + '</div></div></div>', after: () => { sfx('ta'); confetti(); } };
     }
     if (ph === 'podium') {
       const pairs = V.history.map((h) => { const a = P(h.from), b = P(h.to); return '<div class="chip" style="font-size:26px;padding:8px 18px 8px 10px"><i style="font-size:30px">' + a.emoji + '</i>' + esc(a.name) + ' → <i style="font-size:30px">' + b.emoji + '</i>' + esc(b.name) + '</div>'; }).join('');
@@ -2724,8 +2743,16 @@ var qrcode = function() {
   const out = () => { if (!master) { master = AC.createGain(); master.gain.value = 1; master.connect(AC.destination); } return master; };
   function tone(f, t0, d, type, g, dest) { const o = AC.createOscillator(), a = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; a.gain.setValueAtTime(g || 0.08, t0); a.gain.exponentialRampToValueAtTime(0.0008, t0 + d); o.connect(a).connect(dest || out()); o.start(t0); o.stop(t0 + d + 0.02); }
   const bell = (f, t0, g, dest) => { tone(f, t0, 0.9, 'sine', g, dest); tone(f * 2.01, t0, 0.5, 'sine', g * 0.45, dest); tone(f * 3.02, t0, 0.25, 'triangle', g * 0.2, dest); };
+  const soundReady = () => !!(AC && AC.state === 'running');
+  function wakeSound(fromUser) {
+    if (role !== 'tv') return;
+    try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); AC.onstatechange = () => { if (soundReady()) { const h = $('#sndhint'); if (h) h.remove(); music(); } }; } if (AC.state !== 'running') AC.resume().catch(() => {}); } catch (e) {}
+    if (fromUser && !DEMO && !document.fullscreenElement) { try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
+    audioOK = true;
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => wakeSound(true), { passive: true }));
   function sfx(k) {
-    if (!AC || role !== 'tv') return;
+    if (!soundReady() || role !== 'tv') return;
     const t = AC.currentTime;
     if (k === 'tick') tone(1568, t, 0.05, 'triangle', 0.05);
     else if (k === 'ok') { bell(1318, t, 0.1); bell(1760, t + 0.12, 0.1); }
@@ -2735,16 +2762,34 @@ var qrcode = function() {
   }
   // Música de fundo: três cantigas de Natal tradicionais (domínio público), tocadas como caixinha de música.
   const MUS_VOL = 0.5;
-  const N = { G3: 196, A3: 220, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33 };
+  const N = { G3: 196, A3: 220, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
   const seq = (str) => str.trim().split(/\s+/).map((x) => { const p = x.split(':'); return [p[0], +p[1]]; });
   const SONGS = [
     { bpm: 132, n: seq('E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4') },
     { bpm: 150, n: seq('D4:1 G4:1 G4:.5 A4:.5 G4:.5 Fs4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 Fs4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 Fs4:1 G4:3') },
     { bpm: 138, n: seq('G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2') },
+    // Joy to the World
+    { bpm: 126, n: seq('C5:1 B4:.75 A4:.25 G4:1.5 F4:.5 E4:1 D4:1 C4:1.5 G4:.5 A4:1.5 A4:.5 B4:1.5 B4:.5 C5:3 C5:.5 C5:.5 B4:.5 A4:.5 G4:.5 G4:.75 F4:.25 E4:.5 C5:.5 C5:.5 B4:.5 A4:.5 G4:.5 G4:.75 F4:.25 E4:.5 E4:.5 E4:.5 E4:.5 E4:.5 E4:.25 F4:.25 G4:1.5 F4:.25 E4:.25 D4:.5 D4:.5 D4:.5 D4:.25 E4:.25 F4:1.5 E4:.25 D4:.25 C4:.5 C5:1 A4:.5 G4:.75 F4:.25 E4:.5 F4:.5 E4:1 D4:1 C4:2') },
+    // Noite Feliz (Silent Night)
+    { bpm: 104, n: seq('G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1.5 G4:.5 E4:1 G4:1.5 F4:.5 D4:1 C4:4') },
+    // Ó Pinheirinho (O Tannenbaum)
+    { bpm: 120, n: seq('G3:1 C4:.75 C4:.25 C4:1 D4:1 E4:.75 E4:.25 E4:1.5 E4:.5 D4:.5 E4:.5 F4:1 B3:1 D4:1 C4:2 G3:1 C4:.75 C4:.25 C4:1 D4:1 E4:.75 E4:.25 E4:1.5 E4:.5 D4:.5 E4:.5 F4:1 B3:1 D4:1 C4:3') },
+    // The First Noel
+    { bpm: 116, n: seq('E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:3') },
+    // Hark! The Herald Angels Sing
+    { bpm: 120, n: seq('G3:1 C4:1 C4:1.5 B3:.5 C4:1 E4:1 E4:1 D4:1 G4:1 G4:1 G4:1.5 F4:.5 E4:1 D4:1 E4:2 G3:1 C4:1 C4:1.5 B3:.5 C4:1 E4:1 E4:1 D4:1 G4:1 D4:1 D4:1.5 B3:.5 B3:1 A3:1 G3:3') },
+    // Adeste Fideles (O Come, All Ye Faithful)
+    { bpm: 112, n: seq('C4:1 C4:2 G3:1 C4:1 D4:2 G3:2 E4:1 D4:1 E4:1 F4:1 E4:2 D4:1 C4:1 C4:2 B3:1 A3:1 B3:1 C4:1 D4:1 E4:1 B3:2 A3:1.5 G3:.5 G3:4') },
+    // Jolly Old Saint Nicholas
+    { bpm: 132, n: seq('E4:.5 E4:.5 E4:.5 E4:.5 D4:.5 D4:.5 D4:1 C4:.5 C4:.5 C4:.5 C4:.5 E4:2 A3:.5 A3:.5 A3:.5 A3:.5 G3:.5 G3:.5 C4:1 D4:.5 C4:.5 D4:.5 E4:.5 D4:2 E4:.5 E4:.5 E4:.5 E4:.5 D4:.5 D4:.5 D4:1 C4:.5 C4:.5 C4:.5 C4:.5 E4:2 A3:.5 A3:.5 A3:.5 A3:.5 G3:.5 G3:.5 C4:1 D4:.5 E4:.5 D4:.5 B3:.5 C4:2') },
+    // Good King Wenceslas
+    { bpm: 126, n: seq('C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2') },
+    // Auld Lang Syne
+    { bpm: 108, n: seq('G3:1 C4:1.5 C4:.5 C4:1 E4:1 D4:1.5 C4:.5 D4:1 E4:1 C4:1.5 C4:.5 E4:1 G4:1 A4:3 A4:1 G4:1.5 E4:.5 E4:1 C4:1 D4:1.5 C4:.5 D4:1 E4:1 C4:1.5 A3:.5 A3:1 G3:1 C4:3') },
   ];
-  let musOn = false, musT = 0, musSong = 0, musI = 0, musTimer = null;
+  let musOn = false, musT = 0, musSong = 0, musI = 0, musTimer = null, musRep = 0;
   function music() {
-    const want = !!(AC && role === 'tv' && V && V.music);
+    const want = !!(AC && AC.state === 'running' && role === 'tv' && V && V.music);
     if (want === musOn) return;
     musOn = want;
     if (!want) { clearInterval(musTimer); if (mus) mus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.2); return; }
@@ -2754,10 +2799,12 @@ var qrcode = function() {
     musTimer = setInterval(() => {
       while (musT < AC.currentTime + 0.6) {
         const s2 = SONGS[musSong], nt = s2.n[musI], beat = 60 / s2.bpm;
-        bell(N[nt[0]] * 2, musT, 0.05, mus);
+        // 1ª passada: caixinha de música aguda; 2ª passada: mais grave, com uma terça por cima
+        bell(N[nt[0]] * (musRep ? 1 : 2), musT, musRep ? 0.07 : 0.05, mus);
+        if (musRep && nt[1] >= 1) bell(N[nt[0]] * 2.5, musT, 0.018, mus);
         if (musI % 4 === 0) tone(N[nt[0]] / 2, musT, beat * 1.6, 'sine', 0.035, mus);
         musT += nt[1] * beat; musI++;
-        if (musI >= s2.n.length) { musI = 0; musSong = (musSong + 1) % SONGS.length; musT += beat * 3; }
+        if (musI >= s2.n.length) { musI = 0; musT += beat * 3; if (musRep) { musRep = 0; musSong = (musSong + 1) % SONGS.length; } else musRep = 1; }
       }
     }, 200);
   }
@@ -2794,7 +2841,7 @@ var qrcode = function() {
   function topbar() {
     if (!V.me) return '';
     const me = P(V.me.id), canClues = !V.me.revealed && V.phase !== 'lobby' && V.phase !== 'podium';
-    return '<div class="top"><div class="me"><span style="font-size:20px">' + me.emoji + '</span><span>' + esc(me.name) + '</span></div>' + (V.qi ? '<div class="sc">' + me.score + (me.score === 1 ? ' ponto' : ' pontos') + '</div>' : '') + '</div>';
+    return '<div class="top"><div class="me"><span style="font-size:20px">' + me.emoji + '</span><span>' + esc(me.name) + '</span></div>' + (!V.me.drew && !V.me.revealed && V.phase !== 'lobby' && V.phase !== 'podium' && V.phase !== 'final' ? '<button class="mini" data-act="drewopen" style="background:var(--yel);color:#1a1030;font-weight:800">🎁 Marcar quem tirei</button>' : '') + (V.qi ? '<div class="sc">' + me.score + (me.score === 1 ? ' ponto' : ' pontos') + '</div>' : '') + '</div>';
   }
   const plist = (act, sel, skip) => '<div class="grid">' + V.players.filter((p) => skip.indexOf(p.id) < 0).map((p) => '<button class="pb ' + (sel === p.id ? 'on' : '') + '" data-act="' + act + '" data-id="' + esc(p.id) + '"><i>' + p.emoji + '</i><span>' + esc(p.name) + '</span></button>').join('') + '</div>';
   const waitScr = (key, e, h, p) => ({ key, html: '<div class="hero"><div class="e">' + e + '</div><h1>' + h + '</h1><p>' + (p || '') + '</p></div>' });
@@ -2802,6 +2849,7 @@ var qrcode = function() {
 
   const knowsCard = (t) => '<div class="card"><h2>' + t + '</h2><div class="grid"><button class="pb ' + (V.me.knows === true ? 'on' : '') + '" data-act="knows" data-v="1"><i>🤝</i><span>Conheço</span></button><button class="pb ' + (V.me.knows === false ? 'on' : '') + '" data-act="knows" data-v=""><i>👀</i><span style="white-space:normal;line-height:1.1">Não conheço</span></button></div></div>';
   const EMO_TXT = { '🦊': ['Raposa', 'Esperta. Acha a solução antes de todo mundo perceber o problema.'], '🐼': ['Panda', 'Tranquilo por fora, mas ninguém mexe no lanche.'], '🦁': ['Leão', 'Nasceu para liderar. E para ganhar um Leão na live.'], '🐸': ['Sapo', 'Observa tudo quieto e solta o comentário certo na hora certa.'], '🐙': ['Polvo', 'Faz oito coisas ao mesmo tempo e ainda responde o grupo.'], '🦄': ['Unicórnio', 'Único. Ninguém faz igual a você.'], '🐯': ['Tigre', 'Quando entra numa batalha, é para ganhar.'], '🐨': ['Coala', 'Calma total. Estresse não combina com você.'], '🐵': ['Macaco', 'A alegria da equipe. Onde você está tem risada.'], '🦉': ['Coruja', 'Rende mais de madrugada, igual às melhores lives.'], '🐧': ['Pinguim', 'Elegante até no caos.'], '🐶': ['Cachorro', 'Parceiro fiel. Todo mundo quer você no time.'], '🐱': ['Gato', 'Faz do seu jeito, na sua hora, e dá certo.'], '🦖': ['Dinossauro', 'Raiz. Já viu de tudo e continua de pé.'], '🐝': ['Abelha', 'Trabalha muito e ainda adoça o dia de todo mundo.'], '🦋': ['Borboleta', 'Está sempre mudando para melhor.'], '🐢': ['Tartaruga', 'Sem pressa e sem erro. Sempre chega lá.'], '🦩': ['Flamingo', 'Estilo é tudo. Você chega e o ambiente muda.'], '🐳': ['Baleia', 'Pensa grande. Meta pequena não é com você.'], '🦥': ['Preguiça', 'Economiza energia para o que importa.'], '🐰': ['Coelho', 'Rápido. Quando viram, você já resolveu.'], '🐻': ['Urso', 'Abraço bom e paciência curta com enrolação.'], '🦜': ['Papagaio', 'Fala bem e fala muito. Nasceu para a live.'], '🐺': ['Lobo', 'Cuida do grupo. Mexeu com um, mexeu com todos.'], '🦝': ['Guaxinim', 'Curioso. Fuça tudo até descobrir como funciona.'], '🐷': ['Porquinho', 'De bem com a vida e com o lanche.'], '🐮': ['Vaquinha', 'Calma, constante e sempre entrega.'], '🦈': ['Tubarão', 'Foco na meta. Não para até bater.'], '🦒': ['Girafa', 'Enxerga longe. Vê a oportunidade antes dos outros.'], '🐲': ['Dragão', 'Lendário. Quando aparece, todo mundo para para ver.'], '🦔': ['Porco-espinho', 'Fofo, mas sabe se defender.'], '🐞': ['Joaninha', 'Traz sorte para o time.'] };
+  const drewCard = () => '<div class="card"><h2>Quem você tirou no amigo secreto?</h2><p>É segredo: ninguém vê, nem o Rapha. Só aparece na TV na hora da sua revelação.</p><p id="dr-now" style="color:var(--yel);font-weight:700">' + (V.me.drew ? 'Você marcou: ' + esc(P(V.me.drew).name) : 'Toque no nome:') + '</p><div class="grid">' + V.players.filter((p) => p.id !== V.me.id).map((p) => '<button class="pb dr ' + (V.me.drew === p.id ? 'on' : '') + '" data-act="pickdrew" data-id="' + esc(p.id) + '">' + (purl(p) ? '<span class="face" style="width:34px;height:34px;border-width:2px;box-shadow:none;background-image:url(' + purl(p) + ')"></span>' : '<i>' + p.emoji + '</i>') + '<span>' + esc(p.name) + '</span></button>').join('') + '</div></div>';
   function joinScreen() {
     if (!draft.emoji) { const used = V.players.map((p) => p.emoji); draft.emoji = Engine_EMOJIS.find((e) => used.indexOf(e) < 0) || Engine_EMOJIS[0]; }
     const pre = V.players.filter((p) => !p.phone), back = V.players.filter((p) => p.phone && !p.on);
@@ -2812,8 +2860,7 @@ var qrcode = function() {
     if (me) return { key: 'join-me' + me.id, html: head + '<h1 style="margin-top:14px">Oi, ' + esc(me.name) + '!</h1></div><div class="card">' + emo.replace('<label>', '<label style="margin-top:0">') + '<button class="btn" data-act="join">Entrar no jogo</button><button class="btn ghost" data-act="notme">Não sou ' + esc(me.name) + '</button></div>' };
     draft.claimId = '';
     if (draft.mode === 'back') return { key: 'join-back' + back.map((p) => p.id).join(), html: head + '<h1 style="margin-top:14px">Voltar ao jogo</h1></div><div class="card"><p style="margin-top:0">Toque no seu nome.</p>' + (back.length ? names(back) : '<p>Ninguém caiu do jogo agora.</p>') + '<button class="btn ghost" data-act="joinmode" data-m="">Voltar</button></div>' };
-    if (pre.length && draft.mode !== 'form') return { key: 'join-list' + pre.map((p) => p.id + p.photo).join(), html: head + '<h1 style="margin-top:14px">Quem é você?</h1></div><div class="card"><p style="margin-top:0">Toque no seu nome.</p>' + names(pre) + '</div><button class="btn ghost" data-act="joinmode" data-m="form">Meu nome não está na lista</button>' + (back.length ? '<button class="btn ghost" data-act="joinmode" data-m="back">Já entrei e caí do jogo</button>' : '') };
-    return { key: 'join-form' + (pre.length ? 1 : 0) + (back.length ? 1 : 0), html: head + '<h1 style="margin-top:14px">Entre no jogo</h1></div><div class="card"><label style="margin-top:0">Seu nome (como a equipe te chama)</label><input id="j-name" maxlength="18" placeholder="Ex.: Rapha" value="' + esc(draft.name) + '" autocomplete="off">' + emo + '<button class="btn" data-act="join">Entrar</button></div>' + (pre.length ? '<button class="btn ghost" data-act="joinmode" data-m="">Ver a lista de nomes</button>' : '') + (back.length ? '<button class="btn ghost" data-act="joinmode" data-m="back">Já entrei e caí do jogo</button>' : '') };
+    return { key: 'join-list' + pre.map((p) => p.id + p.photo).join() + (back.length ? 1 : 0), html: head + '<h1 style="margin-top:14px">Quem é você?</h1></div><div class="card">' + (pre.length ? '<p style="margin-top:0">Toque no seu nome.</p>' + names(pre) : '<p style="margin:0;text-align:center">Seu nome ainda não está na lista. Procure o Rapha para ele te cadastrar com a sua foto. Assim que ele cadastrar, seu nome aparece aqui.</p>') + '</div>' + (back.length ? '<button class="btn ghost" data-act="joinmode" data-m="back">Já entrei e caí do jogo</button>' : '') };
   }
   function cluesForm(inPhase) {
     if (!draft.loaded) { draft.drew = V.me.drew || ''; draft.c = [0, 1, 2].map((i) => V.me.clues[i] || ''); draft.loaded = true; }
@@ -2824,7 +2871,8 @@ var qrcode = function() {
     if (!V.me) return joinScreen();
     const me = V.me, ph = V.phase, sub = V.sub;
     if (draft.cluesOpen && !me.revealed) return cluesForm(false);
-    if (ph === 'lobby') { const em = P(me.id).emoji, tx = EMO_TXT[em] || ['', ''], same = V.players.filter((p) => p.phone && p.emoji === em && p.id !== me.id).length; const cnt = same <= 0 ? 'Só você escolheu ' + em + ' até agora.' : same === 1 ? 'Você e mais 1 pessoa escolheram ' + em + '.' : 'Você e mais ' + same + ' pessoas escolheram ' + em + '.'; return { key: 'lob' + me.knows + em + same, html: '<div class="hero" style="padding-bottom:0"><div class="e">' + em + '</div><h1>Você está dentro!</h1></div><div class="card" style="text-align:center;border-color:var(--yel)"><span class="pill">Quem escolhe ' + esc(tx[0]) + '</span><h2 style="margin-top:12px">' + esc(tx[1]) + '</h2><p>' + cnt + '</p></div>' + knowsCard('Enquanto o jogo não começa: você conhece bem quem você tirou?') }; }
+    if (draft.drewOpen && !me.revealed) return { key: 'drew' + V.players.length, html: drewCard() + '<button class="btn" data-act="drewclose">Pronto</button>' };
+    if (ph === 'lobby') { const em = P(me.id).emoji, tx = EMO_TXT[em] || ['', ''], same = V.players.filter((p) => p.phone && p.emoji === em && p.id !== me.id).length; const cnt = same <= 0 ? 'Só você escolheu ' + em + ' até agora.' : same === 1 ? 'Você e mais 1 pessoa escolheram ' + em + '.' : 'Você e mais ' + same + ' pessoas escolheram ' + em + '.'; return { key: 'lob' + me.knows + em + same + V.players.length, html: '<div class="hero" style="padding-bottom:0"><div class="e">' + em + '</div><h1>Você está dentro!</h1></div><div class="card" style="text-align:center;border-color:var(--yel)"><span class="pill">Quem escolhe ' + esc(tx[0]) + '</span><h2 style="margin-top:12px">' + esc(tx[1]) + '</h2><p>' + cnt + '</p></div>' + drewCard() + knowsCard('Você conhece bem quem você tirou?') }; }
     if (ph === 'clues') return me.ready && !draft.editing ? { key: 'cok', html: '<div class="hero"><div class="e">🤫</div><h1>Dicas guardadas</h1><p>Aguarde o resto da equipe.</p><button class="btn ghost" data-act="editclues">Editar minhas dicas</button></div>' } : cluesForm(true);
     if (ph === 'warm') {
       const w = V.warm;
@@ -2843,10 +2891,10 @@ var qrcode = function() {
     if (ph === 'reveal') {
       if (sub === 'intro' || !V.reveal) return waitScr('ri', '🎁', 'A grande revelação', 'Olhe pra TV 📺');
       const r = V.reveal, cur = P(r.cur), mine = r.cur === me.id;
-      if (sub === 'turn') return mine ? { key: 'rtm' + r.spin, html: '<div class="hero" style="padding:6px 8px 0"><div class="e" style="font-size:56px">🚨</div><h1>É a sua vez!</h1><p>Vai lá pra frente e faça o que está escrito.</p></div><div class="card" style="border-color:var(--pink)"><h2 id="p-mico">' + esc(r.mico) + '</h2></div><p style="text-align:center">Não fale o nome ainda. Deixe a galera adivinhar.</p>', live: { '#p-mico': esc(r.mico) } } : waitScr('rt' + r.cur, cur.emoji, 'Vez de ' + esc(cur.name), 'Quem será que ' + esc(cur.name) + ' tirou? Palpite em voz alta!');
+      if (sub === 'turn') return mine ? { key: 'rtm' + r.spin + (me.drew ? 1 : 0), html: '<div class="hero" style="padding:6px 8px 0"><div class="e" style="font-size:56px">🚨</div><h1>É a sua vez!</h1><p>Vai lá pra frente e faça o que está escrito.</p></div><div class="card" style="border-color:var(--pink)"><h2 id="p-mico">' + esc(r.mico) + '</h2></div><p style="text-align:center">Não fale o nome ainda. Deixe a galera adivinhar.</p>' + (me.drew ? '<div class="card" style="text-align:center"><p style="margin:0">Você marcou que tirou <b style="color:var(--yel)">' + esc(P(me.drew).name) + '</b>. É isso que a TV vai revelar.</p><button class="btn ghost" data-act="drewopen">Marquei errado, trocar</button></div>' : '<div class="card" style="border-color:var(--yel)"><span class="pill">Falta isto</span>' + drewCard().replace('<div class="card">', '<div>') + '</div>'), live: { '#p-mico': esc(r.mico) } } : waitScr('rt' + r.cur, cur.emoji, 'Vez de ' + esc(cur.name), 'Quem será que ' + esc(cur.name) + ' tirou? Palpite em voz alta!');
       const t = P(r.target);
       const fin = r.target === me.id ? '<div class="hero"><div class="e">🎁</div><h1>É você!</h1><p>Vai buscar seu presente' + (P(me.id).revealed ? '.' : '. Você é o próximo a revelar.') + '</p></div>' : '<div class="hero"><div class="e">' + t.emoji + '</div><h1>' + esc(cur.name) + ' tirou ' + esc(t.name) + '</h1><p>Olhe pra TV 📺</p></div>';
-      return { key: 'rr' + r.cur, html: '<div id="hold" class="hero"><div class="e">🥁</div><h1>Olhe pra TV…</h1></div><div id="fin" style="display:none">' + fin + '</div>', after: () => later(3000, () => { const h = $('#hold'), f = $('#fin'); if (h) h.style.display = 'none'; if (f) f.style.display = ''; }) };
+      return { key: 'rr' + r.cur, html: fin };
     }
     if (ph === 'podium') return V.winners.indexOf(me.id) >= 0 ? waitScr('pod', '🏆', 'Você venceu!', 'Vai buscar seu prêmio.') : waitScr('pod', '🎄', 'Feliz amigo secreto!', 'Obrigado por jogar.');
     return waitScr('x', '⏳', 'Aguarde');
@@ -2866,7 +2914,7 @@ var qrcode = function() {
     else if (ph === 'final') go = V.final.cont.length && V.final.hard > 0 ? '⚔️ Começar o mata-mata' : '🏆 Ver vencedores';
     else if (ph === 'reveal') {
       if (sub === 'intro' || !r) { go = 'Sortear quem começa'; xs.push(['pickwho', 'Escolher quem começa']); }
-      else if (sub === 'turn') { go = '🥁 Revelar na TV'; goAct = 'opentarget'; xs.push(['spin', '🎭 Outro mico'], ['kind', r.kind === 'n' ? '🤝 Mico: conhece' : '👀 Mico: não conhece'], ['pickwho', 'Outra pessoa']); }
+      else if (sub === 'turn') { go = r.known ? '🥁 Revelar na TV' : '⏳ ' + P(r.cur).name + ' ainda não marcou quem tirou'; goAct = r.known ? 'reveal' : 'noop'; xs.push(['spin', '🎭 Outro mico'], ['kind', r.kind === 'n' ? '🤝 Mico: conhece' : '👀 Mico: não conhece'], ['pickwho', 'Outra pessoa']); }
       else if (sub === 'guess') { go = '🥁 Revelar eu mesmo'; xs.push(['spin', '🎭 Outro mico'], ['kind', r.kind === 'n' ? '🤝 Mico: conhece' : '👀 Mico: não conhece']); }
       else if (V.left && V.qi < V.counts.quiz && V.history.length % 2 === 0) { go = '⚡ Soltar pergunta ' + (V.qi + 1) + '/' + V.counts.quiz; goAct = 'ask'; noAsk = true; xs.push(['next', 'Pular pergunta']); xs.push(['pickwho', 'Escolher o próximo']); }
       else { go = V.left ? 'Próxima revelação' : (V.qi ? 'Ver placar final' : 'Encerrar'); if (V.left) xs.push(['pickwho', 'Escolher o próximo']); }
@@ -2874,7 +2922,7 @@ var qrcode = function() {
     const askBtn = ['ask', '⚡ Pergunta valendo ponto (' + (V.qi + 1) + '/' + V.counts.quiz + ')'];
     if (!noAsk && V.qi < V.counts.quiz && ((ph === 'reveal' && (sub === 'intro' || sub === 'revealed' || !r)) || (ph === 'warm' && sub === 'result'))) xs.unshift(askBtn);
     const names = { final: 'Placar final', lobby: 'Entrada', clues: 'Dicas', warm: 'Aquecimento', quiz: 'Quiz', reveal: 'Revelação', podium: 'Encerramento' };
-    const html = '<div class="hl"><span>Apresentador · ' + names[ph] + '</span><span>' + V.players.length + ' jogadores</span></div><div class="hr">' + (go ? '<button class="go" data-act="' + goAct + '">' + go + '</button>' : '<div class="go" style="background:var(--card);color:var(--dim);text-align:center">Fim de jogo 🎉</div>') + '<button class="sm" data-act="menu">Menu</button></div>' + (xs.length ? '<div class="xs">' + xs.map((x) => '<button data-act="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' : '');
+    const html = '<div class="hl"><span>Apresentador · ' + names[ph] + '</span><span>' + V.players.length + ' jogadores' + (ph === 'lobby' || ph === 'warm' ? ' · ' + V.players.filter((p) => p.ready).length + ' já marcaram quem tiraram' : '') + '</span></div><div class="hr">' + (go ? '<button class="go" data-act="' + goAct + '">' + go + '</button>' : '<div class="go" style="background:var(--card);color:var(--dim);text-align:center">Fim de jogo 🎉</div>') + '<button class="sm" data-act="menu">Menu</button></div>' + (xs.length ? '<div class="xs">' + xs.map((x) => '<button data-act="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' : '');
     if (hb.innerHTML !== html) hb.innerHTML = html;
   }
   // ---------- editor de perguntas e micos (salva sozinho) ----------
@@ -2899,12 +2947,12 @@ var qrcode = function() {
     if (!kind) { if (ed && edT) { clearTimeout(edT); send({ type: 'content', content: JSON.parse(JSON.stringify(ed)) }); } ed = null; edT = null; el.classList.remove('on'); el.innerHTML = ''; return; }
     const head = (t) => '<h3><span>' + t + '</span><button data-act="closesheet">✕</button></h3>';
     let h = '';
-    if (kind === 'menu') h = head('Menu do apresentador') + '<label style="margin-top:0">Pular direto para</label><div class="g3">' + [['lobby', 'Entrada'], ['warm', 'Aquecimento'], ['reveal', 'Revelação'], ['final', 'Placar final']].map((x) => '<button data-act="goto" data-p="' + x[0] + '">' + x[1] + '</button>').join('') + '</div><button class="btn ghost" data-act="sheet" data-k="players">👥 Jogadores (adicionar ou remover)</button><button class="btn ghost" data-act="sheet" data-k="content">✏️ Editar perguntas e micos</button>' + (DEMO ? '' : '<div class="card"><label style="margin-top:0">Link da TV</label><p style="color:var(--ink);word-break:break-all">' + esc(location.origin + BASE + 'tv/') + '</p></div>') + '<button class="btn ghost" data-act="music">🎵 Música de Natal na TV: ' + (V.music ? 'ligada' : 'desligada') + '</button><button class="btn ghost" data-act="sheet" data-k="reset">🧹 Zerar o jogo</button>';
+    if (kind === 'menu') h = head('Menu do apresentador') + '<label style="margin-top:0">Pular direto para</label><div class="g3">' + [['lobby', 'Entrada'], ['warm', 'Aquecimento'], ['reveal', 'Revelação'], ['final', 'Placar final']].map((x) => '<button data-act="goto" data-p="' + x[0] + '">' + x[1] + '</button>').join('') + '</div><button class="btn ghost" data-act="sheet" data-k="players">👥 Jogadores (adicionar ou remover)</button><button class="btn ghost" data-act="sheet" data-k="content">✏️ Editar perguntas e micos</button>' + (DEMO ? '' : '<div class="card"><label style="margin-top:0">Link da TV</label><p style="color:var(--ink);word-break:break-all">' + esc(location.origin + BASE + 'tv/') + '</p></div>') + '' + (V.phase === 'reveal' && V.sub === 'turn' && V.reveal && !V.reveal.known ? '<button class="btn" data-act="opentarget">Emergência: eu marco quem ' + esc(P(V.reveal.cur).name) + ' tirou</button>' : '') + '<button class="btn ghost" data-act="music">🎵 Música de Natal na TV: ' + (V.music ? 'ligada' : 'desligada') + '</button><button class="btn ghost" data-act="sheet" data-k="reset">🧹 Zerar o jogo</button>';
     if (kind === 'players') h = head('Jogadores') + '<div style="display:flex;gap:8px"><input id="add-name" maxlength="18" placeholder="Nome de quem chegou"><button class="btn" style="width:auto;margin:0;padding:0 16px;white-space:nowrap" data-act="addsnap">+ 📷</button></div>' + '<p class="ed-hint">Um nome por vez, já com foto: digite e toque em "+ 📷".</p><textarea id="add-many" rows="4" placeholder="Ou cole todos os nomes aqui, um por linha" style="min-height:0;font-size:15px"></textarea><button class="btn ghost" data-act="addmany" style="margin-top:8px">Adicionar todos os nomes</button><p class="ed-hint">Cada pessoa escolhe o próprio nome ao ler o QR code. Toque no 📷 ao lado do nome para tirar ou escolher a foto. <b style="color:var(--ink)">' + V.players.filter((p) => p.phone).length + ' de ' + V.players.length + ' já entraram.</b></p><input type="file" id="ph-file" accept="image/*" style="display:none">' + V.players.slice().sort((x, y) => (x.photo ? 1 : 0) - (y.photo ? 1 : 0)).map((p) => '<div class="li">' + (purl(p) ? '<span class="face" style="flex:none;width:44px;height:44px;background-image:url(' + purl(p) + ')"></span>' : '') + '<span>' + p.emoji + ' ' + esc(p.name) + (p.phone ? (p.on ? '' : ' · offline') : ' · ainda não entrou') + '</span><button data-act="snap" data-id="' + esc(p.id) + '" style="font-size:18px">📷</button><button data-act="remove" data-id="' + esc(p.id) + '">🗑</button></div>').join('');
     if (kind === 'content') return edSheet();
     if (kind === 'reset') h = head('Zerar o jogo') + '<p style="color:var(--dim)">Volta para a entrada.</p><button class="btn" data-act="reset" data-keep="1">Recomeçar com os mesmos jogadores</button><button class="btn pink" data-act="reset" data-keep="">Apagar tudo e começar do zero</button>';
     if (kind === 'pick') h = head('Quem revela agora?') + V.players.filter((p) => !p.revealed).map((p) => '<div class="li"><span>' + p.emoji + ' ' + esc(p.name) + '</span><button data-act="pick" data-id="' + esc(p.id) + '">Escolher</button></div>').join('');
-    if (kind === 'target') { const cur = P(V.reveal.cur); h = head('Quem ' + esc(cur.name) + ' tirou?') + '<p style="color:var(--dim)">' + esc(cur.name) + ' já contou quem é? Toque no nome e a TV revela.</p>' + V.players.filter((p) => p.id !== cur.id).map((p) => '<div class="li"><span>' + p.emoji + ' ' + esc(p.name) + '</span><button data-act="target" data-id="' + esc(p.id) + '">É este</button></div>').join(''); }
+    if (kind === 'target') { const cur = P(V.reveal.cur); h = head('Quem ' + esc(cur.name) + ' tirou?') + '<p style="color:var(--dim)">' + esc(cur.name) + ' não marcou no celular (ou marcou errado). Toque no nome certo e a TV revela.</p>' + V.players.filter((p) => p.id !== cur.id).map((p) => '<div class="li"><span>' + p.emoji + ' ' + esc(p.name) + '</span><button data-act="target" data-id="' + esc(p.id) + '">É este</button></div>').join(''); }
     el.innerHTML = '<div class="in">' + h + '</div>'; el.classList.add('on');
   }
 
@@ -2914,6 +2962,9 @@ var qrcode = function() {
   const acts = {
     sound() { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} audioOK = true; const g = $('#soundgate'); if (g) g.remove(); try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} sfx('ok'); },
     emoji(d) { draft.emoji = d.e; draft.picked = true; document.querySelectorAll('.emo button').forEach((b) => b.classList.toggle('on', b.dataset.e === d.e)); },
+    pickdrew(d) { document.querySelectorAll('.pb.dr').forEach((b) => b.classList.toggle('on', b.dataset.id === d.id)); const n = $('#dr-now'); if (n) n.textContent = 'Você marcou: ' + P(d.id).name; send({ type: 'drew', id: d.id }); },
+    drewopen() { draft.drewOpen = true; render(); },
+    drewclose() { draft.drewOpen = false; render(); },
     whoami(d) { draft.claimId = d.id; render(); },
     notme() { draft.claimId = ''; render(); },
     joinmode(d) { draft.mode = d.m; render(); },
@@ -2937,6 +2988,8 @@ var qrcode = function() {
     clue() { send({ type: 'clue' }); },
     pickwho() { sheet('pick'); },
     opentarget() { sheet('target'); },
+    noop() {},
+    reveal() { send({ type: 'reveal' }); },
     sheetplayers() { sheet('players'); },
     snap(d) { snapId = d.id; const f = $('#ph-file'); if (f) { f.value = ''; f.click(); } },
     pick(d) { send({ type: 'pick', id: d.id }); sheet(null); },
@@ -2954,7 +3007,7 @@ var qrcode = function() {
     edadd() { ed[edTab].push(edTab === 'quiz' || edTab === 'hard' ? { q: '', opts: ['', '', '', ''] } : ''); edSheet(); const all = document.querySelectorAll('#sheet .ed-row'); const last = all[all.length - 1]; if (last) { last.scrollIntoView({ block: 'center' }); const f = last.querySelector('textarea,input'); if (f) f.focus(); } },
     eddel(d) { ed[edTab].splice(+d.i, 1); edSheet(); edSave(); },
     reset(d) { send({ type: 'reset', keepPlayers: !!d.keep }); sheet(null); },
-    tab(d) { role = d.r; if (role === 'tv' && !AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); audioOK = true; } catch (e) {} } document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.r === role)); lastKey = ''; render('hard'); },
+    tab(d) { role = d.r; document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.r === role)); lastKey = ''; render('hard'); },
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const f = acts[b.dataset.act]; if (f) { e.preventDefault(); f(b.dataset); } });
   document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'j-name') draft.name = t.value; else if (t.id === 'c-drew') draft.drew = t.value; else if (t.classList.contains('c-clue')) draft.c[+t.dataset.i] = t.value; else if (t.classList.contains('ed-f') && ed) { const i = +t.dataset.i, f = t.dataset.f, L2 = ed[edTab]; if (f === 't') L2[i] = t.value; else if (f === 'q') L2[i].q = t.value; else { L2[i].opts = L2[i].opts || ['', '', '', '']; L2[i].opts[+f] = t.value; } edSave(); } });
@@ -2969,7 +3022,7 @@ var qrcode = function() {
     }
   });
 
-  window.__GAME__ = { setView(v, t) { V = v; if (t) offset = t - Date.now(); render(); }, getRole: () => role, setConn(c) { conn = c; } };
+  window.__GAME__ = { movePhoto(a, b) { if (photos[a]) photos[b] = photos[a]; }, setPhoto(id, d) { photos[id] = d; }, setView(v, t) { V = v; if (t) offset = t - Date.now(); render(); }, getRole: () => role, setConn(c) { conn = c; } };
   if (!DEMO) { conn = CFG.poll ? pollConn() : wsConn(); render(); }
 })();
 </script>

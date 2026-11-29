@@ -439,6 +439,9 @@ const Engine = (() => {
         if (me && s.phase === 'reveal' && s.sub === 'guess' && me.id !== s.reveal.cur && s.players[a.target] && a.target !== s.reveal.cur)
           s.reveal.votes[me.id] = { target: a.target, shown: s.reveal.shown };
         break;
+      case 'drew':
+        if (me && !me.revealed && s.players[a.id] && a.id !== me.id) { me.drew = a.id; me.ready = true; }
+        break;
       case 'knows':
         if (!me) break;
         me.knows = !!a.v;
@@ -459,6 +462,7 @@ const Engine = (() => {
   function hostAction(s, a, ctx) {
     switch (a.type) {
       case 'next': next(s, ctx); break;
+      case 'reveal': if (s.phase === 'reveal' && s.sub === 'turn') doReveal(s); break;
       case 'ask': if ((s.phase === 'reveal' && (s.sub === 'intro' || s.sub === 'revealed')) || (s.phase === 'warm' && s.sub === 'result')) ask(s, ctx); break;
       case 'add': { const nid = typeof a.id === 'string' && /^x[a-z0-9]{6,20}$/.test(a.id) && !s.players[a.id] ? a.id : 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'q'; addPlayer(s, nid, a.name, null, false); break; }
       case 'addmany': { const have = new Set(s.order.map((i) => s.players[i].name.toLowerCase())); for (const raw of (Array.isArray(a.names) ? a.names : []).slice(0, 80)) { const n = clean(raw, 18); if (!n || have.has(n.toLowerCase()) || s.order.length >= 120) continue; have.add(n.toLowerCase()); addPlayer(s, 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'm' + s.order.length, n, null, false); } break; }
