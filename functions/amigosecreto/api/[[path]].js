@@ -488,6 +488,7 @@ const Engine = (() => {
       case 'ask': if ((s.phase === 'reveal' && (s.sub === 'intro' || s.sub === 'revealed')) || (s.phase === 'warm' && s.sub === 'result')) ask(s, ctx); break;
       case 'add': { const nid = typeof a.id === 'string' && /^x[a-z0-9]{6,20}$/.test(a.id) && !s.players[a.id] ? a.id : 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'q'; addPlayer(s, nid, a.name, null, false); break; }
       case 'addmany': { const have = new Set(s.order.map((i) => s.players[i].name.toLowerCase())); for (const raw of (Array.isArray(a.names) ? a.names : []).slice(0, 80)) { const n = clean(raw, 18); if (!n || have.has(n.toLowerCase()) || s.order.length >= 120) continue; have.add(n.toLowerCase()); addPlayer(s, 'x' + Math.floor(ctx.rnd() * 1e9).toString(36) + 'm' + s.order.length, n, null, false); } break; }
+      case 'unjoin': { const p = s.players[a.id]; if (p && !p.revealed) { p.phone = false; p.drew = null; p.knows = null; p.phrase = ''; p.ready = false; p.clues = []; } break; }
       case 'music': s.music = s.music === false; break;
       case 'remove': removePlayer(s, a.id); break;
       case 'photo': if (s.players[a.id]) s.players[a.id].photo = (s.players[a.id].photo || 0) + 1; break;
