@@ -2578,7 +2578,7 @@ var qrcode = function() {
     function restart() { gen++; try { if (ctl) ctl.abort(); } catch (e) {} loop(gen); }
     const post = async (path2, body) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(API + path2 + '?' + who(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); if (r.ok) return take(await r.json()); } catch (e) {} await sleep(500); } };
     restart();
-    return { send(a) { post('act', { a }); }, claim(id) { post('act', { claim: id }); }, async claimThen(id, a) { await post('act', { claim: id }); if (a.emoji && pid === id) post('act', { a }); }, photo(id, data) { post('photo', { id, data }); } };
+    return { send(a) { post('act', { a }); }, claim(id) { post('act', { claim: id }); }, async claimThen(id, a) { for (let i = 0; i < 3 && pid !== id; i++) await post('act', { claim: id }); if (pid !== id) { pid = id; store.set('as_pid', pid); ver = 0; restart(); } if (a.emoji) post('act', { a }); }, photo(id, data) { post('photo', { id, data }); } };
   }
 
   // ---------- Unike acesa: o símbolo oficial desenhado com pontos de luz (com o gorro roxo) ----------
@@ -2874,11 +2874,14 @@ var qrcode = function() {
     const emo = '<label>Escolha seu bichinho</label><div class="emo">' + Engine_EMOJIS.map((e) => '<button data-act="emoji" data-e="' + e + '" class="' + (e === draft.emoji && draft.picked ? 'on' : '') + '">' + e + '</button>').join('') + '</div>';
     const head = '<div class="hero" style="padding:0 8px 6px">' + logoTag(640, 926, false, 'width:160px;height:231px') + '<div class="kicker" style="font-size:11px;margin-top:2px">Amigo secreto</div>';
     const names = (list) => '<div class="grid">' + list.map((p) => '<button class="pb" data-act="whoami" data-id="' + esc(p.id) + '">' + (purl(p) ? '<span class="face" style="width:34px;height:34px;border-width:2px;box-shadow:none;background-image:url(' + purl(p) + ')"></span>' : '<i>🙋</i>') + '<span>' + esc(p.name) + '</span></button>').join('') + '</div>';
-    const me = draft.claimId && V.players.find((p) => p.id === draft.claimId && (!p.phone || !p.on));
-    if (me) return { key: 'join-me' + me.id, html: head + '<h1 style="margin-top:14px">Oi, ' + esc(me.name) + '!</h1></div><div class="card">' + emo.replace('<label>', '<label style="margin-top:0">') + '<button class="btn" data-act="join">Entrar no jogo</button><button class="btn ghost" data-act="notme">Não sou ' + esc(me.name) + '</button></div>' };
+    // Ninguém some da lista: qualquer pessoa pode tocar no próprio nome a qualquer momento e voltar para a tela dela.
+    const me = draft.claimId && V.players.find((p) => p.id === draft.claimId);
+    if (me && !me.phone) return { key: 'join-me' + me.id, html: head + '<h1 style="margin-top:14px">Oi, ' + esc(me.name) + '!</h1></div><div class="card">' + emo.replace('<label>', '<label style="margin-top:0">') + '<button class="btn" data-act="join">Entrar no jogo</button><button class="btn ghost" data-act="notme">Não sou ' + esc(me.name) + '</button></div>' };
+    if (me) return { key: 'join-back' + me.id, html: head + '<h1 style="margin-top:14px">' + esc(me.name) + ', é você?</h1></div><div class="card"><p style="margin-top:0;text-align:center">Esse nome já entrou no jogo. Se for você, toque abaixo para voltar de onde parou.</p><button class="btn" data-act="join">Sou eu, voltar ao jogo</button><button class="btn ghost" data-act="notme">Não sou ' + esc(me.name) + '</button></div>' };
     draft.claimId = '';
-    if (draft.mode === 'back') return { key: 'join-back' + back.map((p) => p.id).join(), html: head + '<h1 style="margin-top:14px">Voltar ao jogo</h1></div><div class="card"><p style="margin-top:0">Toque no seu nome.</p>' + (back.length ? names(back) : '<p>Ninguém caiu do jogo agora.</p>') + '<button class="btn ghost" data-act="joinmode" data-m="">Voltar</button></div>' };
-    return { key: 'join-list' + pre.map((p) => p.id + p.photo).join() + (back.length ? 1 : 0), html: head + '<h1 style="margin-top:14px">Quem é você?</h1></div><div class="card">' + (pre.length ? '<p style="margin-top:0">Toque no seu nome.</p>' + names(pre) : '<p style="margin:0;text-align:center">Seu nome ainda não está na lista. Procure o Rapha para ele te cadastrar com a sua foto. Assim que ele cadastrar, seu nome aparece aqui.</p>') + '</div>' + (back.length ? '<button class="btn ghost" data-act="joinmode" data-m="back">Já entrei e caí do jogo</button>' : '') };
+    const all = V.players.slice().sort((x, y) => (x.phone ? 1 : 0) - (y.phone ? 1 : 0));
+    const list = '<div class="grid">' + all.map((p) => '<button class="pb" data-act="whoami" data-id="' + esc(p.id) + '"' + (p.phone ? ' style="opacity:.6"' : '') + '>' + (purl(p) ? '<span class="face" style="width:34px;height:34px;border-width:2px;box-shadow:none;background-image:url(' + purl(p) + ')"></span>' : '<i>🙋</i>') + '<span>' + esc(p.name) + (p.phone ? ' ✓' : '') + '</span></button>').join('') + '</div>';
+    return { key: 'join-list' + all.map((p) => p.id + p.photo + (p.phone ? 1 : 0)).join(), html: head + '<h1 style="margin-top:14px">Quem é você?</h1></div><div class="card">' + (all.length ? '<p style="margin-top:0">Toque no seu nome. Quem tem ✓ já entrou; se for você, toque também para voltar.</p>' + list : '<p style="margin:0;text-align:center">Seu nome ainda não está na lista. Procure o Rapha para ele te cadastrar com a sua foto.</p>') + '</div>' };
   }
   function cluesForm(inPhase) {
     if (!draft.loaded) { draft.drew = V.me.drew || ''; draft.c = [0, 1, 2].map((i) => V.me.clues[i] || ''); draft.loaded = true; }
@@ -2988,7 +2991,7 @@ var qrcode = function() {
     whoami(d) { draft.claimId = d.id; render(); },
     notme() { draft.claimId = ''; render(); },
     joinmode(d) { draft.mode = d.m; render(); },
-    join() { if (draft.claimId) { const p = V.players.find((x) => x.id === draft.claimId); if (p && conn.claimThen) conn.claimThen(p.id, { type: 'join', name: p.name, emoji: draft.picked ? draft.emoji : null }); return; } const n = ($('#j-name').value || '').trim(); if (!n) { $('#j-name').focus(); return; } draft.name = n; store.set('as_name', n); const pre = V.players.find((p) => !p.phone && !p.on && p.name.toLowerCase() === n.toLowerCase()); const j = { type: 'join', name: n, emoji: draft.picked ? draft.emoji : null }; if (pre && conn.claimThen) conn.claimThen(pre.id, { type: 'join', name: pre.name, emoji: j.emoji }); else send(j); },
+    join() { if (draft.claimId) { const p = V.players.find((x) => x.id === draft.claimId); if (p && conn.claimThen) conn.claimThen(p.id, { type: 'join', name: p.name, emoji: !p.phone && draft.picked ? draft.emoji : null }); return; } const n = ($('#j-name').value || '').trim(); if (!n) { $('#j-name').focus(); return; } draft.name = n; store.set('as_name', n); const pre = V.players.find((p) => !p.phone && !p.on && p.name.toLowerCase() === n.toLowerCase()); const j = { type: 'join', name: n, emoji: draft.picked ? draft.emoji : null }; if (pre && conn.claimThen) conn.claimThen(pre.id, { type: 'join', name: pre.name, emoji: j.emoji }); else send(j); },
     claim(d) { conn.claim(d.id); },
     openclues() { draft.cluesOpen = true; draft.loaded = false; render(); },
     closeclues() { draft.cluesOpen = false; render(); },

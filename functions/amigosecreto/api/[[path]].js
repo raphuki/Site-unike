@@ -630,9 +630,8 @@ export async function onRequest({ request, env, params }) {
     let body; try { body = await request.json(); } catch (e) { return J({ ok: false }, 400); }
     if (route === 'act') {
       if (body.claim) {
-        const on = await online(db);
         const id = String(body.claim);
-        if (w.role !== 'p' || on[id]) return J({ t: 'same', now: Date.now() });
+        if (w.role !== 'p') return J({ t: 'same', now: Date.now() });
         const r = await mutate(db, (S) => { if (!S.players[id]) return false; S.players[id].phone = true; return true; });
         if (!r.out) return J({ t: 'same', now: Date.now() });
         await db.prepare('INSERT INTO amigo_seen(pid,ts) VALUES(?,?) ON CONFLICT(pid) DO UPDATE SET ts=excluded.ts').bind(id, Date.now()).run();
