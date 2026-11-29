@@ -5,7 +5,7 @@
 <title>Amigo Secreto Unike</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>:root{--bg:#07140f;--bg2:#2a0a12;--ink:#fff7ea;--dim:#c9d6c8;--pink:#f0344a;--yel:#ffd23f;--mint:#34d17a;--cy:#7fd8ff;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+<style>:root{--bg:#06041a;--bg2:#12082a;--ink:#fff7ea;--dim:#c3b8e6;--pink:#8f5cff;--yel:#ffd48a;--mint:#34d17a;--cy:#7fd8ff;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.15)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
 h1,h2,h3,.d{font-family:'Unbounded','DM Sans',sans-serif;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
@@ -15,13 +15,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel)}
 select option{color:#111}
 #app{position:absolute;inset:0;display:flex;flex-direction:column}
 #main{flex:1;position:relative;overflow:hidden;min-height:0}
-.bgfx{position:absolute;inset:0;background:radial-gradient(1200px 700px at 10% -10%,#146b43 0,transparent 60%),radial-gradient(1000px 650px at 100% 110%,#a3152c 0,transparent 58%),radial-gradient(700px 500px at 85% 0,rgba(255,210,63,.13) 0,transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));z-index:0}
+.bgfx{position:absolute;inset:0;background:radial-gradient(1100px 800px at 30% 30%,rgba(120,70,255,.34) 0,transparent 62%),radial-gradient(900px 620px at 100% 112%,rgba(200,30,60,.30) 0,transparent 60%),radial-gradient(800px 560px at -5% 110%,rgba(20,130,80,.24) 0,transparent 60%),radial-gradient(600px 400px at 80% 0,rgba(255,200,120,.08) 0,transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));z-index:0}
 
 /* ---------- demo ---------- */
-#tabs{display:flex;gap:6px;padding:8px 10px;background:#06100c;border-bottom:1px solid var(--line);align-items:center}
+#tabs{display:flex;gap:6px;padding:8px 10px;background:#05030f;border-bottom:1px solid var(--line);align-items:center}
 #tabs button{flex:1;padding:10px 6px;border-radius:12px;background:transparent;font-weight:700;font-size:14px;color:var(--dim)}
 #tabs button.on{background:var(--yel);color:#1a1030}
-#demonote{font-size:11.5px;color:var(--dim);text-align:center;padding:5px 10px;background:#06100c}
+#demonote{font-size:11.5px;color:var(--dim);text-align:center;padding:5px 10px;background:#05030f}
 
 /* ---------- TV ---------- */
 #tvwrap{position:absolute;inset:0;overflow:hidden}
@@ -92,7 +92,7 @@ select option{color:#111}
 .pod .blk small{display:block;font-size:30px}
 .p1 .blk{height:330px;background:var(--yel)}.p2 .blk{height:240px;background:#d9d6e8}.p3 .blk{height:180px;background:#ff9a5c}
 .p2{animation-delay:.5s!important}.p1{animation-delay:1.1s!important}
-#soundgate{position:absolute;inset:0;z-index:20;background:rgba(4,14,10,.88);display:grid;place-items:center}
+#soundgate{position:absolute;inset:0;z-index:20;background:rgba(5,3,15,.93);display:grid;place-items:center}
 #soundgate button{font-family:'Unbounded';font-size:54px;background:var(--yel);color:#1a1030;padding:40px 70px;border-radius:40px}
 canvas#fx{position:absolute;inset:0;z-index:5;pointer-events:none}
 
@@ -129,7 +129,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(-
 .offline{position:fixed;top:0;left:0;right:0;background:var(--pink);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px;z-index:50}
 
 /* ---------- apresentador ---------- */
-#hostbar{position:relative;z-index:10;background:#06100c;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none}
+#hostbar{position:relative;z-index:10;background:#05030f;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none}
 #hostbar.on{display:block}
 #hostbar .hl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between}
 #hostbar .hr{display:flex;gap:8px}
@@ -138,7 +138,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(-
 #hostbar .xs{display:flex;gap:8px;margin-top:8px}#hostbar .xs button{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 6px;font-weight:700;font-size:13px}
 #sheet{position:absolute;inset:0;z-index:40;background:rgba(5,2,15,.7);display:none;align-items:flex-end}
 #sheet.on{display:flex}
-#sheet .in{background:#10241b;border-radius:26px 26px 0 0;width:100%;max-height:88%;overflow-y:auto;padding:18px 16px 30px;border-top:1px solid var(--line)}
+#sheet .in{background:#150d2e;border-radius:26px 26px 0 0;width:100%;max-height:88%;overflow-y:auto;padding:18px 16px 30px;border-top:1px solid var(--line)}
 #sheet h3{font-size:18px;margin:6px 0 12px;display:flex;justify-content:space-between;align-items:center}
 #sheet h3 button{background:var(--card);border-radius:99px;width:36px;height:36px;font-size:16px}
 #sheet .li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:600}
@@ -176,14 +176,22 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(-
 #snow{position:fixed;inset:0;z-index:30;pointer-events:none;display:none}
 .lights{position:absolute;top:0;left:0;right:0;height:60px;z-index:4;display:flex;justify-content:space-around;pointer-events:none}
 .lights:before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;background:rgba(255,255,255,.22);border-radius:3px}
-.lights i{width:22px;height:30px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:12px;animation:blink 1.6s infinite}
-.lights i:nth-child(4n+1){background:#ff3b4e;box-shadow:0 0 22px 6px rgba(255,59,78,.75)}
-.lights i:nth-child(4n+2){background:#ffd23f;box-shadow:0 0 22px 6px rgba(255,210,63,.75);animation-delay:.4s}
-.lights i:nth-child(4n+3){background:#34d17a;box-shadow:0 0 22px 6px rgba(52,209,122,.75);animation-delay:.8s}
-.lights i:nth-child(4n+4){background:#7fd8ff;box-shadow:0 0 22px 6px rgba(127,216,255,.75);animation-delay:1.2s}
+.lights i{width:14px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:12px;animation:blink 1.6s infinite}
+.lights i:nth-child(4n+1){background:#ffe2a8;box-shadow:0 0 22px 6px rgba(255,214,150,.8)}
+.lights i:nth-child(4n+2){background:#b99aff;box-shadow:0 0 22px 6px rgba(150,110,255,.8);animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#ffe2a8;box-shadow:0 0 22px 6px rgba(255,214,150,.8);animation-delay:.8s}
+.lights i:nth-child(4n+4){background:#ff8fa3;box-shadow:0 0 22px 6px rgba(255,110,130,.7);animation-delay:1.2s}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 .tv{padding-top:96px}
-.ph-lights{height:16px;margin:-4px 0 10px;background:radial-gradient(circle,#ff3b4e 4px,transparent 5px) 0 6px/56px 16px repeat-x,radial-gradient(circle,#ffd23f 4px,transparent 5px) 14px 2px/56px 16px repeat-x,radial-gradient(circle,#34d17a 4px,transparent 5px) 28px 6px/56px 16px repeat-x,radial-gradient(circle,#7fd8ff 4px,transparent 5px) 42px 2px/56px 16px repeat-x;opacity:.9}
+.ph-lights{height:14px;margin:-4px 0 10px;background:radial-gradient(circle,#ffe2a8 3px,transparent 4px) 0 6px/44px 14px repeat-x,radial-gradient(circle,#b99aff 3px,transparent 4px) 22px 2px/44px 14px repeat-x;opacity:.85}
+
+.kicker{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#ffe9c4;font-size:26px;margin-top:6px;text-align:center;padding-left:.42em}
+.qb.neg{background:#f0344a;color:#fff}
+.opt.o0,.qb.o0{background:#f0496a;color:#fff}
+#soundgate button{background:var(--yel);margin-top:30px}
+.tag.pink,.pill{background:linear-gradient(90deg,#7a45ff,#a66bff);color:#fff}
+.mico{background:linear-gradient(135deg,rgba(143,92,255,.28),rgba(255,212,138,.14));border-color:#a57dff}
+.bar>b{background:linear-gradient(90deg,#8f5cff,#ffd48a)}
 </style></head>
 <body><div id="app"><div id="main"></div><div id="hostbar"></div><div id="sheet"></div></div>
 <script>window.__CFG__={demo:false,poll:true,base:'/amigosecreto/'};</script>
@@ -2542,6 +2550,69 @@ var qrcode = function() {
     return { send(a) { post('act', { a }); }, claim(id) { post('act', { claim: id }); }, async claimThen(id, a) { await post('act', { claim: id }); if (a.emoji && pid === id) post('act', { a }); }, photo(id, data) { post('photo', { id, data }); } };
   }
 
+  // ---------- Unike acesa: o símbolo oficial desenhado com pontos de luz (com o gorro roxo) ----------
+  const LOGO = {"sym":["M 493.960938 533.65625 C 489.367188 533.871094 484.847656 533.738281 480.457031 533.273438 C 467.398438 533.101562 458.132812 528.488281 455.132812 526.203125 C 451.742188 524.546875 448.5625 522.640625 445.636719 520.492188 C 434.164062 512.066406 421.699219 499 421.699219 476.496094 L 421.699219 358.4375 C 421.699219 347.621094 422.898438 338.644531 425.128906 332.308594 C 426.183594 329.304688 427.207031 327.601562 427.945312 326.65625 C 428.625 325.785156 429.15625 325.429688 429.546875 325.226562 C 432.046875 323.933594 433.96875 323.777344 437.273438 324.90625 C 438.078125 325.179688 438.757812 325.570312 439.550781 326.453125 C 440.460938 327.46875 441.792969 329.460938 443.199219 333.34375 C 446.183594 341.582031 447.578125 353.492188 447.320312 367.332031 C 446.605469 405.890625 448.664062 463.09375 452.070312 500.539062 L 464.140625 491.492188 L 470.207031 486.945312 L 505.933594 460.164062 L 512.128906 455.519531 L 524.566406 446.195312 C 523.582031 419.617188 523.128906 388.554688 523.496094 368.746094 C 523.832031 350.75 522.375 328.222656 514.835938 307.414062 C 507.050781 285.925781 491.289062 262.875 461.90625 252.839844 C 442.042969 246.054688 418.171875 245.34375 394.488281 257.613281 C 371.878906 269.328125 359.617188 288.945312 353.25 307.058594 C 347.019531 324.769531 345.511719 343.339844 345.511719 358.4375 L 345.511719 480.800781 C 345.511719 523 370.933594 560.132812 400.53125 581.867188 C 429.351562 603.027344 464.53125 611.28125 497.546875 609.726562 C 560.921875 606.742188 635.082031 563.707031 635.082031 478.734375 L 635.082031 345.636719 L 558.894531 310.367188 L 558.894531 478.734375 C 558.894531 508.402344 533.136719 531.8125 493.960938 533.65625 Z M 493.960938 533.65625 ","M 701.078125 595.25 C 720.382812 566.644531 729.417969 532.46875 729.417969 503.84375 L 729.417969 397.4375 L 653.226562 362.167969 L 653.226562 477.550781 C 653.226562 495.03125 651.714844 512.535156 647.5 529.5 C 639.679688 553.792969 620.320312 584.976562 572.386719 608.125 C 558.675781 614.746094 542.808594 620.75 524.492188 625.808594 C 511.691406 628.851562 500.113281 630.804688 491.125 631.816406 C 503.90625 638.339844 528.101562 647.523438 556.203125 651.957031 C 577.835938 655.367188 601.785156 655.964844 624.625 650.363281 C 640.652344 646.34375 654.757812 639.460938 666.9375 630.734375 C 682.867188 619.636719 694.371094 606.484375 701.078125 595.25 Z M 701.078125 595.25 "],"word":["M 525.410156 782.300781 C 525.410156 753.699219 509.113281 741.5625 488.164062 741.5625 C 477.519531 741.5625 467.875 745.054688 460.726562 752.203125 C 457.398438 758.496094 453.109375 775.417969 462.554688 792.796875 L 462.554688 791.449219 C 462.554688 777.980469 469.039062 773.15625 476.6875 773.15625 C 483.507812 773.15625 487.828125 777.480469 487.828125 788.789062 L 487.828125 834.183594 L 512.109375 834.183594 C 519.453125 834.183594 525.410156 828.230469 525.410156 820.882812 Z M 525.410156 782.300781 ","M 424.972656 834.183594 L 424.972656 754.863281 C 424.972656 748.4375 430.183594 743.226562 436.613281 743.226562 L 460.726562 743.226562 L 460.726562 752.203125 C 456.621094 758.40625 452.507812 775.347656 462.554688 792.796875 L 462.554688 834.183594 Z M 424.972656 834.183594 ","M 460.726562 752.203125 C 457.398438 758.496094 453.109375 775.417969 462.554688 792.796875 C 452.507812 775.347656 456.621094 758.40625 460.726562 752.203125 Z M 460.726562 752.203125 ","M 593.765625 835.847656 L 594.117188 744.152344 C 594.164062 731.824219 604.171875 721.855469 616.503906 721.855469 L 620.957031 721.855469 L 620.957031 755.164062 L 606.628906 773.425781 L 620.957031 792.175781 L 620.738281 813.6875 C 620.691406 818.5 619.125 822.945312 616.503906 826.574219 C 612.433594 832.195312 605.816406 835.847656 598.355469 835.847656 Z M 593.765625 835.847656 ","M 645.609375 773.425781 L 673.855469 739.835938 C 679.207031 733.46875 677.914062 724.847656 672.726562 719.886719 C 672.476562 719.652344 672.222656 719.421875 671.957031 719.203125 C 669.523438 717.191406 666.367188 715.933594 662.722656 715.933594 C 659.515625 715.933594 656.417969 716.847656 653.765625 718.515625 C 652.132812 719.539062 650.671875 720.847656 649.457031 722.402344 L 620.484375 759.464844 L 609.519531 773.425781 C 624.757812 786.429688 639.925781 778.84375 645.609375 773.425781 Z M 645.609375 773.425781 ","M 676.867188 811.769531 L 645.609375 773.425781 C 630.476562 788.035156 615.242188 779.515625 609.519531 773.425781 L 620.484375 787.667969 L 650.558594 828.347656 C 651.871094 830.121094 653.472656 831.625 655.265625 832.804688 C 658.246094 834.765625 661.769531 835.847656 665.429688 835.847656 C 668.742188 835.847656 671.660156 834.824219 674.007812 833.140625 C 680.476562 828.496094 682.632812 818.839844 676.867188 811.769531 Z M 676.867188 811.769531 ","M 645.609375 773.425781 C 639.925781 778.84375 624.757812 786.429688 609.519531 773.425781 C 615.242188 779.515625 630.476562 788.035156 645.609375 773.425781 Z M 645.609375 773.425781 ","M 542.222656 761.519531 L 542.222656 834.1875 C 554.582031 820.214844 579.304688 782.464844 579.304688 743.226562 L 560.515625 743.226562 C 550.414062 743.226562 542.222656 751.414062 542.222656 761.519531 Z M 542.222656 761.519531 ","M 579.304688 745.84375 L 579.304688 809.242188 C 579.304688 823.019531 568.136719 834.1875 554.363281 834.1875 L 542.222656 834.1875 C 571.089844 803.332031 578.996094 766.84375 579.304688 745.84375 Z M 579.304688 745.84375 ","M 579.304688 743.226562 C 579.304688 782.464844 554.582031 820.214844 542.222656 834.1875 C 571.089844 803.332031 578.996094 766.84375 579.304688 745.84375 Z M 579.304688 743.226562 ","M 557.976562 731.410156 C 559.304688 732.980469 561.726562 732.980469 563.054688 731.410156 L 576.988281 714.941406 C 578.039062 713.703125 578.039062 711.886719 576.988281 710.644531 L 563.054688 694.175781 C 561.726562 692.609375 559.304688 692.609375 557.976562 694.175781 L 544.039062 710.644531 C 542.992188 711.886719 542.992188 713.703125 544.039062 714.941406 Z M 557.976562 731.410156 ","M 685.773438 756.890625 C 691.621094 759.335938 698.960938 762.414062 706.84375 765.726562 C 707.050781 765.289062 707.269531 764.863281 707.496094 764.449219 C 699.390625 761.3125 691.855469 758.652344 685.773438 756.890625 Z M 685.773438 756.890625 ","M 728.457031 774.832031 C 747.121094 782.714844 764.179688 789.996094 767.992188 791.835938 C 759.792969 787.308594 746.609375 780.984375 732.570312 774.832031 Z M 728.457031 774.832031 ","M 702.621094 828.652344 C 709.902344 833.136719 718.328125 835.378906 727.898438 835.378906 C 735.488281 835.378906 742.199219 834.011719 748.023438 831.269531 C 753.847656 828.402344 758.683594 824.355469 762.53125 819.121094 L 749.582031 802.304688 C 746.773438 805.542969 743.65625 807.972656 740.222656 809.589844 C 736.894531 811.210938 732.992188 812.019531 728.519531 812.019531 C 723.527344 812.019531 719.160156 810.960938 715.414062 808.84375 C 711.773438 806.601562 708.914062 803.425781 706.835938 799.3125 C 705.757812 797.003906 704.976562 794.515625 704.484375 791.835938 L 767.992188 791.835938 C 764.179688 789.996094 747.121094 782.714844 728.457031 774.832031 L 704.203125 774.832031 C 704.609375 771.71875 705.382812 768.914062 706.523438 766.421875 C 706.628906 766.1875 706.734375 765.953125 706.84375 765.726562 C 698.960938 762.414062 691.621094 759.335938 685.773438 756.890625 C 681.925781 764.613281 680 773.523438 680 783.613281 C 680 793.582031 681.976562 802.488281 685.929688 810.339844 C 689.882812 818.0625 695.445312 824.167969 702.621094 828.652344 Z M 702.621094 828.652344 ","M 701.84375 738.578125 C 695.082031 742.9375 689.726562 749.042969 685.773438 756.890625 C 691.855469 758.652344 699.390625 761.3125 707.496094 764.449219 C 709.152344 761.414062 711.273438 759.019531 713.855469 757.265625 C 717.078125 755.023438 720.773438 753.902344 724.933594 753.902344 C 729.09375 753.902344 732.734375 755.023438 735.855469 757.265625 C 738.972656 759.382812 741.417969 762.371094 743.1875 766.234375 C 744.359375 768.796875 745.144531 771.664062 745.539062 774.832031 L 732.570312 774.832031 C 746.609375 780.984375 759.792969 787.308594 767.992188 791.835938 C 768.097656 790.589844 768.199219 789.285156 768.304688 787.914062 C 768.410156 786.417969 768.460938 785.109375 768.460938 783.988281 C 768.460938 773.148438 766.535156 763.867188 762.6875 756.144531 C 758.839844 748.292969 753.585938 742.3125 746.929688 738.203125 C 740.378906 733.964844 732.992188 731.847656 724.777344 731.847656 C 716.246094 731.847656 708.601562 734.089844 701.84375 738.578125 Z M 701.84375 738.578125 ","M 347.144531 741.488281 L 312 741.488281 L 312 773.109375 L 347.144531 762.765625 Z M 347.144531 741.488281 ","M 312 792.765625 C 312 820.097656 330.765625 835.847656 362.78125 835.847656 C 394.800781 835.847656 413.566406 820.097656 413.566406 792.765625 L 413.296875 770.769531 L 413.566406 753.140625 C 413.566406 746.707031 408.347656 741.492188 401.910156 741.492188 L 379.015625 741.492188 L 379.015625 791.855469 C 379.015625 805.78125 372.910156 810.988281 363.082031 810.988281 C 353.253906 810.988281 347.144531 805.78125 347.144531 791.855469 L 347.144531 767.566406 L 315.808594 776.652344 L 312 777.96875 Z M 312 792.765625 "]};
+  let logoSvg = null; const logoCache = {};
+  function logoBuild(w, h) {
+    const key = w + 'x' + h; if (logoCache[key]) return logoCache[key];
+    if (!logoSvg) { logoSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); logoSvg.setAttribute('width', '0'); logoSvg.setAttribute('height', '0'); logoSvg.style.position = 'absolute'; document.body.appendChild(logoSvg); }
+    const mk = (d) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); logoSvg.appendChild(p); return p; };
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    const K = w / 500, X = (x) => (x - 290) * K, Y = (y) => (y - 124) * K, Z = K / 1.62, tw = [];
+    let seed = 7; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    g.globalCompositeOperation = 'lighter';
+    const light = (x, y, r, col, a, flare) => {
+      r *= Z; const q = g.createRadialGradient(x, y, 0, x, y, r * 7); q.addColorStop(0, 'rgba(' + col + ',' + a * 0.55 + ')'); q.addColorStop(0.25, 'rgba(' + col + ',' + a * 0.16 + ')'); q.addColorStop(1, 'rgba(' + col + ',0)');
+      g.fillStyle = q; g.beginPath(); g.arc(x, y, r * 7, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,' + Math.min(1, a) + ')'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      if (flare) { g.strokeStyle = 'rgba(' + col + ',' + a * 0.5 + ')'; g.lineWidth = Math.max(0.6, 1.2 * Z); const L = r * 13; g.beginPath(); g.moveTo(x - L, y); g.lineTo(x + L, y); g.moveTo(x, y - L); g.lineTo(x, y + L); g.stroke(); }
+      if (flare || R() < 0.05) tw.push({ x, y, s: r * (flare ? 16 : 9), a: flare ? 0.9 : 0.6, w: 1.2 + R() * 2.6, ph: R() * 6.3 });
+    };
+    const brand = (t) => { const a = [196, 160, 255], b = [112, 60, 255], d = [72, 20, 170]; const m = t < 0.5 ? [a, b, t * 2] : [b, d, (t - 0.5) * 2]; return m[0].map((v, i) => Math.round(v + (m[1][i] - v) * m[2])).join(','); };
+    const dens = Math.min(1, Math.max(0.3, (w * w) / (760 * 760)));
+    for (const d of LOGO.sym) {
+      const p = mk(d); let n = 0, tries = 0;
+      while (n < 1500 * dens && tries++ < 40000) { const x = 346 + R() * 383, y = 245 + R() * 411, pt = logoSvg.createSVGPoint(); pt.x = x; pt.y = y; if (!p.isPointInFill(pt)) continue; n++; light(X(x), Y(y), 0.5 + R() * R() * 2.3, brand((y - 245) / 411), 0.35 + R() * 0.65, false); }
+      const L = p.getTotalLength(), step = 8.4;
+      for (let s = 0; s < L; s += step) { const q = p.getPointAtLength(s), big = ((s / step) | 0) % 9 === 4; light(X(q.x), Y(q.y), big ? 2.7 : 1.7, big ? '255,205,120' : '255,232,190', big ? 1 : 0.9, big); }
+    }
+    // gorro roxo, apoiado na curva direita do topo
+    const TX = 479, TY = 263, ANG = 27 * Math.PI / 180, cs = Math.cos(ANG), sn = Math.sin(ANG), S = 0.74;
+    const G = (x, y) => [TX + (x * cs - y * sn) * S, TY + (x * sn + y * cs) * S];
+    const fill = (p, box, n, colFn, rMax, aMin) => { let k = 0, t = 0; while (k < n * dens && t++ < 60000) { const x = box[0] + R() * (box[2] - box[0]), y = box[1] + R() * (box[3] - box[1]), pt = logoSvg.createSVGPoint(); pt.x = x; pt.y = y; if (!p.isPointInFill(pt)) continue; k++; const q = G(x, y); light(X(q[0]), Y(q[1]), 0.5 + R() * R() * rMax, colFn(x, y), aMin + R() * (1 - aMin), false); } };
+    const edge = (p, step, col, r, a, every) => { const L = p.getTotalLength(); let i = 0; for (let d = 0; d < L; d += step, i++) { const o = p.getPointAtLength(d), q = G(o.x, o.y), big = every && i % every === 2; light(X(q[0]), Y(q[1]), big ? r * 1.5 : r, col, a, big); } };
+    const body = mk('M-74 -8 C-76 -78 -34 -138 30 -140 C84 -142 126 -112 150 -62 C122 -80 98 -78 82 -62 C82 -44 80 -24 74 -8 Q0 -30 -74 -8 Z');
+    const band = mk('M-78 -8 Q0 -34 78 -8 A18 18 0 0 1 72 27 Q0 3 -72 27 A18 18 0 0 1 -78 -8 Z');
+    const pom = mk('M136 -50 A23 23 0 1 0 182 -50 A23 23 0 1 0 136 -50 Z');
+    fill(body, [-82, -148, 152, -6], 650, (x, y) => { const t = Math.max(0, Math.min(1, (y + 146) / 132)); return [Math.round(214 - 70 * t), Math.round(150 - 80 * t), 255].join(','); }, 2.4, 0.45);
+    edge(body, 7.5, '226,196,255', 1.5, 0.9, 0);
+    fill(band, [-98, -36, 98, 30], 650, () => '255,246,230', 2.6, 0.6); edge(band, 6.5, '255,236,200', 1.7, 1, 7);
+    fill(pom, [134, -74, 184, -26], 260, () => '255,246,230', 2.6, 0.6); edge(pom, 6, '255,236,200', 1.6, 1, 5);
+    // palavra oficial, branca, sem alteração
+    if (h / w > 1.3) { g.globalCompositeOperation = 'source-over'; g.save(); g.setTransform(K, 0, 0, K, -290 * K, -124 * K); g.fillStyle = '#fff'; g.shadowColor = 'rgba(150,110,255,.6)'; g.shadowBlur = 26 * K; for (const d of LOGO.word) g.fill(new Path2D(d), 'evenodd'); g.restore(); }
+    while (logoSvg.firstChild) logoSvg.removeChild(logoSvg.firstChild);
+    return (logoCache[key] = { base: c, tw });
+  }
+  let glowSpr = null;
+  function mountLogo(el) {
+    el.dataset.m = '1';
+    const w = el.width, h = el.height, L = logoBuild(w, h), g = el.getContext('2d'), anim = el.dataset.anim === '1';
+    if (!glowSpr) { glowSpr = document.createElement('canvas'); glowSpr.width = glowSpr.height = 64; const q = glowSpr.getContext('2d'), gr = q.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,246,225,1)'); gr.addColorStop(0.2, 'rgba(255,225,170,.5)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); }
+    if (!anim) { g.drawImage(L.base, 0, 0); return; }
+    const t0 = performance.now();
+    const frame = (now) => {
+      if (!el.isConnected) return;
+      const t = (now - t0) / 1000, p = Math.min(1, t / 2.8), top = h * (1 - p);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w, h);
+      if (p < 1) { g.save(); g.beginPath(); g.rect(0, top, w, h); g.clip(); g.drawImage(L.base, 0, 0); g.restore(); } else g.drawImage(L.base, 0, 0);
+      g.globalCompositeOperation = 'lighter';
+      for (const q of L.tw) { if (q.y < top) continue; g.globalAlpha = (0.5 + 0.5 * Math.sin(t * q.w + q.ph)) * q.a; g.drawImage(glowSpr, q.x - q.s, q.y - q.s, q.s * 2, q.s * 2); }
+      g.globalAlpha = 1; requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  const logoTag = (w, h, anim, css) => '<canvas class="ulogo" width="' + w + '" height="' + h + '" data-anim="' + (anim ? 1 : 0) + '" style="' + css + '"></canvas>';
+
   // ---------- render ----------
   function render(force) {
     const main = $('#main');
@@ -2552,7 +2623,7 @@ var qrcode = function() {
       timers.forEach(clearTimeout); timers = [];
       lastKey = key;
       if (role === 'tv') {
-        main.innerHTML = '<div id="tvwrap"><div id="stage"><div class="bgfx"></div><div class="lights">' + '<i></i>'.repeat(26) + '</div><canvas id="fx" width="1920" height="1080"></canvas>' + sc.html + corner(sc) + '</div>' + (audioOK || DEMO ? '' : '<div id="soundgate"><button data-act="sound">🎄 Iniciar a tela</button></div>') + '</div>';
+        main.innerHTML = '<div id="tvwrap"><div id="stage"><div class="bgfx"></div><div class="lights">' + '<i></i>'.repeat(26) + '</div><canvas id="fx" width="1920" height="1080"></canvas>' + sc.html + corner(sc) + '</div>' + (audioOK || DEMO ? '' : '<div id="soundgate"><div style="text-align:center">' + logoTag(640, 926, false, 'width:260px;height:376px') + '<br><button data-act="sound">Iniciar a tela</button></div></div>') + '</div>';
         fit();
       } else {
         main.innerHTML = '<div class="bgfx"></div>' + (online ? '' : '<div class="offline">Reconectando…</div>') + '<div id="phone" class="ph"><div class="ph-lights"></div>' + topbar() + sc.html + '</div>';
@@ -2562,6 +2633,7 @@ var qrcode = function() {
       if (sc.onLive) sc.onLive();
       else for (const [sel, html] of Object.entries(sc.live)) { const el = $(sel); if (el && el.innerHTML !== html) el.innerHTML = html; }
     } else if (sc.onLive) sc.onLive();
+    document.querySelectorAll('canvas.ulogo:not([data-m])').forEach(mountLogo);
     hostbar(); snow(); music();
   }
   function fit() {
@@ -2585,7 +2657,7 @@ var qrcode = function() {
     const n = V.players.length, ph = V.phase, sub = V.sub;
     if (ph === 'lobby') return {
       key: 'lobby', noCorner: true,
-      html: '<div class="tv"><span class="tag pink">🎄 Amigo Secreto Unike 🎁</span><div class="row"><div class="col" style="flex:none;width:560px"><div class="qr">' + qrSvg(qrLink()) + '</div><div class="url">' + esc(joinUrl) + '</div></div><div class="col"><h1>Aponte a câmera e entre no jogo</h1><div class="sub"><b id="l-n" style="color:var(--yel)">' + n + '</b> no jogo</div><div class="chips" id="l-chips" style="margin-top:30px;max-height:420px;overflow:hidden">' + V.players.map((p) => chip(p)).join('') + '</div></div></div></div>',
+      html: '<div class="tv" style="padding-top:80px"><div class="row" style="gap:56px"><div class="col" style="flex:none;width:400px;align-items:center">' + logoTag(760, 1100, true, 'width:400px;height:579px') + '<div class="kicker">Amigo secreto</div></div><div class="col" style="flex:none;width:420px"><div class="qr" style="width:420px;height:420px">' + qrSvg(qrLink()) + '</div><div class="url" style="font-size:26px">' + esc(joinUrl) + '</div></div><div class="col"><h1 style="font-size:88px">Aponte a câmera e entre no jogo</h1><div class="sub"><b id="l-n" style="color:var(--yel)">' + n + '</b> no jogo</div><div class="chips" id="l-chips" style="margin-top:30px;max-height:420px;overflow:hidden">' + V.players.map((p) => chip(p)).join('') + '</div></div></div></div>',
       live: { '#l-n': String(n), '#l-chips': V.players.map((p) => chip(p)).join('') },
     };
     if (ph === 'clues') {
@@ -2734,7 +2806,7 @@ var qrcode = function() {
     if (!draft.emoji) { const used = V.players.map((p) => p.emoji); draft.emoji = Engine_EMOJIS.find((e) => used.indexOf(e) < 0) || Engine_EMOJIS[0]; }
     const pre = V.players.filter((p) => !p.phone), back = V.players.filter((p) => p.phone && !p.on);
     const emo = '<label>Escolha seu bichinho</label><div class="emo">' + Engine_EMOJIS.map((e) => '<button data-act="emoji" data-e="' + e + '" class="' + (e === draft.emoji && draft.picked ? 'on' : '') + '">' + e + '</button>').join('') + '</div>';
-    const head = '<div class="hero" style="padding-bottom:6px"><span class="pill">Amigo Secreto Unike</span>';
+    const head = '<div class="hero" style="padding:0 8px 6px">' + logoTag(640, 926, false, 'width:160px;height:231px') + '<div class="kicker" style="font-size:11px;margin-top:2px">Amigo secreto</div>';
     const names = (list) => '<div class="grid">' + list.map((p) => '<button class="pb" data-act="whoami" data-id="' + esc(p.id) + '">' + (purl(p) ? '<span class="face" style="width:34px;height:34px;border-width:2px;box-shadow:none;background-image:url(' + purl(p) + ')"></span>' : '<i>🙋</i>') + '<span>' + esc(p.name) + '</span></button>').join('') + '</div>';
     const me = draft.claimId && V.players.find((p) => p.id === draft.claimId && (!p.phone || !p.on));
     if (me) return { key: 'join-me' + me.id, html: head + '<h1 style="margin-top:14px">Oi, ' + esc(me.name) + '!</h1></div><div class="card">' + emo.replace('<label>', '<label style="margin-top:0">') + '<button class="btn" data-act="join">Entrar no jogo</button><button class="btn ghost" data-act="notme">Não sou ' + esc(me.name) + '</button></div>' };
@@ -2756,7 +2828,7 @@ var qrcode = function() {
     if (ph === 'clues') return me.ready && !draft.editing ? { key: 'cok', html: '<div class="hero"><div class="e">🤫</div><h1>Dicas guardadas</h1><p>Aguarde o resto da equipe.</p><button class="btn ghost" data-act="editclues">Editar minhas dicas</button></div>' } : cluesForm(true);
     if (ph === 'warm') {
       const w = V.warm;
-      if (sub === 'vote') return { key: 'wv' + w.i + me.wvote, html: '<span class="pill">Aquecimento ' + (w.i + 1) + '/' + w.n + '</span><h1 style="margin-top:14px">Você já ' + esc(w.q) + '?</h1><p>Quem responder sim aparece na TV.</p><button class="qb o3 ' + (me.wvote === false ? 'off' : '') + (me.wvote === true ? ' on' : '') + '" data-act="wvote" data-v="1" style="font-size:26px;justify-content:center;padding:30px">SIM, já 🙋</button><button class="qb o0 ' + (me.wvote === true ? 'off' : '') + (me.wvote === false ? ' on' : '') + '" data-act="wvote" data-v="" style="font-size:26px;justify-content:center;padding:30px">NÃO, nunca</button>' };
+      if (sub === 'vote') return { key: 'wv' + w.i + me.wvote, html: '<span class="pill">Aquecimento ' + (w.i + 1) + '/' + w.n + '</span><h1 style="margin-top:14px">Você já ' + esc(w.q) + '?</h1><p>Quem responder sim aparece na TV.</p><button class="qb o3 ' + (me.wvote === false ? 'off' : '') + (me.wvote === true ? ' on' : '') + '" data-act="wvote" data-v="1" style="font-size:26px;justify-content:center;padding:30px">SIM, já 🙋</button><button class="qb neg ' + (me.wvote === true ? 'off' : '') + (me.wvote === false ? ' on' : '') + '" data-act="wvote" data-v="" style="font-size:26px;justify-content:center;padding:30px">NÃO, nunca</button>' };
       return waitScr('wr' + w.i, '😂', w.result.yes.length + ' disseram sim', 'Olhe pra TV 📺');
     }
     if (ph === 'quiz') {
