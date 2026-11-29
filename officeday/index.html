@@ -119,7 +119,9 @@ body.editing .vspot{display:none}
 /* futuro com fotos do escritório */
 .s-futuro{justify-content:flex-start;padding-top:70px;gap:28px}
 .s-futuro .timeline{margin-top:6px}
-.ofotos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto;margin-bottom:10px}
+.ofotos{position:relative;height:480px;margin-top:auto;margin-bottom:0}
+.ofotos .photo.ofoto{position:absolute;left:50%;top:50%;width:820px;height:461px;aspect-ratio:auto;transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .9s,box-shadow .9s}
+.ofotos .photo.ofoto.mid{box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 3px rgba(255,61,154,.55),0 0 60px rgba(255,61,154,.25)}
 .photo.ofoto{width:100%;aspect-ratio:16/9;border-radius:20px;background:#27133F;box-shadow:inset 0 0 0 3px rgba(184,156,240,.35);display:grid;place-items:center;padding:0;font-size:20px;color:var(--mute)}
 .photo.ofoto.has{box-shadow:none}
 /* mercado */
@@ -391,7 +393,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
       <div class="step in d3"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 2]</h3></div>
       <div class="step in d4"><em class="ph">[quando]</em><h3 class="ph">[próximo passo 3]</h3></div>
     </div>
-    <div class="ofotos in d5"><div class="photo ofoto">[foto do escritório]</div><div class="photo ofoto">[foto do escritório]</div><div class="photo ofoto">[foto do escritório]</div></div>
+    <div class="ofotos in d5"><div class="photo ofoto has" data-fix="assets/escritorio/escritorio-1.jpg" style="background-image:url(&quot;assets/escritorio/escritorio-1.jpg&quot;)"></div><div class="photo ofoto has" data-fix="assets/escritorio/escritorio-2.jpg" style="background-image:url(&quot;assets/escritorio/escritorio-2.jpg&quot;)"></div><div class="photo ofoto has" data-fix="assets/escritorio/escritorio-3.jpg" style="background-image:url(&quot;assets/escritorio/escritorio-3.jpg&quot;)"></div><div class="photo ofoto has" data-fix="assets/escritorio/escritorio-4.jpg" style="background-image:url(&quot;assets/escritorio/escritorio-4.jpg&quot;)"></div><div class="photo ofoto has" data-fix="assets/escritorio/escritorio-5.jpg" style="background-image:url(&quot;assets/escritorio/escritorio-5.jpg&quot;)"></div></div>
   </section>
 
   <!-- 10 · FECHAMENTO -->
@@ -533,6 +535,14 @@ function setNum(idx,animate){
   sysVid.addEventListener('loadeddata',()=>{document.getElementById('vidPh').style.display='none'});
   function setSys(n){sysStep=n;sysSec.dataset.step=n;
     if(n===0){try{sysVid.currentTime=0;const pr=sysVid.play();pr&&pr.catch(()=>{})}catch(e){}}else{try{sysVid.pause()}catch(e){}}}
+
+  // Futuro: carrossel das fotos do escritório (a do meio em destaque por 5 s)
+  let ofI=null,ofPos=0;
+  const OSLOT={0:[0,1,1,5],1:[600,.66,.8,4],'-1':[-600,.66,.8,4],2:[880,.42,.45,3],'-2':[-880,.42,.45,3]};
+  function ofLay(sec){const ph=[...sec.querySelectorAll('.ofoto')],n=ph.length;
+    ph.forEach((p,j)=>{let d=((j-ofPos)%n+n)%n;if(d>n/2)d-=n;const o=OSLOT[d]||[0,.3,0,1];
+      p.style.transform=`translate(-50%,-50%) translateX(${o[0]}px) scale(${o[1]})`;p.style.opacity=o[2];p.style.zIndex=o[3];p.classList.toggle('mid',d===0)})}
+  function playOffice(sec){clearInterval(ofI);ofPos=0;ofLay(sec);ofI=setInterval(()=>{ofPos++;ofLay(sec)},5000)}
   function show(n,back){
     i=Math.max(0,Math.min(slides.length-1,n));
     allSlides().forEach(x=>x.classList.toggle('on',x===slides[i]));
@@ -542,6 +552,7 @@ function setNum(idx,animate){
     if(s===vetSec)setVet(VN+1);
     if(s===sysSec)setSys(back?1:0);else{try{sysVid.pause()}catch(e){}}
     if(s.dataset.id==='abertura')startFx();
+    if(s.dataset.id==='futuro')playOffice(s);else clearInterval(ofI);
     if(window.__onShow)window.__onShow(s);
     bar.style.width=((i+1)/slides.length*100)+'%';
     count.textContent=(i+1)+' / '+slides.length;
