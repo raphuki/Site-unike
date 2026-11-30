@@ -391,7 +391,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
 
   <!-- 8 · PORTAL DO SISTEMA -->
   <section data-id="sistema" class="slide s-portal" id="portal" data-step="0" data-note="<b>Sistema</b><br>Abre com o vídeo do sistema. No próximo clique aparece o QR code para acessarem.">
-    <div class="sysvid" id="sysVidBox"><video id="sysVid" src="assets/sistema.mp4" playsinline preload="auto"></video><div class="vidph" id="vidPh">[vídeo do sistema]</div></div>
+    <div class="sysvid" id="sysVidBox"><video id="sysVid" src="assets/sistema.mp4" playsinline preload="auto"></video></div>
     <div class="sysqr">
       <div class="sq-text">
         <h2>O sistema do<br><span class="hot">creator Unike.</span></h2>
@@ -548,7 +548,6 @@ function setNum(idx,animate){
 
   /* sistema: 1º o vídeo, depois o QR code */
   const sysSec=deck.querySelector('[data-id="sistema"]'),sysVid=document.getElementById('sysVid');let sysStep=0;
-  sysVid.addEventListener('loadeddata',()=>{document.getElementById('vidPh').style.display='none'});
   function setSys(n){sysStep=n;sysSec.dataset.step=n;
     if(n===0){try{sysVid.currentTime=0;const pr=sysVid.play();pr&&pr.catch(()=>{})}catch(e){}}else{try{sysVid.pause()}catch(e){}}}
 
