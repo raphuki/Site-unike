@@ -206,6 +206,51 @@ body.editing .vspot{display:none}
 .crono.run{border-color:var(--acc)}
 .crono.end{color:var(--acc);animation:cpulse 1s infinite}
 @keyframes cpulse{50%{opacity:.45}}
+.s-prem{align-items:center;justify-content:center;gap:50px;overflow:hidden}
+.pfx,.prays{position:absolute;inset:0}
+.prays{inset:-600px;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,211,107,.10) 0 6deg,transparent 6deg 18deg);animation:prot 40s linear infinite;-webkit-mask:radial-gradient(circle at 50% 46%,#000 0,transparent 62%);mask:radial-gradient(circle at 50% 46%,#000 0,transparent 62%)}
+@keyframes prot{to{transform:rotate(360deg)}}
+.pring{position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:3px solid rgba(255,61,154,.55);animation:pring 3.6s ease-out infinite;opacity:0}
+.pring.r2{animation-delay:1.2s}.pring.r3{animation-delay:2.4s}
+@keyframes pring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.plogo{position:relative;height:470px;animation:pfloat 4s ease-in-out infinite;filter:drop-shadow(0 0 50px rgba(255,61,154,.55))}
+@keyframes pfloat{50%{transform:translateY(-18px);filter:drop-shadow(0 0 90px rgba(255,211,107,.6))}}
+.pword{position:relative;font-family:var(--display);font-weight:900;font-size:170px;letter-spacing:.06em;line-height:1;background:linear-gradient(100deg,#FFD36B 0%,#fff 22%,#FFD36B 44%,#FF3D9A 66%,#FFD36B 88%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;color:transparent;animation:pshine 5s linear infinite;filter:drop-shadow(0 0 40px rgba(255,200,90,.35))}
+@keyframes pshine{to{background-position:-250% 0}}
+.s-rank{padding:56px 110px 50px}
+.s-rank h2{font-size:64px;margin:4px 0 24px}
+.rklist{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.rk{display:grid;grid-template-columns:110px 92px 420px 1fr 240px;align-items:center;gap:26px;background:var(--panel);border-radius:22px;padding:14px 34px 14px 22px;opacity:0;transform:translateX(-80px) scale(.96);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.rk.on{opacity:1;transform:none}
+.rk.now{box-shadow:0 0 0 3px var(--acc),0 0 60px rgba(255,61,154,.35)}
+.rk1{display:none}
+.rkp{font-family:var(--display);font-weight:900;font-size:54px;color:var(--acc);text-align:center}
+.rkav{width:88px;height:88px;border-radius:50%;background:#3A2458 center/cover;box-shadow:0 0 0 3px rgba(184,156,240,.5)}
+.rkn b{display:block;font-family:var(--display);font-weight:800;font-size:38px;white-space:nowrap}
+.rkn i{font-style:normal;font-size:22px;color:var(--mute);font-weight:600}
+.rkbar{height:22px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.rkbar u{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8B5CF6,var(--acc));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .25s}
+.rk.on .rkbar u{width:var(--w)}
+.rk .rkv{font-family:var(--display);font-weight:800;font-size:40px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-rank[data-id="resultado-iphone"] .rk{padding-top:22px;padding-bottom:22px;grid-template-columns:110px 92px 540px 1fr 240px}
+.s-rank[data-id="resultado-iphone"] .rkn b{font-size:34px}
+.champ{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(1100px 800px at 50% 45%,rgba(90,30,160,.98),rgba(14,5,26,.99) 75%);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.s-rank.win .champ{opacity:1;visibility:visible}
+.conf{position:absolute;inset:0;pointer-events:none}
+.champ>*:not(.conf){position:relative;transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,1.3,.3,1),opacity .6s}
+.s-rank.win .champ>*:not(.conf){transform:none;opacity:1}
+.s-rank.win .ch-title{transition-delay:.5s}.s-rank.win .ch-row,.s-rank.win .ch-solo{transition-delay:.9s}.s-rank.win .ch-pts{transition-delay:1.3s}
+.ch-eye{font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:.34em;text-transform:uppercase;color:var(--acc)}
+.ch-title{font-family:var(--display);font-weight:900;font-size:230px;line-height:.95;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30%,#FFD36B 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 60px rgba(255,200,90,.45))}
+.ch-title.sm{font-size:120px}
+.ch-row{display:flex;gap:46px;margin-top:8px;align-items:flex-end}
+.ch-p{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ch-p span{font-size:22px;font-weight:700}
+.ch-av{width:170px;height:170px;border-radius:50%;background:#3A2458 center/cover;box-shadow:0 0 0 5px #FFD36B,0 0 50px rgba(255,200,90,.45)}
+.ch-p.cap .ch-av{width:210px;height:210px}
+.ch-solo{width:340px;height:340px;border-radius:50%;background:#3A2458 center/cover;box-shadow:0 0 0 8px #FFD36B,0 0 90px rgba(255,200,90,.55)}
+.ch-pts{font-family:var(--display);font-weight:700;font-size:44px;color:var(--ink)}
+.ch-pts .rkv{font-weight:900;font-size:64px;color:#FFD36B}
 .s-perg{align-items:center;justify-content:center;text-align:center;padding:90px 160px}
 .pnum{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:44px}
 .pq{font-family:var(--display);font-weight:800;font-size:84px;line-height:1.14;letter-spacing:-.01em;max-width:1560px;text-wrap:balance}
@@ -284,6 +329,38 @@ body.editing{-webkit-user-select:auto;user-select:auto}
   </section>
 
   <!-- 2 · O DIA -->
+  <section data-id="premiacoes" class="slide s-prem" data-note="<b>Premiações</b><br>Tela de espera animada, em loop.">
+    <canvas class="pfx" width="1920" height="1080" aria-hidden="true"></canvas>
+    <div class="prays" aria-hidden="true"></div>
+    <div class="pring r1"></div><div class="pring r2"></div><div class="pring r3"></div>
+    <img class="plogo" src="assets/logo-branca.svg" alt="Unike">
+    <div class="pword">PREMIAÇÕES</div>
+  </section>
+
+  <section data-id="resultado-equipes" class="slide s-rank" data-max="7" data-note="<b>Resultado · Equipes</b><br>Cada clique revela uma posição, do 7º ao 2º. O último clique revela a equipe campeã.">
+    <div class="eyebrow in">Competição · Resultado</div>
+    <h2 class="in d1">Ranking das equipes</h2>
+    <div class="rklist"><div class="rk rk1" data-pos="1"><div class="rkp">1º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/lele.onlive.jpg&quot;)"></div><div class="rkn"><b>Equipe 6</b><i>@lele.onlive</i></div><div class="rkbar"><u style="--w:100.0%"></u></div><div class="rkv" data-v="440.9">0</div></div><div class="rk rk2" data-pos="2"><div class="rkp">2º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/cardoso9082.jpg&quot;)"></div><div class="rkn"><b>Equipe 7</b><i>@cardoso9082</i></div><div class="rkbar"><u style="--w:60.3%"></u></div><div class="rkv" data-v="265.9">0</div></div><div class="rk rk3" data-pos="3"><div class="rkp">3º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/donbutterfly.jpg&quot;)"></div><div class="rkn"><b>Equipe 5</b><i>@donbutterfly</i></div><div class="rkbar"><u style="--w:58.3%"></u></div><div class="rkv" data-v="257.2">0</div></div><div class="rk rk4" data-pos="4"><div class="rkp">4º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/pretinhodocee7.jpg&quot;)"></div><div class="rkn"><b>Equipe 2</b><i>@pretinhodocee7</i></div><div class="rkbar"><u style="--w:54.0%"></u></div><div class="rkv" data-v="238.2">0</div></div><div class="rk rk5" data-pos="5"><div class="rkp">5º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/tainara.live.jpg&quot;)"></div><div class="rkn"><b>Equipe 4</b><i>@tainara.live</i></div><div class="rkbar"><u style="--w:37.9%"></u></div><div class="rkv" data-v="167.2">0</div></div><div class="rk rk6" data-pos="6"><div class="rkp">6º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/labibemusic.jpg&quot;)"></div><div class="rkn"><b>Equipe 1</b><i>@labibemusic</i></div><div class="rkbar"><u style="--w:17.5%"></u></div><div class="rkv" data-v="77.1">0</div></div><div class="rk rk7" data-pos="7"><div class="rkp">7º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/vickyqueirozz.jpg&quot;)"></div><div class="rkn"><b>Equipe 3</b><i>@vickyqueirozz</i></div><div class="rkbar"><u style="--w:12.7%"></u></div><div class="rkv" data-v="55.9">0</div></div></div>
+    <div class="champ"><canvas class="conf" width="1920" height="1080"></canvas>
+      <div class="ch-eye">Equipe campeã</div>
+      <div class="ch-title">EQUIPE 6</div>
+      <div class="ch-row"><div class="ch-p cap"><div class="ch-av" style="background-image:url(&quot;assets/fotos/lele.onlive.jpg&quot;)"></div><span>@lele.onlive</span></div><div class="ch-p"><div class="ch-av" style="background-image:url(&quot;assets/fotos/allc_77.jpg&quot;)"></div><span>@allc_77</span></div><div class="ch-p"><div class="ch-av" style="background-image:url(&quot;assets/fotos/kaualucas07.jpg&quot;)"></div><span>@kaualucas07</span></div><div class="ch-p"><div class="ch-av" style="background-image:url(&quot;assets/fotos/manu_.perez.jpg&quot;)"></div><span>@manu_.perez</span></div><div class="ch-p"><div class="ch-av" style="background-image:url(&quot;assets/fotos/michael.nunes43.jpg&quot;)"></div><span>@michael.nunes43</span></div></div>
+      <div class="ch-pts"><span class="rkv" data-v="440.9">0</span> pontos</div>
+    </div>
+  </section>
+
+  <section data-id="resultado-iphone" class="slide s-rank" data-max="5" data-note="<b>Resultado · iPhone 18 Pro Max</b><br>Cada clique revela uma posição, do 5º ao 2º. O último clique revela quem leva o iPhone.">
+    <div class="eyebrow in">Disputa individual · Resultado</div>
+    <h2 class="in d1">iPhone 18 Pro Max</h2>
+    <div class="rklist"><div class="rk rk1" data-pos="1"><div class="rkp">1º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/lele.onlive.jpg&quot;)"></div><div class="rkn"><b>@lele.onlive</b></div><div class="rkbar"><u style="--w:100.0%"></u></div><div class="rkv" data-v="374.9">0</div></div><div class="rk rk2" data-pos="2"><div class="rkp">2º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/pretinhodocee7.jpg&quot;)"></div><div class="rkn"><b>@pretinhodocee7</b></div><div class="rkbar"><u style="--w:50.8%"></u></div><div class="rkv" data-v="190.4">0</div></div><div class="rk rk3" data-pos="3"><div class="rkp">3º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/bianca.andretta.jpg&quot;)"></div><div class="rkn"><b>@bianca.andretta</b></div><div class="rkbar"><u style="--w:38.2%"></u></div><div class="rkv" data-v="143.3">0</div></div><div class="rk rk4" data-pos="4"><div class="rkp">4º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/jaque_creator.jpg&quot;)"></div><div class="rkn"><b>@jaque_creator</b></div><div class="rkbar"><u style="--w:36.1%"></u></div><div class="rkv" data-v="135.5">0</div></div><div class="rk rk5" data-pos="5"><div class="rkp">5º</div><div class="rkav" style="background-image:url(&quot;assets/fotos/labibemusic.jpg&quot;)"></div><div class="rkn"><b>@labibemusic</b></div><div class="rkbar"><u style="--w:29.2%"></u></div><div class="rkv" data-v="109.5">0</div></div></div>
+    <div class="champ"><canvas class="conf" width="1920" height="1080"></canvas>
+      <div class="ch-eye">iPhone 18 Pro Max</div>
+      <div class="ch-solo" style="background-image:url(&quot;assets/fotos/lele.onlive.jpg&quot;)"></div>
+      <div class="ch-title sm">@lele.onlive</div>
+      <div class="ch-pts"><span class="rkv" data-v="374.9">0</span> pontos</div>
+    </div>
+  </section>
+
   <section data-id="pergunta-1" class="slide s-perg" data-note="<b>Pergunta 1 de 7</b>">
     <div class="pnum in">Pergunta 01</div>
     <h2 class="pq in d1">O que os creators que mais faturam em LIVE fazem de diferente dos que estão começando?</h2>
@@ -632,6 +709,8 @@ function setNum(idx,animate){
     if(s===nums)setNum(back?FORMS.length-1:0,false);
     if(s===vetSec)setVet(VN+1);
     if(s===sysSec)setSys(back?1:0);else{try{sysVid.pause()}catch(e){}}
+    if(s.classList.contains('s-rank'))setRank(s,back?+s.dataset.max:0,false);else cancelAnimationFrame(confRaf);
+    if(s.dataset.id==='premiacoes')premFx(s.querySelector('.pfx'));else cancelAnimationFrame(premRaf);
     if(s.dataset.id==='abertura')startFx();
     if(s.dataset.id==='futuro')playOffice(s);else clearInterval(ofI);
     if(window.__onShow)window.__onShow(s);
@@ -640,17 +719,36 @@ function setNum(idx,animate){
     notes.innerHTML=s.dataset.note||'';
     try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
   }
+
+  // Premiações: partículas douradas subindo, em loop
+  let premRaf=0;
+  function premFx(cv){cancelAnimationFrame(premRaf);const c=cv.getContext('2d');
+    const P=Array.from({length:110},()=>({x:Math.random()*1920,y:Math.random()*1080,r:1.5+Math.random()*4,v:.4+Math.random()*1.6,a:Math.random()*6.28,g:Math.random()<.6}));
+    (function f(){c.clearRect(0,0,1920,1080);P.forEach(p=>{p.y-=p.v;p.a+=.02;if(p.y<-10){p.y=1090;p.x=Math.random()*1920}c.globalAlpha=.35+.35*Math.sin(p.a*2);c.fillStyle=p.g?'#FFD36B':'#FF3D9A';c.beginPath();c.arc(p.x+Math.sin(p.a)*24,p.y,p.r,0,6.28);c.fill()});premRaf=requestAnimationFrame(f)})()}
+  // Resultado: ranking revelado do último ao campeão, um por clique
+  const rkStep=new WeakMap();let confRaf=0;
+  function rkCount(el){const v=parseFloat(el.dataset.v),t0=performance.now(),d=1500;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(v*e).toFixed(1).replace('.',',')+' mil';if(k<1)requestAnimationFrame(f)})(t0)}
+  function confetti(cv){cancelAnimationFrame(confRaf);const c=cv.getContext('2d'),col=['#FF3D9A','#FFD36B','#B89CF0','#fff','#8B5CF6'];
+    const P=Array.from({length:260},()=>({x:Math.random()*1920,y:-Math.random()*1100,r:6+Math.random()*10,vy:3+Math.random()*5,vx:-1.5+Math.random()*3,a:Math.random()*6.28,va:-.2+Math.random()*.4,c:col[Math.random()*5|0]}));
+    (function f(){c.clearRect(0,0,1920,1080);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*1.2;p.a+=p.va;if(p.y>1100){p.y=-20;p.x=Math.random()*1920}c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);c.restore()});confRaf=requestAnimationFrame(f)})()}
+  function setRank(sec,n,anim){const max=+sec.dataset.max;n=Math.max(0,Math.min(max,n));const old=rkStep.get(sec)||0;rkStep.set(sec,n);
+    sec.querySelectorAll('.rk').forEach(r=>{const pos=+r.dataset.pos,on=pos>max-n&&pos>1,was=r.classList.contains('on');r.classList.toggle('on',on);r.classList.toggle('now',on&&pos===max-n+1&&n<max);
+      const v=r.querySelector('.rkv');if(on&&!was){anim?rkCount(v):v.textContent=String(v.dataset.v).replace('.',',')+' mil'}if(!on)v.textContent='0'});
+    const win=n===max;sec.classList.toggle('win',win);
+    if(win){confetti(sec.querySelector('.conf'));const v=sec.querySelector('.champ .rkv');setTimeout(()=>rkCount(v),1300)}else if(old===max)cancelAnimationFrame(confRaf)}
   function next(){
     if(!t0)t0=Date.now();
     if(slides[i]===reveal&&!reveal.classList.contains('open')){reveal.classList.add('open');if(!editing)jVidOn(true);return}
     if(slides[i]===nums&&numStep<FORMS.length-1){setNum(numStep+1,true);return}
     if(slides[i]===sysSec&&sysStep===0){setSys(1);return}
+    if(slides[i].classList.contains('s-rank')&&!editing&&(rkStep.get(slides[i])||0)<+slides[i].dataset.max){setRank(slides[i],(rkStep.get(slides[i])||0)+1,true);return}
     show(i+1);
   }
   function prev(){
     if(slides[i]===reveal&&reveal.classList.contains('vid')){jVidOn(false);reveal.classList.remove('open');return}
     if(slides[i]===nums&&numStep>0){setNum(numStep-1,true);return}
     if(slides[i]===sysSec&&sysStep===1){setSys(0);return}
+    if(slides[i].classList.contains('s-rank')&&!editing&&(rkStep.get(slides[i])||0)>0){setRank(slides[i],rkStep.get(slides[i])-1,false);return}
     show(i-1,true);
   }
   addEventListener('keydown',e=>{
