@@ -552,6 +552,7 @@ function setNum(idx,animate){
     ph.forEach((p,j)=>{let d=((j-ofPos)%n+n)%n;if(d>n/2)d-=n;const o=OSLOT[d]||[0,.3,0,1];
       p.style.transform=`translate(-50%,-50%) translateX(${o[0]}px) scale(${o[1]})`;p.style.opacity=o[2];p.style.zIndex=o[3];p.classList.toggle('mid',d===0)})}
   function playOffice(sec){clearInterval(ofI);ofPos=0;ofLay(sec);ofI=setInterval(()=>{ofPos++;ofLay(sec)},5000)}
+  (()=>{const v=document.getElementById('jVid');const stop=()=>{const e=(v.duration||57.37)-0.35;if(v.currentTime>=e){v.pause();v.currentTime=e}};v.addEventListener('timeupdate',stop);v.addEventListener('ended',()=>{v.currentTime=(v.duration||57.37)-0.35})})();
   function jVidOn(on){const v=document.getElementById('jVid');reveal.classList.toggle('vid',on);try{if(on){v.currentTime=0;const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()}catch(e){}}
   function show(n,back){
     i=Math.max(0,Math.min(slides.length-1,n));
