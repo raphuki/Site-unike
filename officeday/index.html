@@ -202,6 +202,10 @@ body.editing .vspot{display:none}
 .step{padding-top:56px;position:relative;display:flex;flex-direction:column;gap:12px}
 .step::before{content:"";position:absolute;top:4px;left:0;width:28px;height:28px;border-radius:50%;background:var(--stage);border:5px solid var(--gold)}
 .step em{font-style:normal;font-family:var(--display);color:var(--gold);font-size:20px;letter-spacing:.15em}
+.crono{position:absolute;left:50%;bottom:158px;transform:translateX(-50%);z-index:6;font-family:var(--display);font-weight:800;font-size:104px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink);background:rgba(39,19,63,.72);border:3px solid rgba(255,61,154,.6);border-radius:30px;padding:12px 48px 16px;cursor:pointer;box-shadow:0 0 70px rgba(255,61,154,.25)}
+.crono.run{border-color:var(--acc)}
+.crono.end{color:var(--acc);animation:cpulse 1s infinite}
+@keyframes cpulse{50%{opacity:.45}}
 .s-perg{align-items:center;justify-content:center;text-align:center;padding:90px 160px}
 .pnum{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:44px}
 .pq{font-family:var(--display);font-weight:800;font-size:84px;line-height:1.14;letter-spacing:-.01em;max-width:1560px;text-wrap:balance}
@@ -276,6 +280,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
     <canvas id="fx" width="1920" height="1080" aria-hidden="true"></canvas>
     <img id="logoReal" src="assets/logo-branca.svg" alt="Unike">
     <div class="tag"><div class="eyebrow in d3">Unike Office Day · 30.11.2026 · TikTok SP</div></div>
+    <button id="crono" class="crono" type="button" title="Clique: inicia / pausa · duplo clique: zera">45:00</button>
   </section>
 
   <!-- 2 · O DIA -->
@@ -659,6 +664,13 @@ function setNum(idx,animate){
     else if(e.key==='End')show(slides.length-1);
   });
   const phoneLand=()=>matchMedia('(orientation:landscape) and (max-height:600px)').matches;
+
+  // Cronômetro de 45 min no slide 1 (clique: inicia/pausa · duplo clique: zera)
+  (()=>{const el=document.getElementById('crono'),T=45*60;let left=T,end=0,iv=null;
+    const draw=()=>{const v=Math.max(0,Math.ceil(iv?(end-Date.now())/1000:left));el.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');el.classList.toggle('end',v===0);if(v===0&&iv){clearInterval(iv);iv=null;left=0;el.classList.remove('run')}};
+    el.addEventListener('click',()=>{if(iv){left=Math.max(0,(end-Date.now())/1000);clearInterval(iv);iv=null}else{if(left<=0)left=T;end=Date.now()+left*1000;iv=setInterval(draw,250)}el.classList.toggle('run',!!iv);draw()});
+    el.addEventListener('dblclick',()=>{clearInterval(iv);iv=null;left=T;el.classList.remove('run');draw()});
+  })();
   document.body.addEventListener('click',e=>{if(editing||e.target.closest('a,button,.hud,.notes,.edbar,input'))return;
     if(phoneLand()&&document.fullscreenEnabled&&!document.fullscreenElement){try{document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}return}
     (e.clientX<innerWidth/2)?prev():next()});
