@@ -203,10 +203,13 @@ body.editing .vspot{display:none}
 .step::before{content:"";position:absolute;top:4px;left:0;width:28px;height:28px;border-radius:50%;background:var(--stage);border:5px solid var(--gold)}
 .step em{font-style:normal;font-family:var(--display);color:var(--gold);font-size:20px;letter-spacing:.15em}
 .endlogo{height:520px}
-.endrow{display:flex;align-items:center;gap:90px}
-.endrow .endlogo{height:420px}
-.endsep{width:3px;height:360px;background:linear-gradient(transparent,rgba(247,242,255,.45),transparent)}
-.endbrad{width:820px;height:auto}
+.endrow{display:grid;grid-template-columns:720px 3px 720px;align-items:center;justify-items:center;column-gap:110px;margin-top:-120px}
+.endrow .endlogo{height:400px}
+.endsep{width:3px;height:300px;background:linear-gradient(transparent,rgba(247,242,255,.4),transparent)}
+.endbrad{width:680px;height:auto}
+.endslogan{position:absolute;left:0;right:0;bottom:120px;text-align:center}
+.endslogan .slogan{font-size:52px}
+.endslogan .slogan::before{content:"";display:block;width:120px;height:4px;border-radius:4px;background:var(--acc);margin:0 auto 34px}
 .slogan{font-family:var(--display);font-weight:700;font-size:56px;letter-spacing:.01em;color:var(--ink);margin:0}
 /* modo edição */
 .edbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:max-content;z-index:30;display:none;gap:6px;align-items:center;background:rgba(14,6,25,.96);border:1px solid #3A2458;border-radius:14px;padding:8px 10px;font:600 13px var(--body);color:#F7F2FF;box-shadow:0 10px 40px rgba(0,0,0,.5);flex-wrap:wrap;max-width:96vw}
@@ -413,7 +416,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
   <!-- 10 · FECHAMENTO -->
   <section data-id="fechamento" class="slide" style="align-items:center;text-align:center" data-note="<b>Fechamento</b><br>Logo e slogan.">
     <div class="endrow in"><img class="endlogo" src="assets/logo-branca.svg" alt="Unike"><span class="endsep"></span><img class="endbrad" src="assets/bradesco-branca.png" alt="Bradesco"></div>
-    <p class="slogan in d2">Ser único é o que nos conecta</p>
+    <div class="endslogan in d2"><p class="slogan">Ser único é o que nos conecta</p></div>
   </section>
 
 </div>
