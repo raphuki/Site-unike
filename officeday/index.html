@@ -148,6 +148,9 @@ body.editing .vspot{display:none}
 .s-reveal.open .curtain div:last-child{transform:translateX(101%)}
 .hint{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);font-family:var(--display);font-weight:900;font-size:96px;line-height:1.05;color:var(--ink);z-index:3;text-align:center;transition:opacity .4s}
 .s-reveal.open .hint{opacity:0}
+.jvid{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(900px 700px at 50% 50%,rgba(52,18,98,.97),rgba(10,4,20,.99) 70%);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.jvid video{height:980px;width:auto;border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 2px rgba(184,156,240,.35);background:#000}
+.s-reveal.vid .jvid{opacity:1;visibility:visible}
 .reveal-body{display:flex;flex-direction:column;align-items:center;gap:28px}
 .photo{width:320px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4A2F72 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#4A2F72 0 45%,#2E1A4A 46%);display:grid;place-items:end center;font-size:16px;color:var(--mute);padding-bottom:12px;box-shadow:0 0 0 8px var(--acc),0 0 120px rgba(255,255,255,.12)}
 /* rostos */
@@ -332,7 +335,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
   </section>
 
   <!-- 5 · REVELAÇÃO -->
-  <section data-id="juninho" class="slide s-reveal" id="reveal" data-note="<b>Anúncio · 2 min</b><br>Segurar o suspense. → abre a cortina, → de novo avança.">
+  <section data-id="juninho" class="slide s-reveal" id="reveal" data-note="<b>Anúncio · 2 min</b><br>Segurar o suspense. → abre a cortina, → toca o vídeo do Juninho, → avança.">
     <div class="reveal-body">
       <div class="eyebrow">Nova parceria</div>
       <div class="photo has" data-fix="assets/fotos/juniormanella.jpg" style="background-image:url(&quot;assets/fotos/juniormanella.jpg&quot;)"></div>
@@ -341,6 +344,7 @@ body.editing{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="curtain" aria-hidden="true"><div></div><div></div></div>
     <div class="hint">Novidades na Unike</div>
+    <div class="jvid" aria-hidden="true"><video id="jVid" src="assets/juninho.mp4" playsinline preload="auto"></video></div>
   </section>
 
   <!-- 6 · PRESENTEADORES -->
@@ -543,11 +547,13 @@ function setNum(idx,animate){
     ph.forEach((p,j)=>{let d=((j-ofPos)%n+n)%n;if(d>n/2)d-=n;const o=OSLOT[d]||[0,.3,0,1];
       p.style.transform=`translate(-50%,-50%) translateX(${o[0]}px) scale(${o[1]})`;p.style.opacity=o[2];p.style.zIndex=o[3];p.classList.toggle('mid',d===0)})}
   function playOffice(sec){clearInterval(ofI);ofPos=0;ofLay(sec);ofI=setInterval(()=>{ofPos++;ofLay(sec)},5000)}
+  function jVidOn(on){const v=document.getElementById('jVid');reveal.classList.toggle('vid',on);try{if(on){v.currentTime=0;const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()}catch(e){}}
   function show(n,back){
     i=Math.max(0,Math.min(slides.length-1,n));
     allSlides().forEach(x=>x.classList.toggle('on',x===slides[i]));
     const s=slides[i];
     if(s!==reveal||editing)reveal.classList.toggle('open',editing);
+    if(reveal.classList.contains('vid'))jVidOn(false);
     if(s===nums)setNum(back?FORMS.length-1:0,false);
     if(s===vetSec)setVet(VN+1);
     if(s===sysSec)setSys(back?1:0);else{try{sysVid.pause()}catch(e){}}
@@ -562,11 +568,13 @@ function setNum(idx,animate){
   function next(){
     if(!t0)t0=Date.now();
     if(slides[i]===reveal&&!reveal.classList.contains('open')){reveal.classList.add('open');return}
+    if(slides[i]===reveal&&!reveal.classList.contains('vid')&&!editing){jVidOn(true);return}
     if(slides[i]===nums&&numStep<FORMS.length-1){setNum(numStep+1,true);return}
     if(slides[i]===sysSec&&sysStep===0){setSys(1);return}
     show(i+1);
   }
   function prev(){
+    if(slides[i]===reveal&&reveal.classList.contains('vid')){jVidOn(false);return}
     if(slides[i]===nums&&numStep>0){setNum(numStep-1,true);return}
     if(slides[i]===sysSec&&sysStep===1){setSys(0);return}
     show(i-1,true);
