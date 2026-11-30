@@ -215,7 +215,7 @@ body.editing .vspot{display:none}
 @keyframes pring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}
 .plogo{position:relative;height:470px;animation:pfloat 4s ease-in-out infinite;filter:drop-shadow(0 0 50px rgba(255,61,154,.55))}
 @keyframes pfloat{50%{transform:translateY(-18px);filter:drop-shadow(0 0 90px rgba(255,211,107,.6))}}
-.pword{position:relative;font-family:var(--display);font-weight:900;font-size:170px;letter-spacing:.06em;line-height:1;background:linear-gradient(100deg,#FFD36B 0%,#fff 22%,#FFD36B 44%,#FF3D9A 66%,#FFD36B 88%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;color:transparent;animation:pshine 5s linear infinite;filter:drop-shadow(0 0 40px rgba(255,200,90,.35))}
+.pword{position:relative;white-space:nowrap;font-family:var(--display);font-weight:900;font-size:124px;letter-spacing:.06em;line-height:1;background:linear-gradient(100deg,#FFD36B 0%,#fff 22%,#FFD36B 44%,#FF3D9A 66%,#FFD36B 88%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;color:transparent;animation:pshine 5s linear infinite;filter:drop-shadow(0 0 40px rgba(255,200,90,.35))}
 @keyframes pshine{to{background-position:-250% 0}}
 .s-rank{padding:56px 110px 50px}
 .s-rank h2{font-size:64px;margin:4px 0 24px}
@@ -329,12 +329,12 @@ body.editing{-webkit-user-select:auto;user-select:auto}
   </section>
 
   <!-- 2 · O DIA -->
-  <section data-id="premiacoes" class="slide s-prem" data-note="<b>Premiações</b><br>Tela de espera animada, em loop.">
+  <section data-id="premiacoes" class="slide s-prem" data-note="<b>Obrigado a todos</b><br>Tela animada, em loop.">
     <canvas class="pfx" width="1920" height="1080" aria-hidden="true"></canvas>
     <div class="prays" aria-hidden="true"></div>
     <div class="pring r1"></div><div class="pring r2"></div><div class="pring r3"></div>
     <img class="plogo" src="assets/logo-branca.svg" alt="Unike">
-    <div class="pword">PREMIAÇÕES</div>
+    <div class="pword">OBRIGADO A TODOS</div>
   </section>
 
   <section data-id="resultado-equipes" class="slide s-rank" data-max="7" data-note="<b>Resultado · Equipes</b><br>Cada clique revela uma posição, do 7º ao 2º. O último clique revela a equipe campeã.">
