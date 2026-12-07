@@ -6,7 +6,7 @@
 // antes e também entra no CRM. Se a página não puder ser lida, a pessoa vai para ela direto
 // (do jeito de antes), para o link nunca ficar fora do ar.
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
-const PAGINA = ORIGEM + '/juniormanella';
+const PAGINA = ORIGEM + '/juninho-chapolin';
 const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
 
 export async function onRequestGet() {
