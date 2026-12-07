@@ -1,4 +1,4 @@
-// Envio da página do Juninho & Chapolin (06/12/2026, pedido do Marcus).
+// Envio das páginas do Juninho & Chapolin e do Juninho (06–07/12/2026, pedidos do Marcus).
 //
 // 1. O contato segue para o mesmo lugar de antes (o /api/inscricao do faca-parte-unike).
 // 2. E entra no CRM Unike como ficha nova na Análise, com o recrutador "Juninho & Chapolin".
@@ -10,7 +10,13 @@
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const SUPABASE = 'https://bvfgfchdqxnjhvuqalhu.supabase.co';
 const CHAVE_PUBLICA = 'sb_publishable_o59FhmXzXEuFLwtvbDRQhQ_Hf9RRrc7';
-const RECRUTADOR = 'rec-juninho-chapolin';
+// Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
+// para a Neurian. 07/12/2026: o link só do Juninho (/juninho) também passou a entrar no CRM.
+const LINKS = {
+  'juninho-chapolin': { recrutador: 'rec-juninho-chapolin', nome: 'Juninho & Chapolin' },
+  juninho: { recrutador: 'rec-juninho', nome: 'Juninho' },
+};
+const linkDoEnvio = (url) => LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin'];
 
 const resposta = (corpo, status = 200) => new Response(JSON.stringify(corpo), {
   status,
@@ -18,7 +24,7 @@ const resposta = (corpo, status = 200) => new Response(JSON.stringify(corpo), {
 });
 const texto = (valor, max) => String(valor ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
-export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypto.randomUUID()) {
+export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypto.randomUUID(), link = LINKS['juninho-chapolin']) {
   const arroba = texto(envio.at, 60).replace(/\s+/g, '').replace(/^@+/, '');
   const telefone = String(envio.tel ?? '').replace(/\D/g, '').slice(0, 13);
   if (arroba.length < 2 || telefone.length < 10) return null;
@@ -28,13 +34,13 @@ export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypt
     nome && `Nome: ${nome}`,
     idade && `Idade: ${idade}${idade < 18 ? ' (menor de idade)' : ''}`,
     envio.frente === 'shop' && 'Quer vender no TikTok Shop',
-    'Veio pelo link Juninho & Chapolin',
+    `Veio pelo link ${link.nome}`,
   ].filter(Boolean).join(' · ');
   return {
     id,
     handle: arroba,
     phone: telefone,
-    recruiterId: RECRUTADOR,
+    recruiterId: link.recrutador,
     socialNetwork: 'TikTok',
     contentType: 'Live',
     calls: 0,
@@ -43,7 +49,7 @@ export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypt
     updatedAt: agora,
     movedAt: agora,
     stage: 'analise',
-    history: ['Cadastro enviado pelo site exclusivo do recrutador. Link Juninho & Chapolin.'],
+    history: [`Cadastro enviado pelo site exclusivo do recrutador. Link ${link.nome}.`],
   };
 }
 
@@ -82,7 +88,7 @@ export async function onRequestPost({ request }) {
   }).then((r) => r.ok).catch(() => false);
 
   // O campo escondido da página só é preenchido por robô: não vira ficha no CRM.
-  const ficha = texto(envio.site, 200) ? null : fichaDoEnvio(envio);
+  const ficha = texto(envio.site, 200) ? null : fichaDoEnvio(envio, undefined, undefined, linkDoEnvio(request.url));
   const [noCrm, naPagina] = await Promise.all([ficha ? gravarNoCrm(ficha) : Promise.resolve(false), repasse]);
   if (ficha && !noCrm) console.error('inscricao-crm: contato NAO entrou no CRM', ficha.handle, ficha.phone);
   return noCrm || naPagina ? resposta({ ok: true }) : resposta({ ok: false }, 502);
