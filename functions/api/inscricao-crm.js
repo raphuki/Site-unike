@@ -7,9 +7,21 @@
 //
 // A ficha entra pela mesma fila pública que o site do recrutador usa (crm_public_events), com a
 // chave pública do CRM — a mesma que já vai no navegador de quem abre o CRM.
+//
+// Link /inscricao (07/12/2026, Marcus: "uma para mim e uma para Andressa Carreta... A parte do
+// shopping... vai direto para o CRM do shopping... tudo com o nome como Unike"):
+// - LIVE: o CRM diz de quem é a vez (inscricao_do_site_proxima_vez) e a ficha vai alternando
+//   entre o recrutador "Unike" (do Marcus, passa pela Análise) e "Unike (Andressa Carreta)", que
+//   o CRM manda direto para a Andressa, sem Análise.
+// - SHOP (quem escolhe "vender no TikTok Shop"): vai para o CRM Unike Shop como indicação do
+//   recrutador "Unike", e não para o CRM Unike.
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const SUPABASE = 'https://bvfgfchdqxnjhvuqalhu.supabase.co';
 const CHAVE_PUBLICA = 'sb_publishable_o59FhmXzXEuFLwtvbDRQhQ_Hf9RRrc7';
+const SHOP = 'https://pfbysmazjjlehrhudzlr.supabase.co';
+const CHAVE_PUBLICA_SHOP = 'sb_publishable_aG6yc1_9mgcVwEp9ZznlwA_1MOGXKhY';
+const RECRUTADOR_UNIKE_NO_SHOP = '2fb3268e-e70e-4e62-acbc-f4840062e33e';
+const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
 // também passaram a entrar no CRM.
@@ -17,6 +29,12 @@ const LINKS = {
   'juninho-chapolin': { recrutador: 'rec-juninho-chapolin', nome: 'Juninho & Chapolin' },
   juninho: { recrutador: 'rec-juninho', nome: 'Juninho' },
   chapolin: { recrutador: 'rec-chapolin', nome: 'Chapolin' },
+  inscricao: { recrutador: 'rec-unike', nome: 'Unike', distribui: true },
+};
+const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
+export const VEZ = {
+  marcus: { recrutador: 'rec-unike', nome: 'Unike', historico: HISTORICO_DA_INSCRICAO },
+  andressa: { recrutador: 'rec-unike-andressa', nome: 'Unike (Andressa Carreta)', historico: HISTORICO_DA_INSCRICAO },
 };
 const linkDoEnvio = (url) => LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin'];
 
@@ -51,7 +69,7 @@ export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypt
     updatedAt: agora,
     movedAt: agora,
     stage: 'analise',
-    history: [`Cadastro enviado pelo site exclusivo do recrutador. Link ${link.nome}.`],
+    history: [`${link.historico || HISTORICO_PADRAO} Link ${link.nome}.`],
   };
 }
 
@@ -77,6 +95,78 @@ async function gravarNoCrm(ficha) {
   return false;
 }
 
+// De quem é a vez no link /inscricao (1 Marcus, 1 Andressa...). Se o CRM não responder, sorteia,
+// para o contato nunca se perder.
+export async function vezDaInscricao() {
+  try {
+    const r = await fetch(`${SUPABASE}/rest/v1/rpc/inscricao_do_site_proxima_vez`, {
+      method: 'POST',
+      headers: { apikey: CHAVE_PUBLICA, authorization: `Bearer ${CHAVE_PUBLICA}`, 'content-type': 'application/json' },
+      body: '{}',
+    });
+    if (r.ok) {
+      const vez = await r.json();
+      if (VEZ[vez]) return VEZ[vez];
+    }
+    console.error('inscricao-crm: vez sem resposta do CRM', r.status);
+  } catch (erro) {
+    console.error('inscricao-crm: vez com o CRM fora do ar', erro && erro.message);
+  }
+  return Math.random() < 0.5 ? VEZ.marcus : VEZ.andressa;
+}
+
+// O CRM Unike Shop só aceita o @ do TikTok com letras minúsculas, números, ponto e _.
+export function indicacaoDoShop(envio) {
+  const arroba = String(envio.at ?? '').trim().toLowerCase()
+    .replace(/^.*tiktok\.com\/@/, '')
+    .replace(/^@+/, '')
+    .replace(/[\s/?].*$/, '')
+    .replace(/[^a-z0-9._]/g, '')
+    .slice(0, 40);
+  const telefone = String(envio.tel ?? '').replace(/\D/g, '').slice(0, 13);
+  if (arroba.length < 2 || telefone.length < 10) return null;
+  return { tiktok: arroba, telefone, negociou: false };
+}
+
+async function gravarNoShop(pessoa) {
+  for (let tentativa = 0; tentativa < 2; tentativa += 1) {
+    try {
+      const r = await fetch(`${SHOP}/rest/v1/rpc/enviar_indicacao`, {
+        method: 'POST',
+        headers: {
+          apikey: CHAVE_PUBLICA_SHOP,
+          authorization: `Bearer ${CHAVE_PUBLICA_SHOP}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ p_recrutador: RECRUTADOR_UNIKE_NO_SHOP, p_pessoas: [pessoa] }),
+      });
+      if (r.ok) return true;
+      const erro = (await r.text()).slice(0, 300);
+      console.error('inscricao-crm: CRM Shop respondeu', r.status, erro);
+      if (r.status === 400) return false; // dado recusado: tentar de novo não muda nada
+    } catch (erro) {
+      console.error('inscricao-crm: CRM Shop fora do ar', erro && erro.message);
+    }
+  }
+  return false;
+}
+
+// Para onde vai o contato: CRM Unike (ficha) ou CRM Unike Shop (indicação).
+async function gravarContato(envio, link) {
+  if (link.distribui && envio.frente === 'shop') {
+    const pessoa = indicacaoDoShop(envio);
+    const noShop = pessoa ? await gravarNoShop(pessoa) : false;
+    if (pessoa && !noShop) console.error('inscricao-crm: contato NAO entrou no CRM Shop', pessoa.tiktok, pessoa.telefone);
+    return noShop;
+  }
+  // Dado inválido não vira ficha (e não gasta a vez de ninguém).
+  if (!fichaDoEnvio(envio, undefined, undefined, link)) return false;
+  const ficha = fichaDoEnvio(envio, undefined, undefined, link.distribui ? await vezDaInscricao() : link);
+  const noCrm = await gravarNoCrm(ficha);
+  if (!noCrm) console.error('inscricao-crm: contato NAO entrou no CRM', ficha.handle, ficha.phone);
+  return noCrm;
+}
+
 export async function onRequestPost({ request }) {
   let envio;
   try { envio = await request.json(); } catch { return resposta({ ok: false }, 400); }
@@ -89,9 +179,8 @@ export async function onRequestPost({ request }) {
     body: JSON.stringify(envio),
   }).then((r) => r.ok).catch(() => false);
 
-  // O campo escondido da página só é preenchido por robô: não vira ficha no CRM.
-  const ficha = texto(envio.site, 200) ? null : fichaDoEnvio(envio, undefined, undefined, linkDoEnvio(request.url));
-  const [noCrm, naPagina] = await Promise.all([ficha ? gravarNoCrm(ficha) : Promise.resolve(false), repasse]);
-  if (ficha && !noCrm) console.error('inscricao-crm: contato NAO entrou no CRM', ficha.handle, ficha.phone);
+  // O campo escondido da página só é preenchido por robô: não entra em CRM nenhum.
+  const robo = Boolean(texto(envio.site, 200));
+  const [noCrm, naPagina] = await Promise.all([robo ? Promise.resolve(false) : gravarContato(envio, linkDoEnvio(request.url)), repasse]);
   return noCrm || naPagina ? resposta({ ok: true }) : resposta({ ok: false }, 502);
 }
