@@ -73,7 +73,7 @@ export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypt
   };
 }
 
-async function gravarNoCrm(ficha) {
+async function gravarNoCrm(ficha, origem = 'site-juninho-chapolin') {
   for (let tentativa = 0; tentativa < 2; tentativa += 1) {
     try {
       const r = await fetch(`${SUPABASE}/rest/v1/crm_public_events`, {
@@ -84,7 +84,7 @@ async function gravarNoCrm(ficha) {
           'content-type': 'application/json',
           prefer: 'return=minimal',
         },
-        body: JSON.stringify({ kind: 'recruit', payload: ficha, source: 'site-juninho-chapolin' }),
+        body: JSON.stringify({ kind: 'recruit', payload: ficha, source: origem }),
       });
       if (r.ok) return true;
       console.error('inscricao-crm: CRM respondeu', r.status, (await r.text()).slice(0, 300));
@@ -162,7 +162,7 @@ async function gravarContato(envio, link) {
   // Dado inválido não vira ficha (e não gasta a vez de ninguém).
   if (!fichaDoEnvio(envio, undefined, undefined, link)) return false;
   const ficha = fichaDoEnvio(envio, undefined, undefined, link.distribui ? await vezDaInscricao() : link);
-  const noCrm = await gravarNoCrm(ficha);
+  const noCrm = await gravarNoCrm(ficha, link.distribui ? 'site-inscricao' : undefined);
   if (!noCrm) console.error('inscricao-crm: contato NAO entrou no CRM', ficha.handle, ficha.phone);
   return noCrm;
 }
