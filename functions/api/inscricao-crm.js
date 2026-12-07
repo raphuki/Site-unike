@@ -11,10 +11,12 @@ const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const SUPABASE = 'https://bvfgfchdqxnjhvuqalhu.supabase.co';
 const CHAVE_PUBLICA = 'sb_publishable_o59FhmXzXEuFLwtvbDRQhQ_Hf9RRrc7';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
-// para a Neurian. 07/12/2026: o link só do Juninho (/juninho) também passou a entrar no CRM.
+// para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
+// também passaram a entrar no CRM.
 const LINKS = {
   'juninho-chapolin': { recrutador: 'rec-juninho-chapolin', nome: 'Juninho & Chapolin' },
   juninho: { recrutador: 'rec-juninho', nome: 'Juninho' },
+  chapolin: { recrutador: 'rec-chapolin', nome: 'Chapolin' },
 };
 const linkDoEnvio = (url) => LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin'];
 
