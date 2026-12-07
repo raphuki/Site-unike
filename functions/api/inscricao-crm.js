@@ -172,8 +172,10 @@ export async function onRequestPost({ request }) {
   try { envio = await request.json(); } catch { return resposta({ ok: false }, 400); }
   if (!envio || typeof envio !== 'object' || Array.isArray(envio)) return resposta({ ok: false }, 400);
 
-  // O que a página já fazia continua igual.
-  const repasse = fetch(`${ORIGEM}/api/inscricao`, {
+  // O que a página já fazia continua igual. (Teste interno com o cabeçalho x-unike-teste não
+  // vai para a página antiga, para não deixar contato de teste lá — no CRM ele entra e é apagado.)
+  const teste = request.headers.get('x-unike-teste') === 'sem-repasse';
+  const repasse = teste ? Promise.resolve(false) : fetch(`${ORIGEM}/api/inscricao`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'user-agent': request.headers.get('user-agent') || '' },
     body: JSON.stringify(envio),
