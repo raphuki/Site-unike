@@ -29,12 +29,13 @@ const LINKS = {
   'juninho-chapolin': { recrutador: 'rec-juninho-chapolin', nome: 'Juninho & Chapolin' },
   juninho: { recrutador: 'rec-juninho', nome: 'Juninho' },
   chapolin: { recrutador: 'rec-chapolin', nome: 'Chapolin' },
-  inscricao: { recrutador: 'rec-unike', nome: 'Unike', distribui: true },
+  inscricao: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', distribui: true },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
-  marcus: { recrutador: 'rec-unike', nome: 'Unike', historico: HISTORICO_DA_INSCRICAO },
-  andressa: { recrutador: 'rec-unike-andressa', nome: 'Unike (Andressa Carreta)', historico: HISTORICO_DA_INSCRICAO },
+  // 08/12/2026 (Marcus): a metade dele cai no recrutador de sempre, Raphael Nogueira.
+  marcus: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', historico: HISTORICO_DA_INSCRICAO },
+  andressa: { recrutador: 'rec-unike-andressa', nome: 'Andressa Carreta', historico: HISTORICO_DA_INSCRICAO },
 };
 const linkDoEnvio = (url) => LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin'];
 
