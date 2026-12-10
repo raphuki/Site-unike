@@ -21,6 +21,7 @@ const CHAVE_PUBLICA = 'sb_publishable_o59FhmXzXEuFLwtvbDRQhQ_Hf9RRrc7';
 const SHOP = 'https://pfbysmazjjlehrhudzlr.supabase.co';
 const CHAVE_PUBLICA_SHOP = 'sb_publishable_aG6yc1_9mgcVwEp9ZznlwA_1MOGXKhY';
 const RECRUTADOR_UNIKE_NO_SHOP = '2fb3268e-e70e-4e62-acbc-f4840062e33e';
+const RECRUTADOR_TED_NO_SHOP = 'f0a83fa0-4169-4425-ac71-de028afa935f';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -30,6 +31,10 @@ const LINKS = {
   juninho: { recrutador: 'rec-juninho', nome: 'Juninho' },
   chapolin: { recrutador: 'rec-chapolin', nome: 'Chapolin' },
   inscricao: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', distribui: true },
+  // 10/12/2026 (Marcus): link do TED (/ted). LIVE entra no CRM Unike com o recrutador "TED" (time
+  // STARS): passa pela Análise e segue o atendimento de sempre. TikTok Shop vai para o CRM Unike
+  // Shop como indicação do recrutador "TED".
+  ted: { recrutador: 'rec-ted', nome: 'TED', origem: 'site-ted', shop: RECRUTADOR_TED_NO_SHOP },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
@@ -129,7 +134,7 @@ export function indicacaoDoShop(envio) {
   return { tiktok: arroba, telefone, negociou: false };
 }
 
-async function gravarNoShop(pessoa) {
+async function gravarNoShop(pessoa, recrutador = RECRUTADOR_UNIKE_NO_SHOP) {
   for (let tentativa = 0; tentativa < 2; tentativa += 1) {
     try {
       const r = await fetch(`${SHOP}/rest/v1/rpc/enviar_indicacao`, {
@@ -139,7 +144,7 @@ async function gravarNoShop(pessoa) {
           authorization: `Bearer ${CHAVE_PUBLICA_SHOP}`,
           'content-type': 'application/json',
         },
-        body: JSON.stringify({ p_recrutador: RECRUTADOR_UNIKE_NO_SHOP, p_pessoas: [pessoa] }),
+        body: JSON.stringify({ p_recrutador: recrutador, p_pessoas: [pessoa] }),
       });
       if (r.ok) return true;
       const erro = (await r.text()).slice(0, 300);
@@ -154,16 +159,16 @@ async function gravarNoShop(pessoa) {
 
 // Para onde vai o contato: CRM Unike (ficha) ou CRM Unike Shop (indicação).
 async function gravarContato(envio, link) {
-  if (link.distribui && envio.frente === 'shop') {
+  if ((link.distribui || link.shop) && envio.frente === 'shop') {
     const pessoa = indicacaoDoShop(envio);
-    const noShop = pessoa ? await gravarNoShop(pessoa) : false;
+    const noShop = pessoa ? await gravarNoShop(pessoa, link.shop || RECRUTADOR_UNIKE_NO_SHOP) : false;
     if (pessoa && !noShop) console.error('inscricao-crm: contato NAO entrou no CRM Shop', pessoa.tiktok, pessoa.telefone);
     return noShop;
   }
   // Dado inválido não vira ficha (e não gasta a vez de ninguém).
   if (!fichaDoEnvio(envio, undefined, undefined, link)) return false;
   const ficha = fichaDoEnvio(envio, undefined, undefined, link.distribui ? await vezDaInscricao() : link);
-  const noCrm = await gravarNoCrm(ficha, link.distribui ? 'site-inscricao' : undefined);
+  const noCrm = await gravarNoCrm(ficha, link.distribui ? 'site-inscricao' : link.origem);
   if (!noCrm) console.error('inscricao-crm: contato NAO entrou no CRM', ficha.handle, ficha.phone);
   return noCrm;
 }
