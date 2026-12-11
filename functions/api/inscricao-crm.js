@@ -24,6 +24,8 @@ const RECRUTADOR_UNIKE_NO_SHOP = '2fb3268e-e70e-4e62-acbc-f4840062e33e';
 const RECRUTADOR_TED_NO_SHOP = 'f0a83fa0-4169-4425-ac71-de028afa935f';
 // 10/12/2026: o recrutador "Raphael" do CRM Unike Shop (raphael@unikemkt.com).
 const RECRUTADOR_RAPHAEL_NO_SHOP = 'c95612b3-6044-4648-90d6-a0d5f7355560';
+// 11/12/2026: a recrutadora "Adriana Campos" do CRM Unike Shop.
+const RECRUTADOR_ADRIANA_NO_SHOP = '86a9937f-510f-44c5-8bff-b5ff1dea7b9e';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -41,6 +43,10 @@ const LINKS = {
   // CRM Unike com o recrutador "Raphael Nogueira" (pela Análise e o atendimento de sempre);
   // TikTok Shop vai para o CRM Unike Shop como indicação do recrutador "Raphael".
   raphael: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', origem: 'site-raphael', shop: RECRUTADOR_RAPHAEL_NO_SHOP },
+  // 11/12/2026 (Marcus): link da Adriana Campos (/adriana), igual ao do Raphael: LIVE no CRM Unike
+  // com a recrutadora "Adriana Campos" (Análise e atendimento de sempre); TikTok Shop no CRM Unike
+  // Shop como indicação da recrutadora "Adriana Campos".
+  adriana: { recrutador: 'rec-adriana-campos', nome: 'Adriana Campos', origem: 'site-adriana', shop: RECRUTADOR_ADRIANA_NO_SHOP },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
