@@ -22,6 +22,8 @@ const SHOP = 'https://pfbysmazjjlehrhudzlr.supabase.co';
 const CHAVE_PUBLICA_SHOP = 'sb_publishable_aG6yc1_9mgcVwEp9ZznlwA_1MOGXKhY';
 const RECRUTADOR_UNIKE_NO_SHOP = '2fb3268e-e70e-4e62-acbc-f4840062e33e';
 const RECRUTADOR_TED_NO_SHOP = 'f0a83fa0-4169-4425-ac71-de028afa935f';
+// 10/12/2026: o recrutador "Raphael" do CRM Unike Shop (raphael@unikemkt.com).
+const RECRUTADOR_RAPHAEL_NO_SHOP = 'c95612b3-6044-4648-90d6-a0d5f7355560';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -35,6 +37,10 @@ const LINKS = {
   // STARS): passa pela Análise e segue o atendimento de sempre. TikTok Shop vai para o CRM Unike
   // Shop como indicação do recrutador "TED".
   ted: { recrutador: 'rec-ted', nome: 'TED', origem: 'site-ted', shop: RECRUTADOR_TED_NO_SHOP },
+  // 10/12/2026 (Marcus): link do Raphael Nogueira (/raphael), com os dois vínculos: LIVE entra no
+  // CRM Unike com o recrutador "Raphael Nogueira" (pela Análise e o atendimento de sempre);
+  // TikTok Shop vai para o CRM Unike Shop como indicação do recrutador "Raphael".
+  raphael: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', origem: 'site-raphael', shop: RECRUTADOR_RAPHAEL_NO_SHOP },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
