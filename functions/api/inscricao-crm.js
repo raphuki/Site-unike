@@ -26,6 +26,9 @@ const RECRUTADOR_TED_NO_SHOP = 'f0a83fa0-4169-4425-ac71-de028afa935f';
 const RECRUTADOR_RAPHAEL_NO_SHOP = 'c95612b3-6044-4648-90d6-a0d5f7355560';
 // 11/12/2026: a recrutadora "Adriana Campos" do CRM Unike Shop.
 const RECRUTADOR_ADRIANA_NO_SHOP = '86a9937f-510f-44c5-8bff-b5ff1dea7b9e';
+// 12/12/2026: o recrutador "Cachorro na Moto & Joyce" do CRM Unike Shop (um só para os dois).
+// TODO: criar no CRM Unike Shop quando o Marcus mandar os nomes, e pôr o id aqui.
+const RECRUTADOR_CACHORRO_JOYCE_NO_SHOP = 'A-CRIAR';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -47,6 +50,10 @@ const LINKS = {
   // com a recrutadora "Adriana Campos" (Análise e atendimento de sempre); TikTok Shop no CRM Unike
   // Shop como indicação da recrutadora "Adriana Campos".
   adriana: { recrutador: 'rec-adriana-campos', nome: 'Adriana Campos', origem: 'site-adriana', shop: RECRUTADOR_ADRIANA_NO_SHOP },
+  // 12/12/2026 (Marcus): link do Cachorro na Moto & Joyce (/cachorroejoyce). Os dois recrutam, mas
+  // é um recrutador só nos dois CRMs: LIVE no CRM Unike (Análise e atendimento de sempre); TikTok
+  // Shop no CRM Unike Shop como indicação do mesmo recrutador.
+  cachorroejoyce: { recrutador: 'rec-cachorro-e-joyce', nome: 'Cachorro na Moto & Joyce', origem: 'site-cachorro-e-joyce', shop: RECRUTADOR_CACHORRO_JOYCE_NO_SHOP },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
