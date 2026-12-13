@@ -1,0 +1,52 @@
+// Links do Cachorro na Moto e da Joy ligados aos CRMs (13/12/2026, Marcus mandou as fotos e os
+// nomes: "São 3 links: cachorro na moto, Joy e cachorro e Joy"). Cada link é um recrutador nos dois
+// CRMs (LIVE no CRM Unike, Ganhos 50%; TikTok Shop no CRM Unike Shop, 15%). Sem @: "eles são só
+// recrutadores".
+//
+// Mesmo jeito das outras páginas (juninho.js, ted.js, adriana.js): a página é a de sempre do
+// faca-parte-unike; aqui ela ganha o nome e a foto do recrutador no topo (o mesmo bloco que as
+// páginas dos recrutadores de lá usam) e o envio passa por /api/inscricao-crm?link=<link> — o
+// contato segue para o mesmo lugar de antes e também entra nos CRMs. Se a página não puder ser
+// lida, a pessoa vai para a página de sempre, para o link nunca ficar fora do ar.
+// As fotos ficam neste site, na pasta /recrutadores.
+const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
+const PAGINA = ORIGEM + '/';
+const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
+const SEM_RECRUTADOR = 'const R=null;';
+
+const recrutador = (nome, genero, foto) => ({ slug: '', nome, arroba: '', insta: '', genero, frente: 'lives', foto, capa: '' });
+
+export const RECRUTADORES = {
+  cachorronamoto: recrutador('Cachorro na Moto', 'm', '/recrutadores/cachorronamoto.jpg'),
+  joy: recrutador('Joy', 'f', '/recrutadores/joy.jpg'),
+  cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg'),
+};
+
+export function paginaDoLink(original, link) {
+  const dadosDoRecrutador = RECRUTADORES[link];
+  if (!dadosDoRecrutador) return null;
+  if (!original.includes(ENVIO_ORIGINAL) || !original.includes(SEM_RECRUTADOR)) return null;
+  // `<` vira < para o JSON nunca fechar o <script> da página.
+  const dados = JSON.stringify(dadosDoRecrutador).replace(/</g, '\\u003c');
+  return original
+    .replace(SEM_RECRUTADOR, `const R=${dados};`)
+    .replace(ENVIO_ORIGINAL, `fetch('/api/inscricao-crm?link=${link}'`)
+    .replaceAll('"/logo.svg', `"${ORIGEM}/logo.svg`)
+    .replaceAll('(/logo.svg', `(${ORIGEM}/logo.svg`)
+    .replaceAll('"/capa/', `"${ORIGEM}/capa/`);
+}
+
+export async function responderComAPagina(link) {
+  try {
+    const resposta = await fetch(PAGINA, { headers: { accept: 'text/html' } });
+    if (!resposta.ok) throw new Error('pagina ' + resposta.status);
+    const html = paginaDoLink(await resposta.text(), link);
+    if (!html) throw new Error('o formulario mudou');
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  } catch (erro) {
+    console.error(link + ':', erro && erro.message);
+    return Response.redirect(PAGINA, 302);
+  }
+}
+
+export const onRequestGet = () => responderComAPagina('cachorroejoy');
