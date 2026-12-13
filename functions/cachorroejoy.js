@@ -14,12 +14,15 @@ const PAGINA = ORIGEM + '/';
 const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
 const SEM_RECRUTADOR = 'const R=null;';
 
-const recrutador = (nome, genero, foto) => ({ slug: '', nome, arroba: '', insta: '', genero, frente: 'lives', foto, capa: '' });
+// `chamada`: como a página fala do recrutador ("aguarde o contato do <chamada>"). A página de lá
+// usa só a primeira palavra do nome, o que daria "do Cachorro" até no link dos dois.
+const recrutador = (nome, genero, foto, chamada) => ({ slug: '', nome, arroba: '', insta: '', genero, frente: 'lives', foto, capa: '', chamada });
+const PRIMEIRO_NOME = 'first=R.nome.trim().split(/\\s+/)[0];';
 
 export const RECRUTADORES = {
-  cachorronamoto: recrutador('Cachorro na Moto', 'm', '/recrutadores/cachorronamoto.jpg'),
-  joy: recrutador('Joy', 'f', '/recrutadores/joy.jpg'),
-  cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg'),
+  cachorronamoto: recrutador('Cachorro na Moto', 'm', '/recrutadores/cachorronamoto.jpg', 'Cachorro na Moto'),
+  joy: recrutador('Joy', 'f', '/recrutadores/joy.jpg', 'Joy'),
+  cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg', 'Cachorro e da Joy'),
 };
 
 export function paginaDoLink(original, link) {
@@ -30,6 +33,7 @@ export function paginaDoLink(original, link) {
   const dados = JSON.stringify(dadosDoRecrutador).replace(/</g, '\\u003c');
   return original
     .replace(SEM_RECRUTADOR, `const R=${dados};`)
+    .replace(PRIMEIRO_NOME, 'first=R.chamada||R.nome.trim().split(/\\s+/)[0];')
     .replace(ENVIO_ORIGINAL, `fetch('/api/inscricao-crm?link=${link}'`)
     .replaceAll('"/logo.svg', `"${ORIGEM}/logo.svg`)
     .replaceAll('(/logo.svg', `(${ORIGEM}/logo.svg`)
