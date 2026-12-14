@@ -23,6 +23,8 @@ export const RECRUTADORES = {
   cachorronamoto: recrutador('Cachorro na Moto', 'm', '/recrutadores/cachorronamoto.jpg', 'Cachorro na Moto'),
   joy: recrutador('Joy', 'f', '/recrutadores/joy.jpg', 'Joy'),
   cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg', 'Cachorro e da Joy'),
+  // 14/12/2026 (Marcus): link da Andressa Carreta (/andressa), sem foto: só o nome no topo.
+  andressa: recrutador('Andressa Carreta', 'f', '', 'Andressa'),
 };
 
 export function paginaDoLink(original, link) {

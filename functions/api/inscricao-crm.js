@@ -57,6 +57,11 @@ const LINKS = {
   cachorronamoto: { recrutador: 'rec-cachorro-na-moto', nome: 'Cachorro na Moto', origem: 'site-cachorro-na-moto', shop: RECRUTADOR_CACHORRO_NO_SHOP },
   joy: { recrutador: 'rec-joy', nome: 'Joy', origem: 'site-joy', shop: RECRUTADOR_JOY_NO_SHOP },
   cachorroejoy: { recrutador: 'rec-cachorro-e-joy', nome: 'Cachorro e Joy', origem: 'site-cachorro-e-joy', shop: RECRUTADOR_CACHORRO_E_JOY_NO_SHOP },
+  // 14/12/2026 (Marcus: "faça um para a Andressa Carreta... vai direto para... a atendente dela"):
+  // /andressa. LIVE no CRM Unike com o recrutador "Andressa Carreta" (rec-unike-andressa): a ficha
+  // entra no grupo dela (Advance), passa pela Análise dela e vai direto para ela, a atendente. Igual
+  // à metade dela do /inscricao. TikTok Shop: CRM Unike Shop como "Unike", como no /inscricao.
+  andressa: { recrutador: 'rec-unike-andressa', nome: 'Andressa Carreta', origem: 'site-andressa-carreta' },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
