@@ -29,6 +29,7 @@ const RECRUTADOR_ADRIANA_NO_SHOP = '86a9937f-510f-44c5-8bff-b5ff1dea7b9e';
 // 13/12/2026: os recrutadores "Cachorro na Moto", "Joy" e "Cachorro e Joy" do CRM Unike Shop (15%).
 const RECRUTADOR_CACHORRO_NO_SHOP = '7ee89de3-34d3-46e2-a347-eb87de6e8e45';
 const RECRUTADOR_JOY_NO_SHOP = '8dae916c-11ec-4982-87ab-cabdafe7fcf7';
+const RECRUTADOR_LUCAS_DENTINHO_NO_SHOP = '16732c4b-997c-4976-80a0-39573936ffd8';
 const RECRUTADOR_CACHORRO_E_JOY_NO_SHOP = '3d332221-b8dc-4435-bbb0-e57bd22ea98a';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
@@ -62,6 +63,10 @@ const LINKS = {
   // entra no grupo dela (Advance), passa pela Análise dela e vai direto para ela, a atendente. Igual
   // à metade dela do /inscricao. TikTok Shop: CRM Unike Shop como "Unike", como no /inscricao.
   andressa: { recrutador: 'rec-unike-andressa', nome: 'Andressa Carreta', origem: 'site-andressa-carreta' },
+  // 14/12/2026 (Marcus): /unike1 — a página mostra só "Unike" (sem foto), mas por dentro o
+  // recrutador é o Lucas Dentinho, nos dois CRMs: LIVE no CRM Unike (Análise e atendimento de
+  // sempre) e TikTok Shop no CRM Unike Shop como indicação dele. O nome dele não aparece no link.
+  unike1: { recrutador: 'rec-lucas-dentinho', nome: 'Lucas Dentinho', origem: 'site-unike1', shop: RECRUTADOR_LUCAS_DENTINHO_NO_SHOP },
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {

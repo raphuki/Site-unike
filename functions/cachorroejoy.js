@@ -25,6 +25,9 @@ export const RECRUTADORES = {
   cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg', 'Cachorro e da Joy'),
   // 14/12/2026 (Marcus): link da Andressa Carreta (/andressa), sem foto: só o nome no topo.
   andressa: recrutador('Andressa Carreta', 'f', '', 'Andressa'),
+  // 14/12/2026 (Marcus): link /unike1. Na página aparece só "Unike", sem foto; por dentro a ficha
+  // entra no nome de um recrutador que o Marcus vai dizer (ver api/inscricao-crm.js).
+  unike1: recrutador('Unike', 'f', '', 'Unike'),
 };
 
 export function paginaDoLink(original, link) {
