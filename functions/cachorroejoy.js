@@ -30,6 +30,20 @@ export const RECRUTADORES = {
   unike1: recrutador('Unike', 'f', '', 'Unike'),
 };
 
+// 16/12/2026 (Marcus: "nome, sobrenome e idade... não sejam obrigatórias para envio... Obrigatório é
+// o arroba e o número"): a página de sempre não deixa enviar sem nome e sobrenome e sem idade. Aqui
+// essas duas conferências saem (o @ e o WhatsApp continuam obrigatórios), os campos ganham
+// "(opcional)" e o "Obrigado, <nome>" funciona sem nome. Se a página mudar e algum trecho não for
+// achado, ela continua funcionando como antes.
+export function camposOpcionais(html) {
+  return String(html)
+    .replace("ok=setErr('nome',nome.split(' ').length<2?'Coloque nome e sobrenome.':'')&&ok;", '')
+    .replace("ok=setErr('idade',!idade||idade<10?'Coloque sua idade.':'')&&ok;", '')
+    .replace("'Obrigado, '+nome.split(' ')[0]+'. Fique de olho no seu WhatsApp.'", "(nome?'Obrigado, '+nome.split(' ')[0]+'. ':'Obrigado! ')+'Fique de olho no seu WhatsApp.'")
+    .replace(/(<label for="f_nome">)([^<]*?)(<\/label>)/, '$1$2 (opcional)$3')
+    .replace(/(<label for="f_idade">)([^<]*?)(<\/label>)/, '$1$2 (opcional)$3');
+}
+
 export function paginaDoLink(original, link) {
   const dadosDoRecrutador = RECRUTADORES[link];
   if (!dadosDoRecrutador) return null;
@@ -51,7 +65,7 @@ export async function responderComAPagina(link) {
     if (!resposta.ok) throw new Error('pagina ' + resposta.status);
     const html = paginaDoLink(await resposta.text(), link);
     if (!html) throw new Error('o formulario mudou');
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    return new Response(camposOpcionais(html), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   } catch (erro) {
     console.error(link + ':', erro && erro.message);
     return Response.redirect(PAGINA, 302);

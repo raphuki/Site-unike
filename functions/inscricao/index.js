@@ -5,6 +5,7 @@
 // mesmo lugar de antes e também entra no CRM: LIVE alternando Marcus ("Unike") e Andressa Carreta;
 // SHOP no CRM Unike Shop, recrutador "Unike". Se a página não puder ser lida, a pessoa vai para
 // ela direto (do jeito de antes), para o link nunca ficar fora do ar.
+import { camposOpcionais } from '../cachorroejoy.js';
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const PAGINA = ORIGEM + '/';
 const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
@@ -20,7 +21,7 @@ export async function onRequestGet() {
       .replaceAll('"/logo.svg', `"${ORIGEM}/logo.svg`)
       .replaceAll('(/logo.svg', `(${ORIGEM}/logo.svg`)
       .replaceAll('"/capa/', `"${ORIGEM}/capa/`);
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    return new Response(camposOpcionais(html), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   } catch (erro) {
     console.error('inscricao:', erro && erro.message);
     return Response.redirect(PAGINA, 302);
