@@ -6,6 +6,7 @@
 // entra no CRM (LIVE: CRM Unike, recrutador TED, pela Análise e o atendimento de sempre; TikTok
 // Shop: CRM Unike Shop, recrutador TED). Se a página não puder ser lida, a pessoa vai para ela
 // direto (do jeito de antes), para o link nunca ficar fora do ar.
+import { camposOpcionais } from './cachorroejoy.js';
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const PAGINA = ORIGEM + '/ted';
 const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
@@ -21,7 +22,7 @@ export async function onRequestGet() {
       .replaceAll('"/logo.svg', `"${ORIGEM}/logo.svg`)
       .replaceAll('(/logo.svg', `(${ORIGEM}/logo.svg`)
       .replaceAll('"/capa/', `"${ORIGEM}/capa/`);
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    return new Response(camposOpcionais(html), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   } catch (erro) {
     console.error('ted:', erro && erro.message);
     return Response.redirect(PAGINA, 302);
