@@ -103,7 +103,7 @@ export const LINKS_DOS_RECRUTADORES = {
   "natalianovaes": { recrutador: "rec-natalia-da-silva-de-novaes", nome: "Natalia da Silva de Novaes", chamada: "Natalia", genero: 'f', shop: "9e7cecae-cc4c-4571-b1c3-cee2ab8ca020" },
   "natalinarocha": { recrutador: "rec-natalina-rocha", nome: "Natalina Rocha", chamada: "Natalina", genero: 'f', shop: "78af975b-d82c-4085-bb53-98f167695018" },
   "nathaliaromero": { recrutador: "rec-nathalia-romero", nome: "Nathalia Romero", chamada: "Nathalia", genero: 'f', shop: "d2c59871-9672-4dad-92a7-4b221ca39702" },
-  "nelsontroiano": { recrutador: "rec-nelson-henrique-troiano", nome: "Nelson Henrique Troiano", chamada: "Nelson", genero: 'm', shop: "6f4cfc77-ade3-4487-ba12-e1511def4980" },
+  "nelly": { recrutador: "rec-nelson-henrique-troiano", nome: "Nelly", chamada: "Nelly", genero: 'f', shop: "6f4cfc77-ade3-4487-ba12-e1511def4980" },
   "paulobrito": { recrutador: "rec-paulo-brito", nome: "Paulo Brito", chamada: "Paulo", genero: 'm', shop: "b6c419b9-505f-4d07-8aed-e5695b5298c4" },
   "rafaelbroad": { recrutador: "rec-rafael-broad", nome: "Rafael Broad", chamada: "Rafael", genero: 'm', shop: "042b701e-7311-4fc9-81c5-d11f479337bb" },
   "rafaeltrindade": { recrutador: "rec-rafael-trindade", nome: "Rafael Trindade", chamada: "Rafael", genero: 'm', shop: "6b04c76e-9848-4b97-a844-0f3190d94fe4" },
