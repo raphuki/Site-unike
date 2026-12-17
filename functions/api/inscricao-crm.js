@@ -31,6 +31,8 @@ const RECRUTADOR_CACHORRO_NO_SHOP = '7ee89de3-34d3-46e2-a347-eb87de6e8e45';
 const RECRUTADOR_JOY_NO_SHOP = '8dae916c-11ec-4982-87ab-cabdafe7fcf7';
 const RECRUTADOR_LUCAS_DENTINHO_NO_SHOP = '16732c4b-997c-4976-80a0-39573936ffd8';
 const RECRUTADOR_CACHORRO_E_JOY_NO_SHOP = '3d332221-b8dc-4435-bbb0-e57bd22ea98a';
+// 17/12/2026: o recrutador "Caio" do CRM Unike Shop (15%).
+const RECRUTADOR_CAIO_NO_SHOP = 'b864f480-c49f-45a9-b9b6-06b0694e6388';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -58,6 +60,9 @@ const LINKS = {
   cachorronamoto: { recrutador: 'rec-cachorro-na-moto', nome: 'Cachorro na Moto', origem: 'site-cachorro-na-moto', shop: RECRUTADOR_CACHORRO_NO_SHOP },
   joy: { recrutador: 'rec-joy', nome: 'Joy', origem: 'site-joy', shop: RECRUTADOR_JOY_NO_SHOP },
   cachorroejoy: { recrutador: 'rec-cachorro-e-joy', nome: 'Cachorro e Joy', origem: 'site-cachorro-e-joy', shop: RECRUTADOR_CACHORRO_E_JOY_NO_SHOP },
+  // 17/12/2026 (Marcus): link do Caio (/caio), com foto, nos dois CRMs: LIVE no CRM Unike
+  // (Análise e atendimento de sempre); TikTok Shop no CRM Unike Shop como indicação do Caio.
+  caio: { recrutador: 'rec-caio', nome: 'Caio', origem: 'site-caio', shop: RECRUTADOR_CAIO_NO_SHOP },
   // 14/12/2026 (Marcus: "faça um para a Andressa Carreta... vai direto para... a atendente dela"):
   // /andressa. LIVE no CRM Unike com o recrutador "Andressa Carreta" (rec-unike-andressa): a ficha
   // entra no grupo dela (Advance), passa pela Análise dela e vai direto para ela, a atendente. Igual
