@@ -92,9 +92,18 @@ const resposta = (corpo, status = 200) => new Response(JSON.stringify(corpo), {
 });
 const texto = (valor, max) => String(valor ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
+// 17/12/2026 (Marcus): o +55 na frente cortava o número. Aqui o 55 do país sai quando sobra
+// (12 ou 13 dígitos) e o número que chegou cortado ("55" + DDD + só 7 dígitos) ganha um aviso.
+export function telefoneSem55(valor) {
+  let d = String(valor ?? '').replace(/\D/g, '').replace(/^0+/, '');
+  if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+  return d.slice(0, 13);
+}
+export const telefoneCortado = (d) => d.length === 11 && d.startsWith('55') && d[2] !== '9';
+
 export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypto.randomUUID(), link = LINKS['juninho-chapolin']) {
   const arroba = texto(envio.at, 60).replace(/\s+/g, '').replace(/^@+/, '');
-  const telefone = String(envio.tel ?? '').replace(/\D/g, '').slice(0, 13);
+  const telefone = telefoneSem55(envio.tel);
   if (arroba.length < 2 || telefone.length < 10) return null;
   const nome = texto(envio.nome, 80);
   const idade = Math.trunc(Number(envio.idade)) || 0;
@@ -102,6 +111,7 @@ export function fichaDoEnvio(envio, agora = new Date().toISOString(), id = crypt
     nome && `Nome: ${nome}`,
     idade && `Idade: ${idade}${idade < 18 ? ' (menor de idade)' : ''}`,
     envio.frente === 'shop' && 'Quer vender no TikTok Shop',
+    telefoneCortado(telefone) && 'Telefone incompleto (veio com o 55 e cortado): chamar pelo TikTok',
     `Veio pelo link ${link.nome}`,
   ].filter(Boolean).join(' · ');
   return {
@@ -171,7 +181,7 @@ export function indicacaoDoShop(envio) {
     .replace(/[\s/?].*$/, '')
     .replace(/[^a-z0-9._]/g, '')
     .slice(0, 40);
-  const telefone = String(envio.tel ?? '').replace(/\D/g, '').slice(0, 13);
+  const telefone = telefoneSem55(envio.tel);
   if (arroba.length < 2 || telefone.length < 10) return null;
   return { tiktok: arroba, telefone, negociou: false };
 }

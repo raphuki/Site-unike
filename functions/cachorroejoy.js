@@ -39,8 +39,20 @@ export const RECRUTADORES = {
 // essas duas conferências saem (o @ e o WhatsApp continuam obrigatórios), os campos ganham
 // "(opcional)" e o "Obrigado, <nome>" funciona sem nome. Se a página mudar e algum trecho não for
 // achado, ela continua funcionando como antes.
+// 17/12/2026 (Marcus): quem digitava o +55 na frente ficava com o número cortado. A máscara de lá
+// só tira o 55 quando já passou de 11 dígitos, mas antes disso ela trava em 11 e mostra
+// "(55) 11959-0802" como se estivesse completo — várias pessoas mandaram assim (o celular
+// perdeu os 2 últimos dígitos). Agora o 55 sai na hora em que dá para saber que é o código do
+// país: "55" seguido de algo que não é 9 (o DDD 55 sempre vem com o 9 do celular depois) ou o
+// número passando de 11 dígitos.
+const FONE_ORIGINAL = /const foneBR=s=>\{[^\n]*?return d\.slice\(0,11\);\};/;
+const FONE_CERTO = "const foneBR=s=>{let d=s.replace(/\\D/g,'').replace(/^0+/,'');if(d.length>2&&d.startsWith('55')&&(d[2]!=='9'||d.length>11))d=d.slice(2);return d.slice(0,11);};";
+export function telefoneComCodigoDoPais(html) {
+  return String(html).replace(FONE_ORIGINAL, () => FONE_CERTO);
+}
+
 export function camposOpcionais(html) {
-  return String(html)
+  return telefoneComCodigoDoPais(html)
     .replace("ok=setErr('nome',nome.split(' ').length<2?'Coloque nome e sobrenome.':'')&&ok;", '')
     .replace("ok=setErr('idade',!idade||idade<10?'Coloque sua idade.':'')&&ok;", '')
     .replace("'Obrigado, '+nome.split(' ')[0]+'. Fique de olho no seu WhatsApp.'", "(nome?'Obrigado, '+nome.split(' ')[0]+'. ':'Obrigado! ')+'Fique de olho no seu WhatsApp.'")
