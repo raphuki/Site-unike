@@ -33,6 +33,8 @@ const RECRUTADOR_LUCAS_DENTINHO_NO_SHOP = '16732c4b-997c-4976-80a0-39573936ffd8'
 const RECRUTADOR_CACHORRO_E_JOY_NO_SHOP = '3d332221-b8dc-4435-bbb0-e57bd22ea98a';
 // 17/12/2026: o recrutador "Caio" do CRM Unike Shop (15%).
 const RECRUTADOR_CAIO_NO_SHOP = 'b864f480-c49f-45a9-b9b6-06b0694e6388';
+// 17/12/2026: o recrutador "Foragido" (Luan) do CRM Unike Shop (15%).
+const RECRUTADOR_FORAGIDO_NO_SHOP = '3e9bb47d-a583-4612-9dec-2d5a2ad6da30';
 const HISTORICO_PADRAO = 'Cadastro enviado pelo site exclusivo do recrutador.';
 // Cada link tem o seu recrutador no CRM; os dois estão no time "JUNINHO & CHAPOLIN", que entrega
 // para a Neurian. 07/12/2026: os links só do Juninho (/juninho) e só do Chapolin (/chapolin)
@@ -63,6 +65,9 @@ const LINKS = {
   // 17/12/2026 (Marcus): link do Caio (/caio), com foto, nos dois CRMs: LIVE no CRM Unike
   // (Análise e atendimento de sempre); TikTok Shop no CRM Unike Shop como indicação do Caio.
   caio: { recrutador: 'rec-caio', nome: 'Caio', origem: 'site-caio', shop: RECRUTADOR_CAIO_NO_SHOP },
+  // 17/12/2026 (Marcus): /foragido (Luan, grupo Raphael (Stars)): antes só redirecionava para a página
+  // antiga, sem entrar no CRM. LIVE no CRM Unike (Análise e atendimento de sempre); Shop no CRM Unike Shop.
+  foragido: { recrutador: 'rec-foragido', nome: 'Foragido', origem: 'site-foragido', shop: RECRUTADOR_FORAGIDO_NO_SHOP },
   // 14/12/2026 (Marcus: "faça um para a Andressa Carreta... vai direto para... a atendente dela"):
   // /andressa. LIVE no CRM Unike com o recrutador "Andressa Carreta" (rec-unike-andressa): a ficha
   // entra no grupo dela (Advance), passa pela Análise dela e vai direto para ela, a atendente. Igual

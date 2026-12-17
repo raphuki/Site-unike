@@ -25,6 +25,8 @@ export const RECRUTADORES = {
   cachorroejoy: recrutador('Cachorro e Joy', 'm', '/recrutadores/cachorroejoy.jpg', 'Cachorro e da Joy'),
   // 17/12/2026 (Marcus mandou a foto): link do Caio (/caio), com foto, recrutador nos dois CRMs.
   caio: recrutador('Caio', 'm', '/recrutadores/caio.jpg', 'Caio'),
+  // 17/12/2026 (Marcus): /foragido (Luan) passa a entrar nos dois CRMs. Sem foto, só o nome.
+  foragido: recrutador('Foragido', 'm', '', 'Foragido'),
   // 14/12/2026 (Marcus): link da Andressa Carreta (/andressa), sem foto: só o nome no topo.
   andressa: recrutador('Andressa Carreta', 'f', '', 'Andressa'),
   // 14/12/2026 (Marcus): link /unike1. Na página aparece só "Unike", sem foto; por dentro a ficha
