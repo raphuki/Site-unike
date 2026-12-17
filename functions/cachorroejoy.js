@@ -9,6 +9,8 @@
 // contato segue para o mesmo lugar de antes e também entra nos CRMs. Se a página não puder ser
 // lida, a pessoa vai para a página de sempre, para o link nunca ficar fora do ar.
 // As fotos ficam neste site, na pasta /recrutadores.
+import { LINKS_DOS_RECRUTADORES } from './_recrutadores.js';
+
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const PAGINA = ORIGEM + '/';
 const ENVIO_ORIGINAL = "fetch('/api/inscricao'";
@@ -32,6 +34,8 @@ export const RECRUTADORES = {
   // 14/12/2026 (Marcus): link /unike1. Na página aparece só "Unike", sem foto; por dentro a ficha
   // entra no nome de um recrutador que o Marcus vai dizer (ver api/inscricao-crm.js).
   unike1: recrutador('Unike', 'f', '', 'Unike'),
+  // 17/12/2026: os links de todos os recrutadores do CRM (ver _recrutadores.js). Sem foto.
+  ...Object.fromEntries(Object.entries(LINKS_DOS_RECRUTADORES).map(([link, r]) => [link, recrutador(r.nome, r.genero, '', r.chamada)])),
 };
 
 // 16/12/2026 (Marcus: "nome, sobrenome e idade... não sejam obrigatórias para envio... Obrigatório é

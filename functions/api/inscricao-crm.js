@@ -15,6 +15,8 @@
 //   o CRM manda direto para a Andressa, sem Análise.
 // - SHOP (quem escolhe "vender no TikTok Shop"): vai para o CRM Unike Shop como indicação do
 //   recrutador "Unike", e não para o CRM Unike.
+import { LINKS_DOS_RECRUTADORES } from '../_recrutadores.js';
+
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const SUPABASE = 'https://bvfgfchdqxnjhvuqalhu.supabase.co';
 const CHAVE_PUBLICA = 'sb_publishable_o59FhmXzXEuFLwtvbDRQhQ_Hf9RRrc7';
@@ -77,6 +79,8 @@ const LINKS = {
   // recrutador é o Lucas Dentinho, nos dois CRMs: LIVE no CRM Unike (Análise e atendimento de
   // sempre) e TikTok Shop no CRM Unike Shop como indicação dele. O nome dele não aparece no link.
   unike1: { recrutador: 'rec-lucas-dentinho', nome: 'Lucas Dentinho', origem: 'site-unike1', shop: RECRUTADOR_LUCAS_DENTINHO_NO_SHOP },
+  // 17/12/2026: os links de todos os recrutadores do CRM (ver ../_recrutadores.js).
+  ...Object.fromEntries(Object.entries(LINKS_DOS_RECRUTADORES).map(([link, r]) => [link, { recrutador: r.recrutador, nome: r.nome, origem: `site-${link}`, shop: r.shop }])),
 };
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
