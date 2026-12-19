@@ -10,6 +10,7 @@
 // lida, a pessoa vai para a página de sempre, para o link nunca ficar fora do ar.
 // As fotos ficam neste site, na pasta /recrutadores.
 import { LINKS_DOS_RECRUTADORES } from './_recrutadores.js';
+import { AVISO_DO_ARROBA } from './_arroba.js';
 
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const PAGINA = ORIGEM + '/';
@@ -55,8 +56,15 @@ export function telefoneComCodigoDoPais(html) {
   return String(html).replace(FONE_ORIGINAL, () => FONE_CERTO);
 }
 
+// 19/12/2026 (Marcus): o envio volta 422 quando o @ não existe no TikTok — aí a página mostra o
+// aviso embaixo do campo do @ (em vez de "não conseguimos enviar") e a pessoa corrige.
+const SEM_OK = 'if(!r.ok)throw 0;';
+export function avisoDeArroba(html) {
+  return String(html).replace(SEM_OK, () => `if(r.status===422){setErr('at',${JSON.stringify(AVISO_DO_ARROBA)});$('f_at').focus();$('btn').disabled=false;$('btnTxt').textContent='Quero fazer parte';return;}` + SEM_OK);
+}
+
 export function camposOpcionais(html) {
-  return telefoneComCodigoDoPais(html)
+  return avisoDeArroba(telefoneComCodigoDoPais(html))
     .replace("ok=setErr('nome',nome.split(' ').length<2?'Coloque nome e sobrenome.':'')&&ok;", '')
     .replace("ok=setErr('idade',!idade||idade<10?'Coloque sua idade.':'')&&ok;", '')
     .replace("'Obrigado, '+nome.split(' ')[0]+'. Fique de olho no seu WhatsApp.'", "(nome?'Obrigado, '+nome.split(' ')[0]+'. ':'Obrigado! ')+'Fique de olho no seu WhatsApp.'")

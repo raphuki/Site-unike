@@ -16,6 +16,7 @@
 // - SHOP (quem escolhe "vender no TikTok Shop"): vai para o CRM Unike Shop como indicação do
 //   recrutador "Unike", e não para o CRM Unike.
 import { LINKS_DOS_RECRUTADORES } from '../_recrutadores.js';
+import { arrobaExisteNoTikTok } from '../_arroba.js';
 
 const ORIGEM = 'https://faca-parte-unike.unikeshop.workers.dev';
 const SUPABASE = 'https://bvfgfchdqxnjhvuqalhu.supabase.co';
@@ -233,6 +234,12 @@ export async function onRequestPost({ request }) {
   let envio;
   try { envio = await request.json(); } catch { return resposta({ ok: false }, 400); }
   if (!envio || typeof envio !== 'object' || Array.isArray(envio)) return resposta({ ok: false }, 400);
+
+  // 19/12/2026 (Marcus): @ que não existe no TikTok não entra em lugar nenhum — a página mostra o
+  // aviso embaixo do campo e a pessoa corrige. Se o TikTok não responder, segue (null).
+  if (request.headers.get('x-unike-teste') !== 'sem-verificar' && await arrobaExisteNoTikTok(envio.at) === false) {
+    return resposta({ ok: false, erro: 'arroba' }, 422);
+  }
 
   // O que a página já fazia continua igual. (Teste interno com o cabeçalho x-unike-teste não
   // vai para a página antiga, para não deixar contato de teste lá — no CRM ele entra e é apagado.)
