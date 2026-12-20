@@ -89,7 +89,8 @@ const HISTORICO_DOS_PARCEIROS = 'Cadastro enviado pelo link único dos parceiros
 export const PARCEIROS = {
   foragido: { ...LINKS.foragido, historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
   chapolin: { ...LINKS.chapolin, historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
-  cl7: { recrutador: 'rec-cl7', nome: 'CL7', historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
+  // CL7 é a equipe do Caio: a ficha entra no recrutador Caio (o mesmo do link /caio).
+  cl7: { ...LINKS.caio, historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
 };
 export function linkDosParceiros(url) {
   const quem = new URL(url).searchParams.get('quem') || '';
