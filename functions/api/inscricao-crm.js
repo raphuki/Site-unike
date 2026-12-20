@@ -83,13 +83,25 @@ const LINKS = {
   // 17/12/2026: os links de todos os recrutadores do CRM (ver ../_recrutadores.js).
   ...Object.fromEntries(Object.entries(LINKS_DOS_RECRUTADORES).map(([link, r]) => [link, { recrutador: r.recrutador, nome: r.nome, origem: `site-${link}`, shop: r.shop }])),
 };
+// 20/12/2026 (Marcus): link único dos parceiros (/parceiros). A pessoa escolhe quem a indicou e a
+// ficha entra no recrutador escolhido (o mesmo do link individual dele). Sem escolha válida, não entra.
+const HISTORICO_DOS_PARCEIROS = 'Cadastro enviado pelo link único dos parceiros (unike-facaparte.com.br/parceiros).';
+export const PARCEIROS = {
+  foragido: { ...LINKS.foragido, historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
+  chapolin: { ...LINKS.chapolin, historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
+  cl7: { recrutador: 'rec-cl7', nome: 'CL7', historico: HISTORICO_DOS_PARCEIROS, origem: 'site-parceiros' },
+};
+export function linkDosParceiros(url) {
+  const quem = new URL(url).searchParams.get('quem') || '';
+  return Object.prototype.hasOwnProperty.call(PARCEIROS, quem) ? PARCEIROS[quem] : null;
+}
 const HISTORICO_DA_INSCRICAO = 'Cadastro enviado pelo link de inscrição do site (unike-facaparte.com.br/inscricao).';
 export const VEZ = {
   // 08/12/2026 (Marcus): a metade dele cai no recrutador de sempre, Raphael Nogueira.
   marcus: { recrutador: 'rec-raphael-nogueira', nome: 'Raphael Nogueira', historico: HISTORICO_DA_INSCRICAO },
   andressa: { recrutador: 'rec-unike-andressa', nome: 'Andressa Carreta', historico: HISTORICO_DA_INSCRICAO },
 };
-const linkDoEnvio = (url) => LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin'];
+const linkDoEnvio = (url) => (new URL(url).searchParams.get('link') === 'parceiros' ? linkDosParceiros(url) : (LINKS[new URL(url).searchParams.get('link') || ''] ?? LINKS['juninho-chapolin']));
 
 const resposta = (corpo, status = 200) => new Response(JSON.stringify(corpo), {
   status,
@@ -241,6 +253,10 @@ export async function onRequestPost({ request }) {
     return resposta({ ok: false, erro: 'arroba' }, 422);
   }
 
+  // Link dos parceiros sem uma escolha válida: não entra (a ficha ficaria sem dono).
+  const link = linkDoEnvio(request.url);
+  if (!link) return resposta({ ok: false, erro: 'quem' }, 400);
+
   // O que a página já fazia continua igual. (Teste interno com o cabeçalho x-unike-teste não
   // vai para a página antiga, para não deixar contato de teste lá — no CRM ele entra e é apagado.)
   const teste = request.headers.get('x-unike-teste') === 'sem-repasse';
@@ -252,6 +268,6 @@ export async function onRequestPost({ request }) {
 
   // O campo escondido da página só é preenchido por robô: não entra em CRM nenhum.
   const robo = Boolean(texto(envio.site, 200));
-  const [noCrm, naPagina] = await Promise.all([robo ? Promise.resolve(false) : gravarContato(envio, linkDoEnvio(request.url)), repasse]);
+  const [noCrm, naPagina] = await Promise.all([robo ? Promise.resolve(false) : gravarContato(envio, link), repasse]);
   return noCrm || naPagina ? resposta({ ok: true }) : resposta({ ok: false }, 502);
 }

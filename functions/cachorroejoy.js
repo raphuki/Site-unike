@@ -35,6 +35,9 @@ export const RECRUTADORES = {
   // 14/12/2026 (Marcus): link /unike1. Na página aparece só "Unike", sem foto; por dentro a ficha
   // entra no nome de um recrutador que o Marcus vai dizer (ver api/inscricao-crm.js).
   unike1: recrutador('Unike', 'f', '', 'Unike'),
+  // 20/12/2026 (Marcus): link único dos parceiros (/parceiros): a pessoa escolhe Foragido, Chapolin
+  // ou CL7 (ver parceiros.js). No topo aparece só "Unike".
+  parceiros: recrutador('Unike', 'f', '', 'Unike'),
   // 17/12/2026: os links de todos os recrutadores do CRM (ver _recrutadores.js). Sem foto.
   ...Object.fromEntries(Object.entries(LINKS_DOS_RECRUTADORES).map(([link, r]) => [link, recrutador(r.nome, r.genero, '', r.chamada)])),
 };
